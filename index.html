@@ -7,7 +7,7 @@
 <meta name="description" content="東京の外貨両替所53店舗を地図と路線図で探せます。実際の為替レートとの差（手数料率）で米ドル・ユーロなど8通貨を比較し、現在地から近い店舗、いま営業中の店舗、成田・羽田空港へのルート上の店舗も見つかります。">
 <link rel="canonical" href="https://exchange-map.tokyotech-express.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="東京外貨両替所マップ｜東京の外貨両替所を、手数料率で比べる地図">
+<meta property="og:title" content="東京外貨両替所マップ｜東京の外貨両替所、レートの良いお店はどこにある？">
 <meta property="og:description" content="都内の外貨両替所を、実際の為替レートとの差（手数料率）で色分けした地図。現在地から近い店舗や、空港へのルート上の店舗も探せます。">
 <meta property="og:url" content="https://exchange-map.tokyotech-express.com/">
 <meta property="og:site_name" content="東京外貨両替所マップ">
@@ -61,6 +61,7 @@ button{font-family:inherit;color:inherit}
 .hero .sub{margin:8px 0 0;font-size:20px;font-weight:700;color:var(--ink)}
 .hero .desc{margin:12px 0 0;max-width:40em;font-size:16px;color:var(--body)}
 .hero .meta{margin:8px 0 0;font-size:14px;color:var(--sub)}
+.hero .meta:empty{display:none}
 .hero .meta b{color:var(--ink);font-size:17px;font-weight:900}
 .hero-actions{display:flex;flex-wrap:wrap;gap:8px}
 .values{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--rule2);border-bottom:1px solid var(--line)}
@@ -384,9 +385,8 @@ html{overflow-x:clip}
     <section class="hero">
       <div class="hero-top">
       <div>
-        <h1>東京の外貨両替所を、手数料率で比べる地図</h1>
+        <h1>東京の外貨両替所、<br><span class="nw">レートの良いお店は</span><span class="nw">どこにある？</span></h1>
         <p class="sub" id="hero-sub">新宿・銀座・渋谷など、都内の両替所を駅ごとに比べられます。</p>
-        <p class="desc" id="hero-desc">店舗のレートと実際の為替レートの差を、5段階の色で表示しています。</p>
         <p class="meta" id="data-meta"></p>
       </div>
       <div class="hero-actions">
@@ -626,8 +626,8 @@ async function main() {
     .map(([id]) => (areaById[id]?.name.ja || "").split("・")[0]).filter(Boolean);
   document.getElementById("hero-sub").textContent =
     `${topAreas.join("・")}など、都内の両替所を駅ごとに比べられます。`;
-  document.getElementById("data-meta").innerHTML = (oldFormat ? "※rates.json が古い形式です。py excel_to_json.py を実行し直してください。　" : "") +
-    `<b class="num">${new Set(open.map((s) => s.area_id)).size}</b>エリア　<b class="num">${open.length}</b>店舗` + (newest ? `　手数料率の最終確認 ${newest.slice(0, 10).replaceAll("-", "/")}` : "");
+  // データが古い形式のときだけ注意を出す（ふだんは何も表示しない）
+  document.getElementById("data-meta").textContent = oldFormat ? "※rates.json が古い形式です。py excel_to_json.py を実行し直してください。" : "";
 
   // ===== 地図 =====
   const map = L.map("map", { maxBounds: TOKYO_BOUNDS.pad(0.05), maxBoundsViscosity: 1, minZoom: 11, maxZoom: 19, scrollWheelZoom: false })
