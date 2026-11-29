@@ -7,8 +7,8 @@
 <meta name="description" content="東京の外貨両替所53店舗を地図と路線図で探せます。実際の為替レートとの差（手数料率）で米ドル・ユーロなど8通貨を比較し、現在地から近い店舗、いま営業中の店舗、成田・羽田空港へのルート上の店舗も見つかります。">
 <link rel="canonical" href="https://exchange-map.tokyotech-express.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="東京外貨両替所マップ｜東京の外貨両替所を、地図で探す。">
-<meta property="og:description" content="お得な店舗も、近くの店舗も。東京の外貨両替所を手数料率で色分けした地図です。">
+<meta property="og:title" content="東京外貨両替所マップ｜東京の外貨両替所を、手数料率で比べる地図">
+<meta property="og:description" content="都内の外貨両替所を、実際の為替レートとの差（手数料率）で色分けした地図。現在地から近い店舗や、空港へのルート上の店舗も探せます。">
 <meta property="og:url" content="https://exchange-map.tokyotech-express.com/">
 <meta property="og:site_name" content="東京外貨両替所マップ">
 <meta property="og:image" content="https://exchange-map.tokyotech-express.com/icons/icon-512.png">
@@ -271,6 +271,17 @@ footer{margin-top:56px;background:var(--brand);color:#C9D4DE;font-size:13.5px;pa
 footer a{color:#fff}
 
 
+
+/* ファーストビュー：淡いブルーグレーの帯で明るく */
+html{overflow-x:clip}
+.hero{position:relative;isolation:isolate}
+.hero::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:#EEF3F7;z-index:-1}
+.hero h1{color:var(--brand)}
+.hero .sub{font-weight:500;color:#2B3A47;font-size:18px;line-height:1.7}
+.hero .desc{color:#4A5763}
+.values{border-top:2px solid var(--brand);border-bottom:0}
+.values div + div{border-left-color:#D3DEE7}
+.btn:not(.btn-primary){background:#fff}
 /* ===== スマホ向けの追加調整 ===== */
 .values em{display:none}
 .t-short{display:none}
@@ -329,7 +340,9 @@ footer a{color:#fff}
   .hero .meta{margin-top:6px}
   .hero-actions{flex-direction:row}
   .hero-actions .btn{flex:1;width:auto;min-height:44px;padding:6px 10px;font-size:14px}
-  .values{grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+  .values{grid-template-columns:repeat(3,1fr);border-top:2px solid var(--brand)}
+  .hero .sub{font-size:15px}
+  .hero{padding-bottom:4px}
   .values div{display:block;padding:8px 6px 8px 0}
   .values div + div{padding-left:8px;border-top:0;border-left:1px solid var(--line)}
   .values strong{width:auto;font-size:13px}
@@ -371,9 +384,9 @@ footer a{color:#fff}
     <section class="hero">
       <div class="hero-top">
       <div>
-        <h1>東京の外貨両替所を、地図で探す。</h1>
-        <p class="sub">お得な店舗も、近くの店舗も。</p>
-        <p class="desc" id="hero-desc">東京の外貨両替所を掲載。実際の為替レートをもとに手数料率を比較し、店舗の場所まで地図で確認できます。</p>
+        <h1>東京の外貨両替所を、手数料率で比べる地図</h1>
+        <p class="sub" id="hero-sub">新宿・銀座・渋谷など、都内の両替所を駅ごとに比べられます。</p>
+        <p class="desc" id="hero-desc">店舗のレートと実際の為替レートの差を、5段階の色で表示しています。</p>
         <p class="meta" id="data-meta"></p>
       </div>
       <div class="hero-actions">
@@ -606,8 +619,13 @@ async function main() {
 
   // 掲載店舗数などはデータから自動で表示
   const newest = rates.map((r) => r.checked_at).filter(Boolean).sort().pop();
-  document.getElementById("hero-desc").textContent =
-    `東京の外貨両替所${open.length}店舗を掲載。実際の為替レートをもとに手数料率を比較し、店舗の場所まで地図で確認できます。`;
+  // 店舗の多いエリアを3つ挙げて、サブコピーを作る（データから自動）
+  const areaCount = {};
+  open.forEach((s) => (areaCount[s.area_id] = (areaCount[s.area_id] || 0) + 1));
+  const topAreas = Object.entries(areaCount).sort((a, b) => b[1] - a[1]).slice(0, 3)
+    .map(([id]) => (areaById[id]?.name.ja || "").split("・")[0]).filter(Boolean);
+  document.getElementById("hero-sub").textContent =
+    `${topAreas.join("・")}など、都内の両替所を駅ごとに比べられます。`;
   document.getElementById("data-meta").innerHTML = (oldFormat ? "※rates.json が古い形式です。py excel_to_json.py を実行し直してください。　" : "") +
     `<b class="num">${new Set(open.map((s) => s.area_id)).size}</b>エリア　<b class="num">${open.length}</b>店舗` + (newest ? `　手数料率の最終確認 ${newest.slice(0, 10).replaceAll("-", "/")}` : "");
 
