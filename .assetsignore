@@ -1,0 +1,11 @@
+# 公開しないファイル（GitHub には入っていても、サイトには載せない）
+.git
+.gitignore
+.assetsignore
+wrangler.jsonc
+*.py
+*.xlsx
+*.txt
+!robots.txt
+__pycache__
+node_modules

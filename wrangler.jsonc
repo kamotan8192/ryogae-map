@@ -1,0 +1,18 @@
+// Cloudflare の公開設定（GitHub に push すると、この設定で公開される）
+{
+  "name": "ryogae-map",
+  "compatibility_date": "2026-11-01",
+  // フォルダの中身をそのまま公開する（公開しないファイルは .assetsignore に書く）
+  "assets": {
+    "directory": "./",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  // 独自ドメインだけで公開する
+  "routes": [
+    { "pattern": "exchange-map.tokyotech-express.com", "custom_domain": true }
+  ],
+  // ryogae-map.kamotantv.workers.dev と、プレビュー用のURLは使わない
+  "workers_dev": false,
+  "preview_urls": false
+}
