@@ -306,7 +306,6 @@ footer a{color:#fff}
   .areas button{flex:none}
   .map-hint{display:none}
   .line-view{height:auto;min-height:0;max-height:none}
-  .line-list{display:block}
   .line-legend{display:flex}
 }
 @media (max-width:520px){
@@ -1012,11 +1011,6 @@ async function main() {
 
   // 路線図表示で何も選んでいないとき：エリアごとの一番お得な手数料率
   function renderAreaOverview() {
-    if (NARROW.matches) {  // スマホでは上の縦の路線図が同じ役割なので、案内だけ出す
-      head.innerHTML = `<h2>エリアを選んでください</h2><span class="sub">路線図のエリアを押すと、ここに両替所の一覧が出ます。</span>`;
-      body.innerHTML = "";
-      return;
-    }
     const rows = usedAreas.map((a) => ({ a, st: areaStat(a.id) })).sort((x, y) => (x.st.best ?? Infinity) - (y.st.best ?? Infinity));
     head.innerHTML = `<h2>エリアから選ぶ</h2><span class="sub">${esc(CUR[state.cur].ja)}（${dirJa()}）で一番お得な店舗の手数料率${state.openOnly ? "（いま営業中）" : ""}</span>`;
     body.innerHTML = `<ul class="area-over">${rows.map(({ a, st }) => {
