@@ -4,10 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>東京外貨両替所マップ｜近くの両替所・手数料が安い両替所を地図で探す</title>
-<meta name="description" content="東京の外貨両替所を地図で探せるサービス。実際の為替レートをもとにした手数料率で色分けし、現在地から近い店舗、いま営業中の店舗、エリアごとの店舗を探せます。運営：東工大EXPRESS｜海外旅行研究所。">
+<meta name="description" content="東京の外貨両替所53店舗を地図と路線図で探せます。実際の為替レートとの差（手数料率）で米ドル・ユーロなど8通貨を比較し、現在地から近い店舗、いま営業中の店舗、成田・羽田空港へのルート上の店舗も見つかります。">
 <link rel="canonical" href="https://exchange-map.tokyotech-express.com/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="東京外貨両替所マップ｜東京の外貨両替所を、地図で探そう。">
+<meta property="og:title" content="東京外貨両替所マップ｜東京の外貨両替所を、地図で探す。">
 <meta property="og:description" content="お得な店舗も、近くの店舗も。東京の外貨両替所を手数料率で色分けした地図です。">
 <meta property="og:url" content="https://exchange-map.tokyotech-express.com/">
 <meta property="og:site_name" content="東京外貨両替所マップ">
@@ -270,6 +270,23 @@ button{font-family:inherit;color:inherit}
 footer{margin-top:56px;background:var(--brand);color:#C9D4DE;font-size:13.5px;padding:20px 0}
 footer a{color:#fff}
 
+
+/* ===== スマホ向けの追加調整 ===== */
+.values em{display:none}
+.t-short{display:none}
+.line-swipe{display:none}
+.hero h1{font-weight:900}
+.btn-primary{background:var(--brand);border-color:var(--brand)}
+.btn-primary:hover{background:#24506F}
+@media (max-width:960px){
+  /* 路線図：輪の形のまま、横にスクロールして見る */
+  .line-svg{display:block;width:780px;max-width:none}
+  .line-svg-box{overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+  .line-swipe{display:block;margin:0;padding:6px 14px 0;font-size:13px;color:var(--sub);text-align:center}
+  .line-list{border-top:1px solid var(--line)}
+}
+
+
 @media (max-width:960px){
   .hero-top{grid-template-columns:1fr}
   .hero h1{font-size:28px}
@@ -279,7 +296,8 @@ footer a{color:#fff}
   .values div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
   .values strong{flex:none;width:6.2em;font-size:15px;letter-spacing:.04em}
   .values span{margin:0;font-size:14px;line-height:1.6}
-  .explorer{grid-template-columns:1fr}
+  .explorer{grid-template-columns:minmax(0,1fr)}
+  .map-wrap,.line-view,.panel{min-width:0}
   #map{height:58vh;min-height:360px}
   .panel{border-left:0;border-top:1px solid var(--line);height:auto;max-height:none;min-height:0}
   .panel-body{overflow:visible}
@@ -288,7 +306,6 @@ footer a{color:#fff}
   .areas button{flex:none}
   .map-hint{display:none}
   .line-view{height:auto;min-height:0;max-height:none}
-  .line-svg{display:none}
   .line-list{display:block}
   .line-legend{display:flex}
 }
@@ -298,6 +315,39 @@ footer a{color:#fff}
   .hero-actions .btn{width:100%}
   .cur-btn{min-width:180px}
   .profile{grid-template-columns:6em 1fr}
+}
+@media (max-width:640px){
+  /* ヘッダー：メニューは1行で横スクロール */
+  .site-header .wrap{min-height:0;padding-top:8px;padding-bottom:6px}
+  .site-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 16px;font-size:13.5px;-webkit-overflow-scrolling:touch}
+  .site-nav a{flex:none;padding:2px 0}
+  /* ファーストビューを短く */
+  .hero{padding-top:18px}
+  .hero-top{gap:12px;padding-bottom:14px}
+  .hero h1{font-size:24px;font-weight:700;line-height:1.35}
+  .hero .sub{font-size:16px;margin-top:4px}
+  .hero .desc{display:none}
+  .hero .meta{margin-top:6px}
+  .hero-actions{flex-direction:row}
+  .hero-actions .btn{flex:1;width:auto;min-height:44px;padding:6px 10px;font-size:14px}
+  .values{grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink)}
+  .values div{display:block;padding:8px 6px 8px 0}
+  .values div + div{padding-left:8px;border-top:0;border-left:1px solid var(--line)}
+  .values strong{width:auto;font-size:13px}
+  .values span{display:none}
+  .t-long{display:none}
+  .t-short{display:inline}
+  .line-tools{gap:6px 8px;padding:10px}
+  .line-tools .label{width:100%;font-size:13px}
+  .route-btn{flex:1;justify-content:center;padding:4px 6px;font-size:13.5px}
+  .values em{display:block;font-style:normal;font-size:13px;color:var(--body);margin-top:2px}
+  /* 操作部分：方向と通貨を横に並べ、ラベルを小さく */
+  .controls{gap:10px 10px;padding:14px 0 10px}
+  .field-label{font-size:13px}
+  .seg button{padding:6px 10px;font-size:14px}
+  .cur-btn{min-width:0;width:100%}
+  .controls .field:nth-child(2){flex:1;min-width:150px}
+  .toggle{min-height:40px;font-size:14px}
 }
 </style>
 </head>
@@ -330,14 +380,14 @@ footer a{color:#fff}
       <div class="hero-actions">
         <button class="btn btn-primary" id="locate" type="button">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16" stroke="currentColor" stroke-width="1.6"/></svg>
-          現在地の近くを探す</button>
-        <button class="btn" id="cheapest" type="button">手数料が安い順に見る</button>
+          <span class="t-long">現在地の近くを探す</span><span class="t-short">近くを探す</span></button>
+        <button class="btn" id="cheapest" type="button"><span class="t-long">手数料が安い順に見る</span><span class="t-short">安い順に見る</span></button>
       </div>
       </div>
       <div class="values">
-        <div><strong>LOCATION</strong><span>両替所の場所が、地図と路線図で分かる</span></div>
-        <div><strong>COMPARE</strong><span>実際の為替レートとの差（手数料率）で比べられる</span></div>
-        <div><strong>ACCESS</strong><span>最寄り駅・出口と、Googleマップの道順をすぐに開ける</span></div>
+        <div><strong>LOCATION</strong><span>両替所の場所が、地図と路線図で分かる</span><em>場所が分かる</em></div>
+        <div><strong>COMPARE</strong><span>実際の為替レートとの差（手数料率）で比べられる</span><em>手数料率を比較</em></div>
+        <div><strong>ACCESS</strong><span>最寄り駅・出口と、Googleマップの道順をすぐに開ける</span><em>道順を開ける</em></div>
       </div>
     </section>
 
@@ -376,10 +426,11 @@ footer a{color:#fff}
         <div id="line-view" class="line-view" role="tabpanel" aria-labelledby="tab-line" hidden>
           <div class="line-tools">
             <span class="label">空港へ向かう途中で両替するなら</span>
-            <button type="button" class="route-btn" data-route="NRT" aria-pressed="false">✈ 成田空港へのルート</button>
-            <button type="button" class="route-btn" data-route="HND" aria-pressed="false">✈ 羽田空港へのルート</button>
+            <button type="button" class="route-btn" data-route="NRT" aria-pressed="false">✈ 成田空港<span class="t-long">へのルート</span></button>
+            <button type="button" class="route-btn" data-route="HND" aria-pressed="false">✈ 羽田空港<span class="t-long">へのルート</span></button>
           </div>
-          <div id="line-svg-box"></div>
+          <p class="line-swipe">← 路線図は横にスクロールできます →</p>
+          <div id="line-svg-box" class="line-svg-box"></div>
           <div class="line-legend" id="line-legend"></div>
           <ul class="line-list" id="line-list"></ul>
         </div>
@@ -1017,6 +1068,7 @@ async function main() {
       }, 30);
     }
     if (push) history.replaceState(null, "", v === "line" ? "#line" : location.pathname + location.search);
+    if (v === "line" && NARROW.matches) setTimeout(() => { const b = document.getElementById("line-svg-box"); if (b) b.scrollLeft = 70; }, 50);
     refresh();
   }
   tabMap.addEventListener("click", () => setView("map"));
