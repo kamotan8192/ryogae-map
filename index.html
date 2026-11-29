@@ -216,11 +216,11 @@ footer a{color:#fff}
 .line-tools .label{color:var(--sub);font-size:12px}
 .route-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy);background:var(--white);border-radius:4px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
 .route-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
-.line-svg{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.line-svg{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto}
 .line-svg .area{cursor:pointer}
 .line-svg .area:focus{outline:none}
-.line-svg .area:focus-visible .box,.line-svg .area.is-sel .box{stroke:var(--accent);stroke-width:2.5}
-.line-svg .area:hover .box{stroke:var(--navy);stroke-width:1.8}
+.line-svg .area:focus-visible .box,.line-svg .area.is-sel .box{stroke:var(--accent);stroke-width:4}
+.line-svg .area:hover .box{stroke:var(--accent)}
 .line-svg .area.is-dim{opacity:.28}
 .line-svg .airport{cursor:pointer}
 .line-svg .airport:hover rect,.line-svg .airport.is-sel rect{fill:var(--accent)}
@@ -810,25 +810,24 @@ async function main() {
 
 
   // ===================== 路線図（山手線＋空港アクセス） =====================
-  const LINE_W = 900, LINE_H = 680, CX = 390, CY = 345, RX = 180, RY = 228;
-  const onLoop = (deg) => { const r = deg * Math.PI / 180; return [CX + RX * Math.sin(r), CY - RY * Math.cos(r)]; };
-  const loopOut = (deg, off) => { const r = deg * Math.PI / 180; return [CX + (RX + off) * Math.sin(r), CY - (RY + off) * Math.cos(r)]; };
-  // エリアの置き場所（deg＝山手線の輪の上の角度、真上が0度・時計回り）。side＝名札を出す向き
-  const LINE_AREAS = {
-    "ikebukuro":           { deg: 318, side: "tl" },
-    "nippori":             { deg: 14,  side: "t" },
-    "ueno-okachimachi":    { deg: 42,  side: "in" },
-    "akihabara":           { deg: 68,  side: "in" },
-    "tokyo-station":       { deg: 92,  side: "in", dy: -26 },
-    "ginza-yurakucho":     { deg: 113, side: "in" },
-    "shinbashi":           { deg: 134, side: "in" },
-    "shinagawa":           { deg: 178, side: "bl" },
-    "shibuya":             { deg: 222, side: "l" },
-    "harajuku":            { deg: 246, side: "l" },
-    "shinjuku":            { deg: 272, side: "l" },
-    "ningyocho-kayabacho": { pos: [CX + RX + 160, CY + 40],  side: "r" },
-    "asakusa":             { pos: [CX + RX + 160, CY - 150], side: "r" }
-  };
+  const LINE_W = 1100, LINE_H = 760, CX = 430, CY = 380, RX = 230, RY = 270, OFF = 26;
+  const onLoop = (deg, off = 0) => { const r = deg * Math.PI / 180; return [CX + (RX + off) * Math.sin(r), CY - (RY + off) * Math.cos(r)]; };
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  // 山手線上のエリア（deg＝輪の上の角度。真上が0度・時計回り。新宿270度と東京駅90度は同じ高さ＝中央線が水平）
+  const LOOP_DEG = { "ikebukuro": 320, "nippori": 0, "ueno-okachimachi": 40, "akihabara": 66, "tokyo-station": 90,
+                     "ginza-yurakucho": 116, "shinbashi": 142, "shinagawa": 180, "shibuya": 220, "harajuku": 244, "shinjuku": 270 };
+  // 名札の大きさ（L＝新宿・新橋、M＝上野・渋谷・銀座、それ以外は標準）
+  const TAG_SIZE = { L: { fs: 25, h: 58, r: 23, pad: 34, stroke: 3 }, M: { fs: 21, h: 49, r: 20, pad: 30, stroke: 2.8 }, S: { fs: 18, h: 42, r: 17, pad: 28, stroke: 2.5 } };
+  const TIER = { "shinjuku": "L", "shinbashi": "L", "ueno-okachimachi": "M", "shibuya": "M", "ginza-yurakucho": "M" };
+  const NRT = [LINE_W - 110, 70];
+  function linePositions() {
+    const P = {};
+    for (const [id, d] of Object.entries(LOOP_DEG)) P[id] = onLoop(d);
+    const nihonbashi = onLoop(90, OFF), pinkEnd = [NRT[0], NRT[1] + 24];
+    P["ningyocho-kayabacho"] = lerp(nihonbashi, pinkEnd, 0.36);   // 日本橋→成田の直線の上
+    P["asakusa"] = lerp(nihonbashi, pinkEnd, 0.70);
+    return { P, nihonbashi, pinkEnd };
+  }
   const LIST_ORDER = ["ikebukuro", "shinjuku", "harajuku", "shibuya", "shinagawa", "shinbashi", "ginza-yurakucho", "tokyo-station",
                       "ningyocho-kayabacho", "akihabara", "ueno-okachimachi", "asakusa", "nippori"];
   const BRANCH = new Set(["ningyocho-kayabacho", "asakusa"]);
@@ -840,73 +839,56 @@ async function main() {
     return { count: list.length, best: fees.length ? Math.min(...fees) : null };
   }
   const textW = (t, size) => [...t].reduce((w, ch) => w + (/[ -~]/.test(ch) ? size * 0.6 : size * 1.02), 0);
+  const ptsStr = (a) => a.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
 
   function renderLine() {
     const box = document.getElementById("line-svg-box");
     if (!box) return;
     const route = state.route ? ROUTES[state.route].areas : null;
-    const P = {};
-    for (const [id, c] of Object.entries(LINE_AREAS)) P[id] = c.pos || onLoop(c.deg);
-    const nrt = [LINE_W - 92, 44], hnd = [P.shinagawa[0], LINE_H - 40];
-    // ピンク（京急・都営浅草線・京成の直通）：羽田→品川→輪の外側を通って新橋・東銀座・日本橋→人形町→浅草→成田
-    const pinkPts = [hnd, loopOut(178, 0)];
-    for (let d = 172; d >= 92; d -= 4) pinkPts.push(loopOut(d, 16));
-    pinkPts.push(P["ningyocho-kayabacho"], P.asakusa, [P.asakusa[0], nrt[1] + 44], [nrt[0], nrt[1] + 44], [nrt[0], nrt[1] + 17]);
-    const pinkPath = "M" + pinkPts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" L");
-    // 青（京成スカイライナー）：日暮里→成田
-    const nip = P.nippori;
-    const bluePath = `M${nip[0].toFixed(1)},${nip[1].toFixed(1)} L${nip[0].toFixed(1)},${nrt[1]} L${(nrt[0] - 48).toFixed(1)},${nrt[1]}`;
-    // オレンジ（中央線）：新宿→東京
-    const orangePath = `M${P.shinjuku[0].toFixed(1)},${P.shinjuku[1].toFixed(1)} L${P["tokyo-station"][0].toFixed(1)},${P["tokyo-station"][1].toFixed(1)}`;
+    const { P, nihonbashi, pinkEnd } = linePositions();
+    const hnd = [P.shinagawa[0], LINE_H - 50];
+    // ピンク：羽田→品川→新橋→銀座→東京・日本橋（輪の外側を直線で）、日本橋→人形町→浅草→成田（一直線）
+    const pinkA = [hnd, onLoop(180, OFF), onLoop(142, OFF), onLoop(116, OFF), nihonbashi];
+    // 青：京成上野→日暮里→成田
+    const nip = onLoop(0, OFF);
+    const blue = [onLoop(40, OFF), onLoop(20, OFF), nip, [nip[0], NRT[1] - 24], [NRT[0] - 70, NRT[1] - 24]];
+    const op = (on) => on ? 1 : .25;
 
-    let nodes = "";
-    for (const [id, c] of Object.entries(LINE_AREAS)) {
+    let tags = "";
+    for (const [id, [x, y]] of Object.entries(P)) {
       const a = areaById[id];
-      if (!a) continue;
-      const st = areaStat(id);
-      if (!counts[id]) continue;
-      const b = bucket(st.best);
-      const [x, y] = P[id];
+      if (!a || !counts[id]) continue;
+      const st = areaStat(id), b = bucket(st.best), z = TAG_SIZE[TIER[id] || "S"];
       const name = a.name.ja.replace("・", "／");
-      const fs = 14, w = Math.round(textW(name, fs) + 22), hgt = 30, r = 13;
-      let lx, ly;  // 名札の左上
-      const gap = 16, dy = c.dy || 0;
-      if (c.side === "l") { lx = x - gap - w - 2 * r - 4; ly = y - hgt / 2 + dy; }
-      else if (c.side === "r") { lx = x + gap; ly = y - hgt / 2 + dy; }
-      else if (c.side === "in") { lx = x - gap - 12 - w - 2 * r - 4; ly = y - hgt / 2 + dy; }
-      else if (c.side === "t") { lx = x - w / 2 - r; ly = y - gap - hgt - 6; }
-      else if (c.side === "tl") { lx = x - w - 2 * r - 10; ly = y - hgt - 14; }
-      else if (c.side === "bl") { lx = x - w - 2 * r - 22; ly = y + 10; }
-      const bx = lx + w + r + 4, by = ly + hgt / 2;   // 店舗数の丸
+      const w = Math.round(textW(name, z.fs) + z.pad), total = w + z.r * 2 - 6;
+      const lx = x - total / 2, ly = y - z.h / 2, bx = lx + w + z.r - 6;
       const sel = state.area === id, dim = route && !route.includes(id);
       const air = airportsOf(id).map((k) => k === "NRT" ? "成田" : "羽田").join("・");
-      nodes += `<g class="area${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}" data-area="${esc(id)}" role="button" tabindex="0"
+      tags += `<g class="area${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}" data-area="${esc(id)}" role="button" tabindex="0"
           aria-label="${esc(a.name.ja)} ${st.count}店舗、一番お得 ${b.label}${air ? "、" + air + "空港へのルート上" : ""}">
-        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#fff" stroke="#183B56" stroke-width="3"/>
-        <rect class="box" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="${hgt}" rx="4" fill="#fff" stroke="#C9C3B8" stroke-width="1.2"/>
-        <text x="${(lx + 11).toFixed(1)}" y="${(ly + 20).toFixed(1)}" font-size="${fs}" font-weight="700" fill="#183B56">${esc(name)}</text>
-        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r}" fill="${b.color}" stroke="#fff" stroke-width="2"/>
-        <text x="${bx.toFixed(1)}" y="${(by + 4.5).toFixed(1)}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${st.count}</text>
+        <rect class="box" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="${z.h}" rx="6" fill="#fff" stroke="#183B56" stroke-width="${z.stroke}"/>
+        <text x="${(lx + z.pad / 2).toFixed(1)}" y="${(y + z.fs * 0.36).toFixed(1)}" font-size="${z.fs}" font-weight="${TIER[id] ? 900 : 700}" fill="#183B56">${esc(name)}</text>
+        <circle cx="${bx.toFixed(1)}" cy="${y.toFixed(1)}" r="${z.r}" fill="${b.color}" stroke="#fff" stroke-width="3"/>
+        <text x="${bx.toFixed(1)}" y="${(y + z.r * 0.36).toFixed(1)}" font-size="${Math.round(z.r * 0.95)}" font-weight="900" fill="#fff" text-anchor="middle">${st.count}</text>
         <title>${esc(a.name.ja)}：${st.count}店舗（一番お得 ${b.label}）</title>
       </g>`;
     }
     const apt = (k, [x, y], label) => `<g class="airport${state.route === k ? " is-sel" : ""}" data-route="${k}" role="button" tabindex="0" aria-label="${label}へ向かうルート上の両替所を見る">
-        <rect x="${x - 58}" y="${y - 17}" width="116" height="34" rx="4" fill="#183B56"/>
-        <text x="${x}" y="${y + 5}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">✈ ${label}</text></g>`;
+        <rect x="${x - 80}" y="${y - 24}" width="160" height="48" rx="6" fill="#183B56"/>
+        <text x="${x}" y="${y + 7}" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">✈ ${label}</text></g>`;
     box.innerHTML = `<svg class="line-svg" viewBox="0 0 ${LINE_W} ${LINE_H}" role="img" aria-label="山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。">
-      <ellipse cx="${CX - 20}" cy="${CY + 80}" rx="52" ry="38" fill="#E3EDDC"/>
-      <text x="${CX - 20}" y="${CY + 85}" font-size="13" fill="#7C9670" text-anchor="middle">皇居</text>
-      <path d="${pinkPath}" fill="none" stroke="#E77FA8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="${state.route === "NRT" || state.route === "HND" || !state.route ? 1 : .3}"/>
-      <path d="${bluePath}" fill="none" stroke="#2A6EBB" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="${state.route === "HND" ? .25 : 1}"/>
-      <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#7FBF4D" stroke-width="10"/>
-      <path d="${orangePath}" fill="none" stroke="#EE7B30" stroke-width="7" stroke-linecap="round" opacity="${route ? .3 : 1}"/>
-      <text x="${CX - 150}" y="${CY + 160}" font-size="12" fill="#5E8F3A" font-weight="700">JR山手線</text>
-      <text x="${CX - 110}" y="${CY + 2}" font-size="12" fill="#C15F1E" font-weight="700">JR中央線</text>
-      <text x="${nip[0] + 12}" y="${nrt[1] - 10}" font-size="12" fill="#2A6EBB" font-weight="700">京成スカイライナー</text>
-      <text x="${P.asakusa[0] + 14}" y="${(P.asakusa[1] + P["ningyocho-kayabacho"][1]) / 2 + 4}" font-size="12" fill="#C2507E" font-weight="700">都営浅草線</text>
-      <text x="${hnd[0] + 14}" y="${hnd[1] - 46}" font-size="12" fill="#C2507E" font-weight="700">京急線</text>
-      ${nodes}
-      ${apt("NRT", nrt, "成田空港")}
+      <polyline points="${ptsStr(pinkA)}" fill="none" stroke="#E77FA8" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="${ptsStr([nihonbashi, pinkEnd])}" fill="none" stroke="#E77FA8" stroke-width="14" stroke-linecap="round"/>
+      <polyline points="${ptsStr(blue)}" fill="none" stroke="#2A6EBB" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" opacity="${op(state.route !== "HND")}"/>
+      <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#7FBF4D" stroke-width="20"/>
+      <line x1="${P.shinjuku[0].toFixed(1)}" y1="${CY}" x2="${P["tokyo-station"][0].toFixed(1)}" y2="${CY}" stroke="#EE7B30" stroke-width="14" stroke-linecap="round" opacity="${op(!route)}"/>
+      <text x="${CX}" y="${CY - 18}" font-size="15" fill="#C15F1E" font-weight="700" text-anchor="middle">JR中央線</text>
+      <text x="${CX}" y="${CY - RY + 52}" font-size="15" fill="#5E8F3A" font-weight="700" text-anchor="middle">JR山手線</text>
+      <text x="${nip[0] + 18}" y="${NRT[1] - 36}" font-size="15" fill="#2A6EBB" font-weight="700">京成スカイライナー</text>
+      <text x="${((nihonbashi[0] + pinkEnd[0]) / 2 + 40).toFixed(1)}" y="${((nihonbashi[1] + pinkEnd[1]) / 2 + 78).toFixed(1)}" font-size="15" fill="#C2507E" font-weight="700">都営浅草線・京成線</text>
+      <text x="${hnd[0] - 96}" y="${hnd[1] + 6}" font-size="15" fill="#C2507E" font-weight="700" text-anchor="end">京急線</text>
+      ${tags}
+      ${apt("NRT", NRT, "成田空港")}
       ${apt("HND", hnd, "羽田空港")}
     </svg>`;
 
