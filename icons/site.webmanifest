@@ -6,7 +6,7 @@
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
   ],
   "theme_color": "#183B56",
-  "background_color": "#FAF9F6",
+  "background_color": "#FFFFFF",
   "display": "standalone",
   "start_url": "/"
 }
