@@ -205,6 +205,55 @@ button{font-family:inherit;color:inherit}
 footer{margin-top:48px;background:var(--navy);color:#C8D3DD;font-size:12.5px;padding:18px 0}
 footer a{color:#fff}
 
+/* 地図／路線図の切り替え */
+.view-tabs{display:flex;gap:0;margin:0 0 -1px;position:relative;z-index:2}
+.view-tabs button{border:1px solid var(--line);border-bottom:0;background:var(--soft);padding:9px 18px;font-size:14px;font-weight:700;color:var(--sub);cursor:pointer;border-radius:6px 6px 0 0;min-height:42px}
+.view-tabs button + button{margin-left:4px}
+.view-tabs button[aria-selected="true"]{background:var(--white);color:var(--navy);border-color:var(--line)}
+.line-view{height:calc(100vh - 170px);min-height:500px;max-height:860px;overflow:auto;background:#FBFAF7;position:relative}
+.line-view[hidden],#map[hidden]{display:none}
+.line-tools{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 14px;background:rgba(251,250,247,.96);border-bottom:1px solid var(--line);font-size:13px}
+.line-tools .label{color:var(--sub);font-size:12px}
+.route-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--navy);background:var(--white);border-radius:4px;padding:4px 10px;font-size:13px;font-weight:700;cursor:pointer;min-height:34px}
+.route-btn[aria-pressed="true"]{background:var(--navy);color:#fff}
+.line-svg{display:block;width:100%;height:auto;max-width:900px;margin:0 auto}
+.line-svg .area{cursor:pointer}
+.line-svg .area:focus{outline:none}
+.line-svg .area:focus-visible .box,.line-svg .area.is-sel .box{stroke:var(--accent);stroke-width:2.5}
+.line-svg .area:hover .box{stroke:var(--navy);stroke-width:1.8}
+.line-svg .area.is-dim{opacity:.28}
+.line-svg .airport{cursor:pointer}
+.line-svg .airport:hover rect,.line-svg .airport.is-sel rect{fill:var(--accent)}
+.line-svg text{font-family:var(--font);font-feature-settings:"palt" 1}
+.line-list{display:none;list-style:none;margin:0;padding:6px 0 12px}
+.line-list li{position:relative}
+.line-list button{display:grid;grid-template-columns:44px 1fr auto;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:0 14px 0 0;min-height:56px;cursor:pointer}
+.line-list button:hover{background:var(--soft)}
+.line-list .rail{position:relative;align-self:stretch}
+.line-list .rail::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:6px;background:#7FBF4D}
+.line-list li:first-child .rail::before{top:50%}
+.line-list .branch .rail::after{content:"";position:absolute;left:31px;top:-6px;bottom:50%;border-left:3px dashed #E77FA8}
+.line-list .node{position:absolute;left:12px;top:50%;width:20px;height:20px;margin-top:-10px;border-radius:50%;border:3px solid #fff;outline:1px solid rgba(0,0,0,.15)}
+.line-list .branch .node{left:25px;width:16px;height:16px;margin-top:-8px}
+.line-list .branch .nm{padding-left:8px}
+.line-list .branch .sub2{padding-left:8px}
+.line-list .nm{font-weight:700;color:var(--navy);font-size:15px;line-height:1.4}
+.line-list .sub2{display:block;font-size:12px;color:var(--sub)}
+.line-list .air{display:inline-block;font-size:11px;font-weight:700;color:var(--navy);border:1px solid var(--line);border-radius:3px;padding:0 5px;margin-right:4px}
+.line-list .right{text-align:right;white-space:nowrap;font-size:13px}
+.line-list li.is-dim{opacity:.35}
+.line-list li.is-sel button{background:var(--soft)}
+.area-over{list-style:none;margin:0;padding:0}
+.area-over li{border-bottom:1px solid var(--line)}
+.area-over button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:10px 16px;cursor:pointer}
+.area-over button:hover{background:var(--bg)}
+.area-over .nm{font-weight:700;color:var(--navy)}
+.area-over .sub2{font-size:12px;color:var(--sub)}
+@media (max-width:960px){
+  .line-view{height:auto;min-height:0;max-height:none}
+  .line-svg{display:none}
+  .line-list{display:block}
+}
 @media (max-width:960px){
   .hero{grid-template-columns:1fr;padding:22px 0 16px}
   .hero h1{font-size:26px}
@@ -284,9 +333,22 @@ footer a{color:#fff}
   </div>
 
   <div class="wrap">
+    <div class="view-tabs" role="tablist" aria-label="探し方">
+      <button type="button" role="tab" id="tab-map" aria-controls="map" aria-selected="true">地図で探す</button>
+      <button type="button" role="tab" id="tab-line" aria-controls="line-view" aria-selected="false">路線図で探す</button>
+    </div>
     <section class="explorer" aria-label="両替所の地図">
       <div class="map-wrap">
-        <div id="map"></div>
+        <div id="map" role="tabpanel" aria-labelledby="tab-map"></div>
+        <div id="line-view" class="line-view" role="tabpanel" aria-labelledby="tab-line" hidden>
+          <div class="line-tools">
+            <span class="label">空港へ向かう途中で両替するなら</span>
+            <button type="button" class="route-btn" data-route="NRT" aria-pressed="false">✈ 成田空港へのルート</button>
+            <button type="button" class="route-btn" data-route="HND" aria-pressed="false">✈ 羽田空港へのルート</button>
+          </div>
+          <div id="line-svg-box"></div>
+          <ul class="line-list" id="line-list"></ul>
+        </div>
         <div class="map-hint" aria-hidden="true">ピンや値札を押すと、店舗の場所と詳細が見られます</div>
       </div>
       <aside class="panel" id="panel" aria-live="polite">
@@ -386,7 +448,14 @@ const HOLIDAYS = new Set([
   "2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"
 ]);
 const NARROW = window.matchMedia("(max-width: 960px)");
-const state = { dir: "buy", cur: "USD", area: null, selected: null, openOnly: false, sort: "fee", me: null };
+const state = { dir: "buy", cur: "USD", area: null, selected: null, openOnly: false, sort: "fee", me: null, view: "map", route: null };
+// 空港へ向かうルート上のエリア
+const ROUTES = {
+  NRT: { name: "成田空港", areas: ["nippori", "ueno-okachimachi", "asakusa", "ningyocho-kayabacho", "tokyo-station", "ginza-yurakucho", "shinbashi", "shinagawa"],
+         note: "京成スカイライナー（日暮里・京成上野）、または都営浅草線・京成線の直通（品川〜新橋〜東銀座〜日本橋〜人形町〜浅草）" },
+  HND: { name: "羽田空港", areas: ["shinagawa", "shinbashi", "ginza-yurakucho", "tokyo-station", "ningyocho-kayabacho", "asakusa"],
+         note: "京急線・都営浅草線の直通（浅草〜人形町〜日本橋〜東銀座〜新橋〜品川）" }
+};
 
 // ===== 小さな関数 =====
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -448,7 +517,7 @@ async function main() {
   const gmapUrl = (s) => s.google_maps_url || (hasLoc(s) ? `https://www.google.com/maps/search/?api=1&query=${s.location.lat},${s.location.lng}` : null);
   const pageUrl = (s) => `/store/${encodeURIComponent(s.id)}/`;
   const dirJa = () => state.dir === "buy" ? "円→外貨" : "外貨→円";
-  const visible = (s) => (!state.area || s.area_id === state.area) && (!state.openOnly || openStatus(s) === "open");
+  const visible = (s) => (!state.area || s.area_id === state.area) && (!state.route || ROUTES[state.route].areas.includes(s.area_id)) && (!state.openOnly || openStatus(s) === "open");
   const meDist = (s) => state.me && hasLoc(s) ? distM(state.me, s.location) : null;
 
   // 掲載店舗数などはデータから自動で表示
@@ -517,13 +586,17 @@ async function main() {
   const head = document.getElementById("panel-head"), body = document.getElementById("panel-body");
   function renderList() {
     if (state.selected) return;
+    if (state.view === "line" && !state.area && !state.route) { renderAreaOverview(); return; }
     const bounds = map.getBounds();
-    let rows = open.filter((s) => visible(s) && (!hasLoc(s) || bounds.contains([s.location.lat, s.location.lng])))
+    const byMap = state.view === "map";
+    let rows = open.filter((s) => visible(s) && (!byMap || !hasLoc(s) || bounds.contains([s.location.lat, s.location.lng])))
       .map((s) => ({ s, fee: feeOf(s), d: meDist(s) }));
     rows.sort(state.sort === "near" && state.me ? (a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) : (a, b) => (a.fee ?? Infinity) - (b.fee ?? Infinity));
-    const title = state.area ? areaById[state.area]?.name.ja + "の両替所" : "地図に表示中の両替所";
+    const title = state.area ? areaById[state.area]?.name.ja + "の両替所"
+      : state.route ? ROUTES[state.route].name + "へ向かうルート上の両替所" : "地図に表示中の両替所";
     head.innerHTML = `<h2>${esc(title)}</h2>
       <span class="sub num">${rows.length}件${state.openOnly ? "（いま営業中）" : ""}・${esc(CUR[state.cur].ja)}（${dirJa()}）</span>
+      ${state.route && !state.area ? `<span class="sub">${esc(ROUTES[state.route].note)}</span>` : ""}
       <div class="sortbar" role="group" aria-label="並び順">
         <button type="button" data-sort="fee" aria-pressed="${state.sort === "fee"}">手数料が安い順</button>
         <button type="button" data-sort="near" aria-pressed="${state.sort === "near"}" ${state.me ? "" : "disabled title='「現在地の近くを探す」を押すと使えます'"}>近い順</button>
@@ -544,9 +617,13 @@ async function main() {
     if (b && !b.disabled) { state.sort = b.dataset.sort; renderList(); }
   });
   body.addEventListener("click", (e) => {
+    const ap = e.target.closest("[data-area-pick]");
+    if (ap) { setArea(ap.dataset.areaPick, state.view === "map"); return; }
     const b = e.target.closest("[data-id]");
-    if (b) select(b.dataset.id, { pan: true });
+    if (b) select(b.dataset.id, { pan: state.view === "map", fromMap: state.view === "line" });
     if (e.target.closest(".detail-back")) select(null);
+    const sm = e.target.closest("[data-showmap]");
+    if (sm) { setView("map"); setTimeout(() => select(sm.dataset.showmap, { pan: true }), 60); }
     const t = e.target.closest(".thumbs button");
     if (t) {
       const img = body.querySelector(".detail-photo"); img.src = t.dataset.src; img.alt = t.dataset.alt;
@@ -601,6 +678,7 @@ async function main() {
         <p class="note">手数料率の確認日：${!rec ? "未確認" : rec.checked_at ? esc(rec.checked_at.slice(0, 10).replaceAll("-", "/")) : "確認日未入力"}</p>
         <div class="links">
           ${g ? `<a class="btn btn-primary" href="${esc(g)}" target="_blank" rel="noopener">Googleマップで道順を見る</a>` : ""}
+          ${state.view === "line" && hasLoc(s) ? `<button type="button" class="btn" data-showmap="${esc(s.id)}">地図で場所を見る</button>` : ""}
           <a class="btn" href="${pageUrl(s)}">店舗のページ</a>
           ${s.official_url ? `<a class="btn" href="${esc(s.official_url)}" target="_blank" rel="noopener">公式サイト</a>` : ""}
           ${s.blog_url ? `<a class="btn" href="${esc(s.blog_url)}" target="_blank" rel="noopener">比較記事</a>` : ""}
@@ -616,7 +694,7 @@ async function main() {
     const s = open.find((x) => x.id === id);
     if (!s) return;
     renderDetail(s);
-    if (hasLoc(s)) {
+    if (hasLoc(s) && state.view === "map") {
       if (opt.pan || !map.getBounds().contains([s.location.lat, s.location.lng])) map.setView([s.location.lat, s.location.lng], Math.max(map.getZoom(), 16));
       L.popup({ offset: [0, -30], closeButton: false, autoPan: true }).setLatLng([s.location.lat, s.location.lng]).setContent(popupHtml(s)).openOn(map);
     }
@@ -662,9 +740,10 @@ async function main() {
   };
   function setArea(id, fly = true) {
     state.area = id || null; state.selected = null;
-    renderAreaButtons(); renderMarkers();
+    if (state.area) state.route = null;
+    renderAreaButtons(); renderMarkers(); renderLine();
     const bnds = state.area ? areaBounds(areaById[state.area]) : null;
-    if (fly) {
+    if (fly && state.view === "map") {
       if (bnds) map.flyToBounds(bnds, { padding: [50, 50], maxZoom: 17, duration: 0.6 }); else fitAll();
     }
     renderList();
@@ -729,8 +808,193 @@ async function main() {
   document.getElementById("chain-grid").innerHTML = chains.filter((c) => chainCounts[c.id]).sort((a, b) => chainCounts[b.id] - chainCounts[a.id]).map((c) =>
     `<a href="/chain/${encodeURIComponent(c.id)}/"><strong>${esc(c.name.ja)}</strong><span class="num">${chainCounts[c.id]}店舗</span></a>`).join("");
 
+
+  // ===================== 路線図（山手線＋空港アクセス） =====================
+  const LINE_W = 900, LINE_H = 680, CX = 390, CY = 345, RX = 180, RY = 228;
+  const onLoop = (deg) => { const r = deg * Math.PI / 180; return [CX + RX * Math.sin(r), CY - RY * Math.cos(r)]; };
+  const loopOut = (deg, off) => { const r = deg * Math.PI / 180; return [CX + (RX + off) * Math.sin(r), CY - (RY + off) * Math.cos(r)]; };
+  // エリアの置き場所（deg＝山手線の輪の上の角度、真上が0度・時計回り）。side＝名札を出す向き
+  const LINE_AREAS = {
+    "ikebukuro":           { deg: 318, side: "tl" },
+    "nippori":             { deg: 14,  side: "t" },
+    "ueno-okachimachi":    { deg: 42,  side: "in" },
+    "akihabara":           { deg: 68,  side: "in" },
+    "tokyo-station":       { deg: 92,  side: "in", dy: -26 },
+    "ginza-yurakucho":     { deg: 113, side: "in" },
+    "shinbashi":           { deg: 134, side: "in" },
+    "shinagawa":           { deg: 178, side: "bl" },
+    "shibuya":             { deg: 222, side: "l" },
+    "harajuku":            { deg: 246, side: "l" },
+    "shinjuku":            { deg: 272, side: "l" },
+    "ningyocho-kayabacho": { pos: [CX + RX + 160, CY + 40],  side: "r" },
+    "asakusa":             { pos: [CX + RX + 160, CY - 150], side: "r" }
+  };
+  const LIST_ORDER = ["ikebukuro", "shinjuku", "harajuku", "shibuya", "shinagawa", "shinbashi", "ginza-yurakucho", "tokyo-station",
+                      "ningyocho-kayabacho", "akihabara", "ueno-okachimachi", "asakusa", "nippori"];
+  const BRANCH = new Set(["ningyocho-kayabacho", "asakusa"]);
+  const airportsOf = (id) => ["NRT", "HND"].filter((k) => ROUTES[k].areas.includes(id));
+  // エリアの店舗数と一番お得な手数料率（通貨・方向・営業中の絞り込みを反映）
+  function areaStat(id) {
+    const list = open.filter((s) => s.area_id === id && (!state.openOnly || openStatus(s) === "open"));
+    const fees = list.map((s) => feeOf(s)).filter((f) => f != null);
+    return { count: list.length, best: fees.length ? Math.min(...fees) : null };
+  }
+  const textW = (t, size) => [...t].reduce((w, ch) => w + (/[ -~]/.test(ch) ? size * 0.6 : size * 1.02), 0);
+
+  function renderLine() {
+    const box = document.getElementById("line-svg-box");
+    if (!box) return;
+    const route = state.route ? ROUTES[state.route].areas : null;
+    const P = {};
+    for (const [id, c] of Object.entries(LINE_AREAS)) P[id] = c.pos || onLoop(c.deg);
+    const nrt = [LINE_W - 92, 44], hnd = [P.shinagawa[0], LINE_H - 40];
+    // ピンク（京急・都営浅草線・京成の直通）：羽田→品川→輪の外側を通って新橋・東銀座・日本橋→人形町→浅草→成田
+    const pinkPts = [hnd, loopOut(178, 0)];
+    for (let d = 172; d >= 92; d -= 4) pinkPts.push(loopOut(d, 16));
+    pinkPts.push(P["ningyocho-kayabacho"], P.asakusa, [P.asakusa[0], nrt[1] + 44], [nrt[0], nrt[1] + 44], [nrt[0], nrt[1] + 17]);
+    const pinkPath = "M" + pinkPts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" L");
+    // 青（京成スカイライナー）：日暮里→成田
+    const nip = P.nippori;
+    const bluePath = `M${nip[0].toFixed(1)},${nip[1].toFixed(1)} L${nip[0].toFixed(1)},${nrt[1]} L${(nrt[0] - 48).toFixed(1)},${nrt[1]}`;
+    // オレンジ（中央線）：新宿→東京
+    const orangePath = `M${P.shinjuku[0].toFixed(1)},${P.shinjuku[1].toFixed(1)} L${P["tokyo-station"][0].toFixed(1)},${P["tokyo-station"][1].toFixed(1)}`;
+
+    let nodes = "";
+    for (const [id, c] of Object.entries(LINE_AREAS)) {
+      const a = areaById[id];
+      if (!a) continue;
+      const st = areaStat(id);
+      if (!counts[id]) continue;
+      const b = bucket(st.best);
+      const [x, y] = P[id];
+      const name = a.name.ja.replace("・", "／");
+      const fs = 14, w = Math.round(textW(name, fs) + 22), hgt = 30, r = 13;
+      let lx, ly;  // 名札の左上
+      const gap = 16, dy = c.dy || 0;
+      if (c.side === "l") { lx = x - gap - w - 2 * r - 4; ly = y - hgt / 2 + dy; }
+      else if (c.side === "r") { lx = x + gap; ly = y - hgt / 2 + dy; }
+      else if (c.side === "in") { lx = x - gap - 12 - w - 2 * r - 4; ly = y - hgt / 2 + dy; }
+      else if (c.side === "t") { lx = x - w / 2 - r; ly = y - gap - hgt - 6; }
+      else if (c.side === "tl") { lx = x - w - 2 * r - 10; ly = y - hgt - 14; }
+      else if (c.side === "bl") { lx = x - w - 2 * r - 22; ly = y + 10; }
+      const bx = lx + w + r + 4, by = ly + hgt / 2;   // 店舗数の丸
+      const sel = state.area === id, dim = route && !route.includes(id);
+      const air = airportsOf(id).map((k) => k === "NRT" ? "成田" : "羽田").join("・");
+      nodes += `<g class="area${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}" data-area="${esc(id)}" role="button" tabindex="0"
+          aria-label="${esc(a.name.ja)} ${st.count}店舗、一番お得 ${b.label}${air ? "、" + air + "空港へのルート上" : ""}">
+        <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8" fill="#fff" stroke="#183B56" stroke-width="3"/>
+        <rect class="box" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="${hgt}" rx="4" fill="#fff" stroke="#C9C3B8" stroke-width="1.2"/>
+        <text x="${(lx + 11).toFixed(1)}" y="${(ly + 20).toFixed(1)}" font-size="${fs}" font-weight="700" fill="#183B56">${esc(name)}</text>
+        <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="${r}" fill="${b.color}" stroke="#fff" stroke-width="2"/>
+        <text x="${bx.toFixed(1)}" y="${(by + 4.5).toFixed(1)}" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">${st.count}</text>
+        <title>${esc(a.name.ja)}：${st.count}店舗（一番お得 ${b.label}）</title>
+      </g>`;
+    }
+    const apt = (k, [x, y], label) => `<g class="airport${state.route === k ? " is-sel" : ""}" data-route="${k}" role="button" tabindex="0" aria-label="${label}へ向かうルート上の両替所を見る">
+        <rect x="${x - 58}" y="${y - 17}" width="116" height="34" rx="4" fill="#183B56"/>
+        <text x="${x}" y="${y + 5}" font-size="14" font-weight="700" fill="#fff" text-anchor="middle">✈ ${label}</text></g>`;
+    box.innerHTML = `<svg class="line-svg" viewBox="0 0 ${LINE_W} ${LINE_H}" role="img" aria-label="山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。">
+      <ellipse cx="${CX - 20}" cy="${CY + 80}" rx="52" ry="38" fill="#E3EDDC"/>
+      <text x="${CX - 20}" y="${CY + 85}" font-size="13" fill="#7C9670" text-anchor="middle">皇居</text>
+      <path d="${pinkPath}" fill="none" stroke="#E77FA8" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="${state.route === "NRT" || state.route === "HND" || !state.route ? 1 : .3}"/>
+      <path d="${bluePath}" fill="none" stroke="#2A6EBB" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" opacity="${state.route === "HND" ? .25 : 1}"/>
+      <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#7FBF4D" stroke-width="10"/>
+      <path d="${orangePath}" fill="none" stroke="#EE7B30" stroke-width="7" stroke-linecap="round" opacity="${route ? .3 : 1}"/>
+      <text x="${CX - 150}" y="${CY + 160}" font-size="12" fill="#5E8F3A" font-weight="700">JR山手線</text>
+      <text x="${CX - 110}" y="${CY + 2}" font-size="12" fill="#C15F1E" font-weight="700">JR中央線</text>
+      <text x="${nip[0] + 12}" y="${nrt[1] - 10}" font-size="12" fill="#2A6EBB" font-weight="700">京成スカイライナー</text>
+      <text x="${P.asakusa[0] + 14}" y="${(P.asakusa[1] + P["ningyocho-kayabacho"][1]) / 2 + 4}" font-size="12" fill="#C2507E" font-weight="700">都営浅草線</text>
+      <text x="${hnd[0] + 14}" y="${hnd[1] - 46}" font-size="12" fill="#C2507E" font-weight="700">京急線</text>
+      ${nodes}
+      ${apt("NRT", nrt, "成田空港")}
+      ${apt("HND", hnd, "羽田空港")}
+    </svg>`;
+
+    // スマホ用：縦の路線図
+    const ul = document.getElementById("line-list");
+    ul.innerHTML = LIST_ORDER.filter((id) => counts[id] && areaById[id]).map((id) => {
+      const st = areaStat(id), b = bucket(st.best), a = areaById[id];
+      const dim = route && !route.includes(id);
+      const air = airportsOf(id).map((k) => `<span class="air">✈ ${k === "NRT" ? "成田" : "羽田"}</span>`).join("");
+      return `<li class="${BRANCH.has(id) ? "branch " : ""}${dim ? "is-dim " : ""}${state.area === id ? "is-sel" : ""}">
+        <button type="button" data-area="${esc(id)}">
+          <span class="rail"><span class="node" style="background:${b.color}"></span></span>
+          <span><span class="nm">${esc(a.name.ja)}</span><span class="sub2">${air}${BRANCH.has(id) ? "都営浅草線" : ""}</span></span>
+          <span class="right num">${st.count}店舗<br><span class="badge" style="background:${b.color}">${b.label}</span></span>
+        </button></li>`;
+    }).join("");
+    document.querySelectorAll(".route-btn").forEach((x) => x.setAttribute("aria-pressed", state.route === x.dataset.route));
+  }
+
+  // 路線図表示で何も選んでいないとき：エリアごとの一番お得な手数料率
+  function renderAreaOverview() {
+    if (NARROW.matches) {  // スマホでは上の縦の路線図が同じ役割なので、案内だけ出す
+      head.innerHTML = `<h2>エリアを選んでください</h2><span class="sub">路線図のエリアを押すと、ここに両替所の一覧が出ます。</span>`;
+      body.innerHTML = "";
+      return;
+    }
+    const rows = usedAreas.map((a) => ({ a, st: areaStat(a.id) })).sort((x, y) => (x.st.best ?? Infinity) - (y.st.best ?? Infinity));
+    head.innerHTML = `<h2>エリアから選ぶ</h2><span class="sub">${esc(CUR[state.cur].ja)}（${dirJa()}）で一番お得な店舗の手数料率${state.openOnly ? "（いま営業中）" : ""}</span>`;
+    body.innerHTML = `<ul class="area-over">${rows.map(({ a, st }) => {
+      const b = bucket(st.best);
+      const air = airportsOf(a.id).map((k) => k === "NRT" ? "✈成田" : "✈羽田").join(" ");
+      return `<li><button type="button" data-area-pick="${esc(a.id)}"><span><span class="nm">${esc(a.name.ja)}</span><br><span class="sub2 num">${st.count}店舗${air ? "　" + air : ""}</span></span>
+        <span class="badge" style="background:${b.color}">${b.label}</span></button></li>`;
+    }).join("")}</ul>`;
+  }
+
+  function pickArea(id) {
+    state.selected = null;
+    setArea(state.area === id ? null : id, false);
+    if (NARROW.matches) document.getElementById("panel").scrollIntoView({ block: "start" });
+  }
+  function pickRoute(k) {
+    state.route = state.route === k ? null : k;
+    state.area = null; state.selected = null;
+    renderAreaButtons(); refresh();
+  }
+  const lineView = document.getElementById("line-view");
+  lineView.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-route]");
+    if (r) { pickRoute(r.dataset.route); return; }
+    const a = e.target.closest("[data-area]");
+    if (a) pickArea(a.dataset.area);
+  });
+  lineView.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const r = e.target.closest("g[data-route]"), a = e.target.closest("g[data-area]");
+    if (r) { e.preventDefault(); pickRoute(r.dataset.route); }
+    else if (a) { e.preventDefault(); pickArea(a.dataset.area); }
+  });
+
+  // ===== 地図／路線図の切り替え =====
+  const tabMap = document.getElementById("tab-map"), tabLine = document.getElementById("tab-line");
+  function setView(v, push = true) {
+    state.view = v;
+    tabMap.setAttribute("aria-selected", v === "map"); tabLine.setAttribute("aria-selected", v === "line");
+    document.getElementById("map").hidden = v !== "map";
+    lineView.hidden = v !== "line";
+    document.querySelector(".map-hint").hidden = v !== "map";
+    if (v === "map") {
+      state.route = null;
+      setTimeout(() => {
+        map.invalidateSize();
+        const bnds = state.area ? areaBounds(areaById[state.area]) : null;
+        if (bnds) map.fitBounds(bnds, { padding: [50, 50], maxZoom: 17 });
+      }, 30);
+    }
+    if (push) history.replaceState(null, "", v === "line" ? "#line" : location.pathname + location.search);
+    refresh();
+  }
+  tabMap.addEventListener("click", () => setView("map"));
+  tabLine.addEventListener("click", () => setView("line"));
+  [tabMap, tabLine].forEach((t) => t.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const o = t === tabMap ? tabLine : tabMap; o.focus(); o.click(); }
+  }));
+
   function refresh() {
     renderMarkers();
+    renderLine();
     if (state.selected) renderDetail(open.find((x) => x.id === state.selected)); else renderList();
     renderAllTable();
   }
@@ -756,7 +1020,7 @@ async function main() {
   fitAll();
   setTimeout(fitAll, 300);
   lastTag = map.getZoom() >= TAG_ZOOM;
-  refresh();
+  if (location.hash === "#line") setView("line", false); else refresh();
   // 店舗ページ・エリアページからのリンク（/?store=◯◯、/?area=◯◯）
   if (params.get("area") && areaById[params.get("area")]) setTimeout(() => setArea(params.get("area")), 350);
   if (params.get("store")) setTimeout(() => select(params.get("store"), { pan: true }), 400);
