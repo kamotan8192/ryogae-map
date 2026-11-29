@@ -1,0 +1,23 @@
+東京外貨両替所マップ　ファイル一式
+
+■ このフォルダに入っているもの
+  index.html            地図のページ本体
+  stores.json など4つ   地図が読むデータ（excel_to_json.py で作り直される）
+  ryogae-map-input.xlsx 入力用のExcel（レートの金額入り。公開しない）
+  excel_to_json.py      Excel → JSON に変換するスクリプト（店舗ページも作る）
+  build_pages.py        店舗・エリア・チェーンのページとサイトマップを作る部品
+  store\ area\ chain\   自動で作られるページ（手で編集しない。毎回作り直される）
+  sitemap.xml robots.txt 検索エンジン向け（自動で作られる）
+  images\stores\        店舗の写真を入れるフォルダ
+  .gitignore            GitHubに入れないファイルの設定
+
+■ 地図を開く手順
+  1. このフォルダでPowerShellを開く（アドレス欄に powershell と入力してEnter）
+  2. py excel_to_json.py        ← Excelを直したときだけ。初回はGoogleの座標取得で1〜2分かかる
+  3. py -m http.server 8000
+  4. ブラウザで http://localhost:8000 を開き、Ctrl+F5
+
+■ 注意
+  ・Excelを編集したら、保存して閉じてから py excel_to_json.py を実行する
+  ・作業フォルダはこの1つだけにする（古いフォルダは使わない）
+  ・サーバーを起動しているPowerShellは1つだけにする（止めるときは Ctrl+C）

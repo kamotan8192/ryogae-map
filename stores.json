@@ -1,0 +1,4924 @@
+[
+  {
+    "id": "dollar-ranger-ginza3",
+    "chain_id": "dollar-ranger",
+    "name": {
+      "ja": "ドルレンジャー 銀座三丁目店",
+      "en": "Dollar Ranger Ginza 3-chome"
+    },
+    "area_id": "ginza-yurakucho",
+    "address": {
+      "ja": "東京都中央区銀座3-2-13江戸常ビル1階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.673019,
+      "lng": 139.764679
+    },
+    "nearest": [
+      {
+        "station": "銀座",
+        "exit": "C8",
+        "walk_min": 1
+      },
+      {
+        "station": "有楽町",
+        "exit": null,
+        "walk_min": 5
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "20:00"
+      ],
+      "tue": [
+        "10:00",
+        "20:00"
+      ],
+      "wed": [
+        "10:00",
+        "20:00"
+      ],
+      "thu": [
+        "10:00",
+        "20:00"
+      ],
+      "fri": [
+        "10:00",
+        "20:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": "Closed during New Year holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": false
+    },
+    "google_rating": 3.1,
+    "google_maps_url": "https://maps.app.goo.gl/yGr2t9ybkv6wE15j7",
+    "official_url": "https://d-ranger.jp/shop/ginza3cho-me/",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
+    "comment": {
+      "ja": "外貨購入なら銀座エリアで最もレートが良い。外貨購入は最小購入単位があるので注意。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "ginza-exchange",
+    "chain_id": "credo",
+    "name": {
+      "ja": "銀座エクスチェンジ",
+      "en": "Ginza Exchange"
+    },
+    "area_id": "ginza-yurakucho",
+    "address": {
+      "ja": "東京都中央区銀座8-5-18",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.668451,
+      "lng": 139.759683
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": 3,
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "12:00",
+        "17:00"
+      ],
+      "sun": [
+        "11:00",
+        "16:00"
+      ],
+      "holiday": [
+        "11:00",
+        "16:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": "Closed during New Year holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": true,
+      "reservation": true
+    },
+    "google_rating": 4.7,
+    "google_maps_url": "https://maps.app.goo.gl/b8tyZsVywz5winbB7",
+    "official_url": "https://ginza.exchange/",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
+    "comment": {
+      "ja": "外貨売却ならエリア最良。インドルピーも扱う。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "global-exchange-ginza",
+    "chain_id": "global-exchange",
+    "name": {
+      "ja": "グローバルエクスチェンジ銀座支店",
+      "en": "Global Exchange Ginza"
+    },
+    "area_id": "ginza-yurakucho",
+    "address": {
+      "ja": "https://maps.app.goo.gl/dCxG71Wc7kw1VwPh8",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.669484,
+      "lng": 139.764924
+    },
+    "nearest": [
+      {
+        "station": "銀座",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "東銀座",
+        "exit": "A1",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "なし",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": true,
+      "english_staff": true,
+      "reservation": null
+    },
+    "google_rating": 4.4,
+    "google_maps_url": "https://maps.app.goo.gl/Mtom8H2bBfQ5ZjbP7",
+    "official_url": "https://www.globalexchange.jp/ryogaejo/nihon/tokio/",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
+    "comment": {
+      "ja": "外国語対応。レートは店頭で表示されていないので問い合わせ。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "global-exchange-ginza-corona",
+    "chain_id": "global-exchange",
+    "name": {
+      "ja": "グローバルエクスチェンジ銀座コロナ支店",
+      "en": "Global Exchange Ginza corona"
+    },
+    "area_id": "ginza-yurakucho",
+    "address": {
+      "ja": "https://maps.app.goo.gl/Btax22XYGJeMMddB9",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.672122,
+      "lng": 139.767767
+    },
+    "nearest": [
+      {
+        "station": "銀座",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "銀座一丁目",
+        "exit": 11,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "なし",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": true,
+      "english_staff": true,
+      "reservation": null
+    },
+    "google_rating": 4.3,
+    "google_maps_url": "https://maps.app.goo.gl/nBjkYrgESizYrabg9",
+    "official_url": "https://www.globalexchange.jp/ryogaejo/nihon/tokio/",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
+    "comment": {
+      "ja": "外国語対応。レートは店頭で表示されていないので問い合わせ。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "yokohama-ticket-service-shibuya",
+    "chain_id": "yokohama-ticket",
+    "name": {
+      "ja": "ヨコハマチケットサービス渋谷店",
+      "en": "Yokohama Ticket Shibuya"
+    },
+    "area_id": "shibuya",
+    "address": {
+      "ja": "東京都渋谷区宇田川町26-3",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.659925,
+      "lng": 139.699109
+    },
+    "nearest": [
+      {
+        "station": "渋谷",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "18:00"
+      ],
+      "holiday": [
+        "10:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "年中無休",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.9,
+    "google_maps_url": "https://maps.app.goo.gl/UMiDCCPpeLEPn26E7",
+    "official_url": "https://yokohamaticket.co.jp/tenpo/chizu-shibuya.htm",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
+    "comment": {
+      "ja": "撮影禁止。京王井の頭線の渋谷駅やマークシティから近い。各店舗独自のレート（他店の条件は適用不可）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "access-ticket-shibuya",
+    "chain_id": "access-ticket",
+    "name": {
+      "ja": "アクセスチケット渋谷店",
+      "en": "Access Ticket Shibuya"
+    },
+    "area_id": "shibuya",
+    "address": {
+      "ja": "東京都渋谷区道玄坂2-2-1渋谷地下街5-1",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.659578,
+      "lng": 139.700381
+    },
+    "nearest": [
+      {
+        "station": "渋谷",
+        "exit": "地下A6",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        [
+          "11:00",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:00"
+        ]
+      ],
+      "tue": [
+        [
+          "11:00",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:00"
+        ]
+      ],
+      "wed": [
+        [
+          "11:00",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:00"
+        ]
+      ],
+      "thu": [
+        [
+          "11:00",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:00"
+        ]
+      ],
+      "fri": [
+        [
+          "11:00",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:00"
+        ]
+      ],
+      "sat": [
+        [
+          "11:00",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:00"
+        ]
+      ],
+      "sun": [
+        [
+          "11:00",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:00"
+        ]
+      ],
+      "holiday": [
+        [
+          "11:00",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:00"
+        ]
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.4,
+    "google_maps_url": "https://maps.app.goo.gl/7PHB4gz8R24oqv5S9",
+    "official_url": "https://www.access-ticket.com/shop/detail/39",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
+    "comment": {
+      "ja": "レート最強のアクセスチケットの渋谷店。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "sun-ticket-shibuya",
+    "chain_id": null,
+    "name": {
+      "ja": "サンチケット渋谷駅前店",
+      "en": "Sun Ticket Shibya"
+    },
+    "area_id": "shibuya",
+    "address": {
+      "ja": "渋谷区道玄坂2-6-2",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.659077,
+      "lng": 139.699263
+    },
+    "nearest": [
+      {
+        "station": "渋谷",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:30"
+      ],
+      "tue": [
+        "10:00",
+        "19:30"
+      ],
+      "wed": [
+        "10:00",
+        "19:30"
+      ],
+      "thu": [
+        "10:00",
+        "19:30"
+      ],
+      "fri": [
+        "10:00",
+        "19:30"
+      ],
+      "sat": [
+        "10:00",
+        "19:30"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 2.4,
+    "google_maps_url": "https://maps.app.goo.gl/T1LsDm2SaLZW4c4u5",
+    "official_url": "https://x.com/sun_ticket",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
+    "comment": {
+      "ja": "撮影禁止。手荷物預かりも実施。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "shibuya-exchange",
+    "chain_id": "credo",
+    "name": {
+      "ja": "渋谷エクスチェンジ",
+      "en": "Shibuya Exchange"
+    },
+    "area_id": "shibuya",
+    "address": {
+      "ja": "東京都渋谷区宇田川町13-8 スペイン坂通り",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.661255,
+      "lng": 139.698692
+    },
+    "nearest": [
+      {
+        "station": "渋谷",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "12:00",
+        "17:00"
+      ],
+      "sun": [
+        "11:00",
+        "16:00"
+      ],
+      "holiday": [
+        "11:00",
+        "16:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": "Closed during New Year holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": true
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/P8a17FHZC7NrDtsa9",
+    "official_url": "https://shibuya.exchange/",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
+    "comment": {
+      "ja": "外貨売却のレートが非常に良い。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "shibuya-exchange-taketoriya",
+    "chain_id": null,
+    "name": {
+      "ja": "渋谷エクスチェンジ竹取屋",
+      "en": "Shibuya Exchange Taketoriya"
+    },
+    "area_id": "shibuya",
+    "address": {
+      "ja": "宇田川町16-15",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.661555,
+      "lng": 139.69889
+    },
+    "nearest": [
+      {
+        "station": "渋谷",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "20:30"
+      ],
+      "tue": [
+        "11:00",
+        "20:30"
+      ],
+      "wed": [
+        "11:00",
+        "20:30"
+      ],
+      "thu": [
+        "11:00",
+        "20:30"
+      ],
+      "fri": [
+        "11:00",
+        "20:30"
+      ],
+      "sat": [
+        "11:00",
+        "20:30"
+      ],
+      "sun": [
+        "11:00",
+        "20:30"
+      ],
+      "holiday": [
+        "11:00",
+        "20:30"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.2,
+    "google_maps_url": "https://maps.app.goo.gl/1eRQfTh6yreZfVWm7",
+    "official_url": "なし",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
+    "comment": {
+      "ja": "夜遅くまで営業しているのが強み。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "sakura-currency-shibuya",
+    "chain_id": "sakura-currency",
+    "name": {
+      "ja": "渋谷エクスチェンジ",
+      "en": "Shibuya Exchange"
+    },
+    "area_id": "shibuya",
+    "address": {
+      "ja": "東京都渋谷区宇田川町26-7-1F",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.660139196624,
+      "lng": 139.698818651084
+    },
+    "nearest": [
+      {
+        "station": "渋谷",
+        "exit": "A3b",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "23:00"
+      ],
+      "tue": [
+        "11:00",
+        "23:00"
+      ],
+      "wed": [
+        "11:00",
+        "23:00"
+      ],
+      "thu": [
+        "11:00",
+        "23:00"
+      ],
+      "fri": [
+        "11:00",
+        "23:00"
+      ],
+      "sat": [
+        "11:00",
+        "23:00"
+      ],
+      "sun": [
+        "11:00",
+        "23:00"
+      ],
+      "holiday": [
+        "11:00",
+        "23:00"
+      ],
+      "closed_note": {
+        "ja": "不明。土日の営業日も不明。",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": null,
+    "google_maps_url": null,
+    "official_url": "https://sakura-currency.co.jp/shibuya/",
+    "photos": [],
+    "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
+    "comment": {
+      "ja": "外国人観光客向け。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "sakura-currency-ueno-ameyoko",
+    "chain_id": "sakura-currency",
+    "name": {
+      "ja": "サクラカレンシー上野アメ横",
+      "en": "SAKURA CURRENCY UENO AMEYOKO"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "東京都台東区上野6-4-19",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.708138,
+      "lng": 139.774891
+    },
+    "nearest": [
+      {
+        "station": "上野",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "御徒町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": null,
+      "tue": null,
+      "wed": null,
+      "thu": null,
+      "fri": null,
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "営業日、定休日共に不明。",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.0,
+    "google_maps_url": "https://maps.app.goo.gl/5YxHzNYWXaPyGn8i8",
+    "official_url": "https://sakura-currency.co.jp/ameyoko/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "外国人観光客向け。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "global-exchange-ueno",
+    "chain_id": "global-exchange",
+    "name": {
+      "ja": "グローバルエクスチェンジ上野店",
+      "en": "Global Exchange Ueno"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "https://maps.app.goo.gl/Y9kgKjArtvaKbwDr9",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.709635,
+      "lng": 139.775038
+    },
+    "nearest": [
+      {
+        "station": "上野",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "御徒町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "20:00"
+      ],
+      "tue": [
+        "11:00",
+        "20:00"
+      ],
+      "wed": [
+        "11:00",
+        "20:00"
+      ],
+      "thu": [
+        "11:00",
+        "20:00"
+      ],
+      "fri": [
+        "11:00",
+        "20:00"
+      ],
+      "sat": [
+        "11:00",
+        "20:00"
+      ],
+      "sun": [
+        "11:00",
+        "20:00"
+      ],
+      "holiday": [
+        "11:00",
+        "20:00"
+      ],
+      "closed_note": {
+        "ja": "なし",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/jk27gSqhbyPnfJG86",
+    "official_url": "https://www.globalexchange.jp/ryogaejo/nihon/tokio/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "英語対応が基本。外国人観光客向け。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "shiwa-exchange-ueno",
+    "chain_id": "shinwa-exchange",
+    "name": {
+      "ja": "新和エクスチェンジ上野店",
+      "en": "Shinwa Exchange Ueno"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "〒110-0005 東京都台東区上野６丁目３−７ ＵＰＳ三浦ビル 5F",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.708589,
+      "lng": 139.775288
+    },
+    "nearest": [
+      {
+        "station": "御徒町",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "上野広小路",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": "Closed during New Year holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/PEBHgtM2M5fyMfNy9",
+    "official_url": "https://shinwa-exchange.jp/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "外貨購入、外貨売却共にレートが良い。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "ueno-ameyoko-exchange",
+    "chain_id": null,
+    "name": {
+      "ja": "上野アメ横エクスチェンジ",
+      "en": "Ueno Ameyoko Exchange"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "〒110-0005 東京都台東区上野４丁目６−１３ 徳大寺 開運商店街第2号店舗",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.708504,
+      "lng": 139.774636
+    },
+    "nearest": [
+      {
+        "station": "上野",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "御徒町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "09:00",
+        "19:00"
+      ],
+      "tue": [
+        "09:00",
+        "19:00"
+      ],
+      "wed": [
+        "09:00",
+        "19:00"
+      ],
+      "thu": [
+        "09:00",
+        "19:00"
+      ],
+      "fri": [
+        "09:00",
+        "19:00"
+      ],
+      "sat": [
+        "09:00",
+        "19:00"
+      ],
+      "sun": [
+        "09:00",
+        "18:30"
+      ],
+      "holiday": [
+        "09:00",
+        "18:30"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": true
+    },
+    "google_rating": 4.9,
+    "google_maps_url": "https://maps.app.goo.gl/Zsr4JTP3Lit4qWD17",
+    "official_url": "https://uenoameyokomoneyexchange.com/?icadid=adx66j",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "外貨購入のレートが良い。スプレッド以外の手数料が発生する場合あり。外貨売却のレートは悪い。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "access-ticket-nippori",
+    "chain_id": "access-ticket",
+    "name": {
+      "ja": "アクセスチケット日暮里店",
+      "en": "Access Ticket Nippori"
+    },
+    "area_id": "nippori",
+    "address": {
+      "ja": "〒116-0013 東京都荒川区西日暮里２丁目１８−７",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.728968,
+      "lng": 139.771681
+    },
+    "nearest": [
+      {
+        "station": "日暮里",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "00:00",
+        "24:00"
+      ],
+      "tue": [
+        "00:00",
+        "24:00"
+      ],
+      "wed": [
+        "00:00",
+        "24:00"
+      ],
+      "thu": [
+        "00:00",
+        "24:00"
+      ],
+      "fri": [
+        "00:00",
+        "24:00"
+      ],
+      "sat": [
+        "00:00",
+        "24:00"
+      ],
+      "sun": [
+        "00:00",
+        "24:00"
+      ],
+      "holiday": [
+        "00:00",
+        "24:00"
+      ],
+      "closed_note": {
+        "ja": "無人店舗",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": false,
+      "english_staff": false,
+      "reservation": false
+    },
+    "google_rating": 3.4,
+    "google_maps_url": "https://maps.app.goo.gl/EGvRg4uLT6etYzHP6",
+    "official_url": "https://www.access-ticket.com/shop/detail/30",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "無人店舗。取扱い通貨に限りがある。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "shinwa-exchange-asakusa",
+    "chain_id": "shinwa-exchange",
+    "name": {
+      "ja": "新和エクスチェンジ浅草店",
+      "en": "Shinwa Exchange Asakusa"
+    },
+    "area_id": "asakusa",
+    "address": {
+      "ja": "〒111-0032 東京都台東区浅草１丁目３５−３５番地８ 岡ビル ２F",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.712629,
+      "lng": 139.797629
+    },
+    "nearest": [
+      {
+        "station": "浅草",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "17:00"
+      ],
+      "tue": [
+        "10:00",
+        "17:00"
+      ],
+      "wed": [
+        "10:00",
+        "17:00"
+      ],
+      "thu": [
+        "10:00",
+        "17:00"
+      ],
+      "fri": [
+        "10:00",
+        "17:00"
+      ],
+      "sat": [
+        "10:00",
+        "17:00"
+      ],
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "日曜日・祝日",
+        "en": "Sunday, Public holiday"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 5.0,
+    "google_maps_url": "https://maps.app.goo.gl/a8WhaqZPATbxMoaQ8",
+    "official_url": "https://shinwa-exchange.jp/%e5%ba%97%e8%88%97%e6%83%85%e5%a0%b1/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "外貨購入・外貨売却のレートが非常に良い。営業日は変更の可能性があり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "sakura-currency-asakusa-kaminarimon",
+    "chain_id": "sakura-currency",
+    "name": {
+      "ja": "サクラカレンシー浅草雷門店",
+      "en": "SAKURA CURRENCY ASAKUSA KAMINARIMON"
+    },
+    "area_id": "asakusa",
+    "address": {
+      "ja": "〒111-0033\n東京都台東区花川戸1丁目3-3",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.711881,
+      "lng": 139.798843
+    },
+    "nearest": [
+      {
+        "station": "浅草",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "18:00"
+      ],
+      "tue": [
+        "10:00",
+        "18:00"
+      ],
+      "wed": [
+        "10:00",
+        "18:00"
+      ],
+      "thu": [
+        "10:00",
+        "18:00"
+      ],
+      "fri": [
+        "10:00",
+        "18:00"
+      ],
+      "sat": [
+        "10:00",
+        "18:00"
+      ],
+      "sun": [
+        "10:00",
+        "18:00"
+      ],
+      "holiday": [
+        "10:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "営業日、定休日共に不明。",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": null,
+    "google_maps_url": null,
+    "official_url": "https://sakura-currency.co.jp/asakusa/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "営業しているか不明。",
+      "en": ""
+    },
+    "status": "unknown",
+    "verified_at": "2026-11-27"
+  },
+  {
+    "id": "wcs-marunouchi",
+    "chain_id": "world-currency-shop",
+    "name": {
+      "ja": "ワールドカレンシーショップ 丸の内店",
+      "en": "World Currency Shop Marunouchi"
+    },
+    "area_id": "tokyo-station",
+    "address": {
+      "ja": "東京都千代田区丸の内1-4-5 三菱UFJ信託銀行本店ビル1階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.68386,
+      "lng": 139.764326
+    },
+    "nearest": [
+      {
+        "station": "東京",
+        "exit": "丸の内北口",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "17:00"
+      ],
+      "tue": [
+        "10:00",
+        "17:00"
+      ],
+      "wed": [
+        "10:00",
+        "17:00"
+      ],
+      "thu": [
+        "10:00",
+        "17:00"
+      ],
+      "fri": [
+        "10:00",
+        "17:00"
+      ],
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "土日祝",
+        "en": "Closed Sat, Sun & holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": null,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.2,
+    "google_maps_url": "https://maps.app.goo.gl/ZpRrz8Pn5eX5ENRB9",
+    "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=42",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "wcs-matsuya-ginza",
+    "chain_id": "world-currency-shop",
+    "name": {
+      "ja": "ワールドカレンシーショップ 松屋銀座店",
+      "en": "World Currency Shop Matsuya Ginza"
+    },
+    "area_id": "ginza-yurakucho",
+    "address": {
+      "ja": "東京都中央区銀座3-6-1 松屋銀座8階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.672121,
+      "lng": 139.766387
+    },
+    "nearest": [
+      {
+        "station": "銀座",
+        "exit": "A12",
+        "walk_min": null
+      },
+      {
+        "station": "銀座一丁目",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "18:00"
+      ],
+      "tue": [
+        "11:00",
+        "18:00"
+      ],
+      "wed": [
+        "11:00",
+        "18:00"
+      ],
+      "thu": [
+        "11:00",
+        "18:00"
+      ],
+      "fri": [
+        "11:00",
+        "18:00"
+      ],
+      "sat": [
+        "11:00",
+        "18:00"
+      ],
+      "sun": [
+        "11:00",
+        "18:00"
+      ],
+      "holiday": [
+        "11:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": "Closed during New Year holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": null,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.5,
+    "google_maps_url": "https://maps.app.goo.gl/9MGyhn7Hz6EPmRMe8",
+    "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=6",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "土日祝は外貨の購入・売却とも1人100万円相当額未満まで。閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "wcs-yurakucho",
+    "chain_id": "world-currency-shop",
+    "name": {
+      "ja": "ワールドカレンシーショップ 有楽町店",
+      "en": "World Currency Shop Yurakucho"
+    },
+    "area_id": "ginza-yurakucho",
+    "address": {
+      "ja": "東京都千代田区有楽町2-10-1 東京交通会館2階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.674981,
+      "lng": 139.764615
+    },
+    "nearest": [
+      {
+        "station": "有楽町",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "銀座",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "17:00"
+      ],
+      "tue": [
+        "10:00",
+        "17:00"
+      ],
+      "wed": [
+        "10:00",
+        "17:00"
+      ],
+      "thu": [
+        "10:00",
+        "17:00"
+      ],
+      "fri": [
+        "10:00",
+        "17:00"
+      ],
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "土日祝",
+        "en": "Closed Sat, Sun & holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": null,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.0,
+    "google_maps_url": "https://maps.app.goo.gl/2Dpn8EnnHmUDiAdP7",
+    "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=7",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "wcs-shibuya",
+    "chain_id": "world-currency-shop",
+    "name": {
+      "ja": "ワールドカレンシーショップ 渋谷店",
+      "en": "World Currency Shop Shibuya"
+    },
+    "area_id": "shibuya",
+    "address": {
+      "ja": "東京都渋谷区道玄坂2-3-2 第1大外ビル7階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.659155,
+      "lng": 139.69998
+    },
+    "nearest": [
+      {
+        "station": "渋谷",
+        "exit": "A5",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "18:00"
+      ],
+      "tue": [
+        "10:00",
+        "18:00"
+      ],
+      "wed": [
+        "10:00",
+        "18:00"
+      ],
+      "thu": [
+        "10:00",
+        "18:00"
+      ],
+      "fri": [
+        "10:00",
+        "18:00"
+      ],
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "土日祝",
+        "en": "Closed Sat, Sun & holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": null,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.4,
+    "google_maps_url": "https://maps.app.goo.gl/1JaiQ6jtNFBvHDuGA",
+    "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=1",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "wcs-shinjuku-nishiguchi",
+    "chain_id": "world-currency-shop",
+    "name": {
+      "ja": "ワールドカレンシーショップ 新宿西口店",
+      "en": "World Currency Shop Shinjuku West Exit"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区西新宿1-8-1 新宿ビルディング地下2階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.690856,
+      "lng": 139.696841
+    },
+    "nearest": [
+      {
+        "station": "新宿",
+        "exit": "西口",
+        "walk_min": null
+      },
+      {
+        "station": "都庁前",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "18:00"
+      ],
+      "tue": [
+        "10:00",
+        "18:00"
+      ],
+      "wed": [
+        "10:00",
+        "18:00"
+      ],
+      "thu": [
+        "10:00",
+        "18:00"
+      ],
+      "fri": [
+        "10:00",
+        "18:00"
+      ],
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "土日祝",
+        "en": "Closed Sat, Sun & holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": null,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.2,
+    "google_maps_url": "https://maps.app.goo.gl/kzoHrEqv2M3wLNtM7",
+    "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=2",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "wcs-ueno-marui",
+    "chain_id": "world-currency-shop",
+    "name": {
+      "ja": "ワールドカレンシーショップ 上野マルイ店",
+      "en": "World Currency Shop Ueno Marui"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "東京都台東区上野6-15-1 上野マルイ6階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.711083,
+      "lng": 139.775812
+    },
+    "nearest": [
+      {
+        "station": "上野",
+        "exit": "5a",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "18:00"
+      ],
+      "tue": [
+        "11:00",
+        "18:00"
+      ],
+      "wed": [
+        "11:00",
+        "18:00"
+      ],
+      "thu": [
+        "11:00",
+        "18:00"
+      ],
+      "fri": [
+        "11:00",
+        "18:00"
+      ],
+      "sat": [
+        "11:00",
+        "18:00"
+      ],
+      "sun": [
+        "11:00",
+        "18:00"
+      ],
+      "holiday": [
+        "11:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": "Closed during New Year holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": null,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/MKSvQrNTyNxyK9dQ9",
+    "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=14",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "土日祝は外貨の購入・売却とも1人100万円相当額未満まで。閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-shimbashi",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス 新橋店",
+      "en": "Travelex Shimbashi"
+    },
+    "area_id": "ginza-yurakucho",
+    "address": {
+      "ja": "東京都港区新橋1-16-4 りそな銀行内1階ATMコーナー横",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.668106,
+      "lng": 139.756833
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": 7,
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": "A2",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:30",
+        "18:30"
+      ],
+      "tue": [
+        "10:30",
+        "18:30"
+      ],
+      "wed": [
+        "10:30",
+        "18:30"
+      ],
+      "thu": [
+        "10:30",
+        "18:30"
+      ],
+      "fri": [
+        "10:30",
+        "18:30"
+      ],
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "土日祝",
+        "en": "Closed Sat, Sun & holidays"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/texit3zebPtgAZAY8",
+    "official_url": "https://www.travelex.co.jp/stores/shimbashi/6033",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "りそな銀行内。りそなグループのキャッシュカード提示で割引レート。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-asakusa",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス 浅草店",
+      "en": "Travelex Asakusa"
+    },
+    "area_id": "asakusa",
+    "address": {
+      "ja": "東京都台東区雷門2-18-9 浅草文化観光センター1階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.710653,
+      "lng": 139.796526
+    },
+    "nearest": [
+      {
+        "station": "浅草",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "09:00",
+        "20:00"
+      ],
+      "tue": [
+        "09:00",
+        "20:00"
+      ],
+      "wed": [
+        "09:00",
+        "20:00"
+      ],
+      "thu": [
+        "09:00",
+        "20:00"
+      ],
+      "fri": [
+        "09:00",
+        "20:00"
+      ],
+      "sat": [
+        "09:00",
+        "20:00"
+      ],
+      "sun": [
+        "09:00",
+        "20:00"
+      ],
+      "holiday": [
+        "09:00",
+        "20:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.4,
+    "google_maps_url": "https://maps.app.goo.gl/LjgrmDmv2dF1pR1L6",
+    "official_url": "https://www.travelex.co.jp/stores/asakusa/6089",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "浅草文化観光センター内。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-keisei-ueno",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス 京成上野店",
+      "en": "Travelex Keisei Ueno"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "東京都台東区上野公園1-60 京成上野駅構内",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.71112,
+      "lng": 139.773768
+    },
+    "nearest": [
+      {
+        "station": "京成上野",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "上野",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "07:00",
+        "19:00"
+      ],
+      "tue": [
+        "07:00",
+        "19:00"
+      ],
+      "wed": [
+        "07:00",
+        "19:00"
+      ],
+      "thu": [
+        "07:00",
+        "19:00"
+      ],
+      "fri": [
+        "07:00",
+        "19:00"
+      ],
+      "sat": [
+        "07:00",
+        "19:00"
+      ],
+      "sun": [
+        "07:00",
+        "19:00"
+      ],
+      "holiday": [
+        "07:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.5,
+    "google_maps_url": "https://maps.app.goo.gl/V1GTZ7tce1wdbJEA8",
+    "official_url": "https://www.travelex.co.jp/stores/keisei-ueno/6019",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "京成上野駅構内。朝7時から営業。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-akihabara",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス 秋葉原店",
+      "en": "Travelex Akihabara"
+    },
+    "area_id": "akihabara",
+    "address": {
+      "ja": "東京都千代田区神田花岡町1-1 ヨドバシAkiba1階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.699078,
+      "lng": 139.774466
+    },
+    "nearest": [
+      {
+        "station": "秋葉原",
+        "exit": "A3",
+        "walk_min": 1
+      }
+    ],
+    "hours": {
+      "mon": [
+        "09:00",
+        "21:00"
+      ],
+      "tue": [
+        "09:00",
+        "21:00"
+      ],
+      "wed": [
+        "09:00",
+        "21:00"
+      ],
+      "thu": [
+        "09:00",
+        "21:00"
+      ],
+      "fri": [
+        "09:00",
+        "21:00"
+      ],
+      "sat": [
+        "09:00",
+        "21:00"
+      ],
+      "sun": [
+        "09:00",
+        "21:00"
+      ],
+      "holiday": [
+        "09:00",
+        "21:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.5,
+    "google_maps_url": "https://maps.app.goo.gl/xaQip6h8dPpGSSKEA",
+    "official_url": "https://www.travelex.co.jp/stores/akihabara/6039",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "りそなグループのキャッシュカード提示で割引レート。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-tokyo-station-jr-east",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス 東京駅 JR EAST Travel Service Center店",
+      "en": "Travelex Tokyo Station JR EAST Travel Service Center"
+    },
+    "area_id": "tokyo-station",
+    "address": {
+      "ja": "東京都千代田区丸の内1-9-1 JR東京駅丸の内北口 JR EAST Travel Service Center内",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.682402,
+      "lng": 139.766452
+    },
+    "nearest": [
+      {
+        "station": "東京",
+        "exit": "丸の内北口",
+        "walk_min": 1
+      }
+    ],
+    "hours": {
+      "mon": [
+        "08:30",
+        "20:00"
+      ],
+      "tue": [
+        "08:30",
+        "20:00"
+      ],
+      "wed": [
+        "08:30",
+        "20:00"
+      ],
+      "thu": [
+        "08:30",
+        "20:00"
+      ],
+      "fri": [
+        "08:30",
+        "20:00"
+      ],
+      "sat": [
+        "08:30",
+        "20:00"
+      ],
+      "sun": [
+        "08:30",
+        "20:00"
+      ],
+      "holiday": [
+        "08:30",
+        "20:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/utUdQvgARvrZVhks9",
+    "official_url": "https://www.travelex.co.jp/stores/tokyo-station-jr-east-travel-service-center/6098",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-yaechika",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス ヤエチカ店",
+      "en": "Travelex Yaechika"
+    },
+    "area_id": "tokyo-station",
+    "address": {
+      "ja": "東京都中央区八重洲2-1 八重洲地下街中4号",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.679728,
+      "lng": 139.77041
+    },
+    "nearest": [
+      {
+        "station": "東京",
+        "exit": "八重洲中央口",
+        "walk_min": 2
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "20:00"
+      ],
+      "tue": [
+        "10:00",
+        "20:00"
+      ],
+      "wed": [
+        "10:00",
+        "20:00"
+      ],
+      "thu": [
+        "10:00",
+        "20:00"
+      ],
+      "fri": [
+        "10:00",
+        "20:00"
+      ],
+      "sat": [
+        "10:00",
+        "20:00"
+      ],
+      "sun": [
+        "10:00",
+        "20:00"
+      ],
+      "holiday": [
+        "10:00",
+        "20:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/d7JRYU7pAiEuPuQG8",
+    "official_url": "https://www.travelex.co.jp/stores/yaechika/6002",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "八重洲地下街（ヤエチカ）内。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-ikebukuro-nishiguchi",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス 池袋西口店",
+      "en": "Travelex Ikebukuro West Exit"
+    },
+    "area_id": "ikebukuro",
+    "address": {
+      "ja": "東京都豊島区西池袋1-21-3 リビック大野ビル1階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.731681,
+      "lng": 139.709059
+    },
+    "nearest": [
+      {
+        "station": "池袋",
+        "exit": "西口",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "20:00"
+      ],
+      "tue": [
+        "10:00",
+        "20:00"
+      ],
+      "wed": [
+        "10:00",
+        "20:00"
+      ],
+      "thu": [
+        "10:00",
+        "20:00"
+      ],
+      "fri": [
+        "10:00",
+        "20:00"
+      ],
+      "sat": [
+        "10:00",
+        "18:00"
+      ],
+      "sun": [
+        "10:00",
+        "18:00"
+      ],
+      "holiday": [
+        "10:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.5,
+    "google_maps_url": "https://maps.app.goo.gl/WTGCqdQDLMPM2TpX7",
+    "official_url": "https://www.travelex.co.jp/stores/ikebukuro-nishiguchi/6067",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-keio-shinjuku",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス 京王新宿店",
+      "en": "Travelex Keio Shinjuku"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区西新宿1-1-4 京王線新宿駅西口改札横",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.690591,
+      "lng": 139.69891
+    },
+    "nearest": [
+      {
+        "station": "新宿",
+        "exit": "京王線西口改札",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "19:00"
+      ],
+      "sun": [
+        "11:00",
+        "19:00"
+      ],
+      "holiday": [
+        "11:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/uAgPvmW3t6nNvvWd9",
+    "official_url": "https://www.travelex.co.jp/stores/keio-shinjuku/6105",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "travelex-shibuya-mark-city",
+    "chain_id": "travelex",
+    "name": {
+      "ja": "トラベレックス 渋谷マークシティ店",
+      "en": "Travelex Shibuya Mark City"
+    },
+    "area_id": "shibuya",
+    "address": {
+      "ja": "東京都渋谷区道玄坂1-12-3 渋谷マークシティ イースト2階",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.658641,
+      "lng": 139.699793
+    },
+    "nearest": [
+      {
+        "station": "渋谷",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "21:00"
+      ],
+      "tue": [
+        "10:00",
+        "21:00"
+      ],
+      "wed": [
+        "10:00",
+        "21:00"
+      ],
+      "thu": [
+        "10:00",
+        "21:00"
+      ],
+      "fri": [
+        "10:00",
+        "21:00"
+      ],
+      "sat": [
+        "10:00",
+        "21:00"
+      ],
+      "sun": [
+        "10:00",
+        "20:00"
+      ],
+      "holiday": [
+        "10:00",
+        "20:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": true,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/KmmpHAxnYXcu5cjh9",
+    "official_url": "https://www.travelex.co.jp/stores/shibuya-mark-city/6075",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "平日・土曜は21時まで営業。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "viewcard-jr-ikebukuro",
+    "chain_id": "viewcard-exchange",
+    "name": {
+      "ja": "ビューカード外貨両替センター JR池袋駅店",
+      "en": "VIEW CARD Currency Exchange Center JR Ikebukuro"
+    },
+    "area_id": "ikebukuro",
+    "address": {
+      "ja": "東京都豊島区南池袋1-28-2 JR池袋駅構内",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.729963,
+      "lng": 139.711543
+    },
+    "nearest": [
+      {
+        "station": "池袋",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "08:30",
+        "20:30"
+      ],
+      "tue": [
+        "08:30",
+        "20:30"
+      ],
+      "wed": [
+        "08:30",
+        "20:30"
+      ],
+      "thu": [
+        "08:30",
+        "20:30"
+      ],
+      "fri": [
+        "08:30",
+        "20:30"
+      ],
+      "sat": [
+        "08:30",
+        "20:30"
+      ],
+      "sun": [
+        "08:30",
+        "20:30"
+      ],
+      "holiday": [
+        "08:30",
+        "20:30"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/Ts43BTxjpK9SdVim9",
+    "official_url": "https://www.travelex.co.jp/stores/viewcard-currency-exchange-center-jr-ikebukuro-station-branch/6134",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "トラベレックスが業務委託を受けて運営。クレジットカード不可。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "viewcard-jr-shinjuku-new-south",
+    "chain_id": "viewcard-exchange",
+    "name": {
+      "ja": "ビューカード外貨両替センター JR新宿駅新南店",
+      "en": "VIEW CARD Currency Exchange Center JR Shinjuku New South Gate"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都渋谷区千駄ヶ谷5-24-55 JR新宿駅新南改札横 JR EAST Travel Service Center内",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.688289,
+      "lng": 139.700771
+    },
+    "nearest": [
+      {
+        "station": "新宿",
+        "exit": "新南改札",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "08:00",
+        "19:00"
+      ],
+      "tue": [
+        "08:00",
+        "19:00"
+      ],
+      "wed": [
+        "08:00",
+        "19:00"
+      ],
+      "thu": [
+        "08:00",
+        "19:00"
+      ],
+      "fri": [
+        "08:00",
+        "19:00"
+      ],
+      "sat": [
+        "08:00",
+        "19:00"
+      ],
+      "sun": [
+        "08:00",
+        "19:00"
+      ],
+      "holiday": [
+        "08:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.7,
+    "google_maps_url": "https://maps.app.goo.gl/RxJkpThmymJYhhSk7",
+    "official_url": "https://www.travelex.co.jp/stores/viewcard-currency-exchange-center-jr-shinjuku-station-new-south-gate-branch/6138",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "トラベレックスが業務委託を受けて運営。クレジットカード不可。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "viewcard-jr-shinagawa",
+    "chain_id": "viewcard-exchange",
+    "name": {
+      "ja": "ビューカード外貨両替センター JR品川店",
+      "en": "VIEW CARD Currency Exchange Center JR Shinagawa"
+    },
+    "area_id": "shinagawa",
+    "address": {
+      "ja": "東京都港区高輪3-26-27 JR東日本品川駅構内",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.628982,
+      "lng": 139.73842
+    },
+    "nearest": [
+      {
+        "station": "品川",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "08:00",
+        "20:30"
+      ],
+      "tue": [
+        "08:00",
+        "20:30"
+      ],
+      "wed": [
+        "08:00",
+        "20:30"
+      ],
+      "thu": [
+        "08:00",
+        "20:30"
+      ],
+      "fri": [
+        "08:00",
+        "20:30"
+      ],
+      "sat": [
+        "08:00",
+        "20:30"
+      ],
+      "sun": [
+        "08:00",
+        "20:30"
+      ],
+      "holiday": [
+        "08:00",
+        "20:30"
+      ],
+      "closed_note": {
+        "ja": "",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": true,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.6,
+    "google_maps_url": "https://maps.app.goo.gl/K7Myo3wzygZ9WD117",
+    "official_url": "https://www.travelex.co.jp/stores/viewcard-currency-exchange-center-jr-shinagawa/6125",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "トラベレックスが業務委託を受けて運営。クレジットカード不可。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "the-exchange-ginza",
+    "chain_id": "the-exchange",
+    "name": {
+      "ja": "ザ・エクスチェンジ・東京銀座",
+      "en": "THE EXCHANGE TOKYO GINZA"
+    },
+    "area_id": "ginza-yurakucho",
+    "address": {
+      "ja": "〒104-0061 東京都中央区銀座4-3-7 銀座 スバルビル 4F",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.672106,
+      "lng": 139.764494
+    },
+    "nearest": [
+      {
+        "station": "銀座",
+        "exit": "B3",
+        "walk_min": null
+      },
+      {
+        "station": "有楽町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "19:00"
+      ],
+      "sun": [
+        "11:00",
+        "19:00"
+      ],
+      "holiday": [
+        "11:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "なし",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.7,
+    "google_maps_url": "https://maps.app.goo.gl/NzBxnG6bMSqftbhZ9",
+    "official_url": "https://exchange-tokyo.com/ginza/?gad_source=6&gad_campaignid=22981076092&gbraid=0AAAABBPEtorGYuT45NGt9qjePlesJNFLi&gclid=CjwKCAiAlKrYBhBuEiwA4o3xo7vxxyWFMFNhGFmY6RsIY9oBb906hS6-CkOfBQqkDC89AiuTiEyrDBoCJ6kQAvD_BwE",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "外貨購入のレートが良い。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "the-exchange-harajuku",
+    "chain_id": "the-exchange",
+    "name": {
+      "ja": "ザ・エクスチェンジ・東京原宿",
+      "en": "THE EXCHANGE TOKYO HARAJUKU"
+    },
+    "area_id": "harajuku",
+    "address": {
+      "ja": "〒150-0001 東京都渋谷区神宮前１丁目１４−２４ 原宿第5寿和ビル 5F",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.669812,
+      "lng": 139.703198
+    },
+    "nearest": [
+      {
+        "station": "原宿",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "明治神宮前",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "19:00"
+      ],
+      "sun": [
+        "11:00",
+        "19:00"
+      ],
+      "holiday": [
+        "11:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "なし",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.7,
+    "google_maps_url": "https://maps.app.goo.gl/t6taGdF4KNRb55KM7",
+    "official_url": "https://exchange-tokyo.com/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "外貨購入のレートが良い。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "interbank",
+    "chain_id": null,
+    "name": {
+      "ja": "外貨両替のインターバンク",
+      "en": "InterBank"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区西新宿1-2-12",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.693272,
+      "lng": 139.699336
+    },
+    "nearest": [
+      {
+        "station": "新宿西口",
+        "exit": "D3",
+        "walk_min": null
+      },
+      {
+        "station": "新宿",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "12:00",
+        "19:00"
+      ],
+      "sun": null,
+      "holiday": [
+        "12:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "日曜日は臨時休業",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": true
+    },
+    "google_rating": 4.8,
+    "google_maps_url": "https://maps.app.goo.gl/uGK5oJ1s3NkwmtX3A",
+    "official_url": "https://www.interbank.co.jp/?gad_source=6&gad_campaignid=18792530580&gbraid=0AAAAADvLQPLhQOAVXLKSSkPee14m6qTzx&gclid=CjwKCAiAlKrYBhBuEiwA4o3xo3dDI6v8G0Qnqf1Uv6bSrAcCpS9Eby3PNtVxfCm7X1Vrkht6GbSV7hoC0tEQAvD_BwE",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "事前予約可能。外貨購入の場合、最低購入単位あり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "access-ticket-shinjuku",
+    "chain_id": "access-ticket",
+    "name": {
+      "ja": "アクセスチケット新宿店",
+      "en": "Access Ticket Shinjuku"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区新宿3-24-8",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.692943,
+      "lng": 139.701194
+    },
+    "nearest": [
+      {
+        "station": "新宿",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "新宿三丁目",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:30"
+        ]
+      ],
+      "tue": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:30"
+        ]
+      ],
+      "wed": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:30"
+        ]
+      ],
+      "thu": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:30"
+        ]
+      ],
+      "fri": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:30"
+        ]
+      ],
+      "sat": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:30"
+        ]
+      ],
+      "sun": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:30"
+        ]
+      ],
+      "holiday": [
+        [
+          "11:30",
+          "14:00"
+        ],
+        [
+          "15:00",
+          "19:30"
+        ]
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.5,
+    "google_maps_url": "https://maps.app.goo.gl/wj83YiAeooNVZSNx6",
+    "official_url": "https://www.access-ticket.com/shop/detail/20",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "access-ticket-shinjuku-omoideyokocho",
+    "chain_id": "access-ticket",
+    "name": {
+      "ja": "アクセスチケット新宿思い出横丁店",
+      "en": "Access Ticket Shinjuku Omoideyokocho"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区西新宿1-2-13",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.693298,
+      "lng": 139.699353
+    },
+    "nearest": [
+      {
+        "station": "新宿西口",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "新宿",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "19:00"
+      ],
+      "sun": [
+        "11:00",
+        "19:00"
+      ],
+      "holiday": [
+        "11:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.6,
+    "google_maps_url": "https://maps.app.goo.gl/asbNSBTbAVk1Azeb8",
+    "official_url": "https://www.access-ticket.com/shop/detail/18",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "acccess-ticket-shinbashi",
+    "chain_id": "access-ticket",
+    "name": {
+      "ja": "アクセスチケット新橋店",
+      "en": "Access Ticket Shinbashi"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2-16-1 ニュー新橋ビル133号室",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.66625,
+      "lng": 139.757564
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": "烏森口",
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:30",
+        "19:00"
+      ],
+      "tue": [
+        "10:30",
+        "19:00"
+      ],
+      "wed": [
+        "10:30",
+        "19:00"
+      ],
+      "thu": [
+        "10:30",
+        "19:00"
+      ],
+      "fri": [
+        "10:30",
+        "19:00"
+      ],
+      "sat": [
+        "10:30",
+        "19:00"
+      ],
+      "sun": [
+        "10:30",
+        "19:00"
+      ],
+      "holiday": [
+        "10:30",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.6,
+    "google_maps_url": "https://maps.app.goo.gl/1dpqSYfJtsKKGeXy8",
+    "official_url": "https://www.access-ticket.com/shop/detail/27",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "acccess-ticket-new-shinbashi",
+    "chain_id": "access-ticket",
+    "name": {
+      "ja": "アクセスチケットニュー新橋店",
+      "en": "Access Ticket New Shinbashi"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2-16-1 ニュー新橋ビル131-5号室",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.666412,
+      "lng": 139.757462
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": "烏森口",
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "18:00"
+      ],
+      "tue": [
+        "11:00",
+        "18:00"
+      ],
+      "wed": [
+        "11:00",
+        "18:00"
+      ],
+      "thu": [
+        "11:00",
+        "18:00"
+      ],
+      "fri": [
+        "11:00",
+        "18:00"
+      ],
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "土日",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 2.5,
+    "google_maps_url": "https://maps.app.goo.gl/MUK1HBZLFb4g8J118",
+    "official_url": "https://www.access-ticket.com/shop/detail/68",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "acccess-ticket-akihabara",
+    "chain_id": "access-ticket",
+    "name": {
+      "ja": "アクセスチケット秋葉原店",
+      "en": "Access Ticket Akihabara"
+    },
+    "area_id": "akihabara",
+    "address": {
+      "ja": "〒101-0021 東京都千代田区外神田1-15-8",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.698089,
+      "lng": 139.772145
+    },
+    "nearest": [
+      {
+        "station": "秋葉原",
+        "exit": "電気街口",
+        "walk_min": null
+      },
+      {
+        "station": "岩本町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "20:00"
+      ],
+      "tue": [
+        "11:00",
+        "20:00"
+      ],
+      "wed": [
+        "11:00",
+        "20:00"
+      ],
+      "thu": [
+        "11:00",
+        "20:00"
+      ],
+      "fri": [
+        "11:00",
+        "20:00"
+      ],
+      "sat": [
+        "11:00",
+        "20:00"
+      ],
+      "sun": [
+        "11:00",
+        "20:00"
+      ],
+      "holiday": [
+        "11:00",
+        "20:00"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": "unknown"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.2,
+    "google_maps_url": "https://maps.app.goo.gl/DqYnZDHRY8qsR9KW7",
+    "official_url": "https://www.access-ticket.com/shop/detail/32",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "kawaii-money-exchange-yokocho",
+    "chain_id": null,
+    "name": {
+      "ja": "かわいいマネーエクスチェンジ横丁",
+      "en": "Kawaii Money Exchange Yokocho"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "〒160-0023 東京都\n新宿区西新宿1丁目2-11",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.693121,
+      "lng": 139.699391
+    },
+    "nearest": [
+      {
+        "station": "新宿西口",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "新宿",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "19:00"
+      ],
+      "sun": null,
+      "holiday": [
+        "11:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "日曜日",
+        "en": "Sunday"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 5.0,
+    "google_maps_url": "https://maps.app.goo.gl/pcTV2ykyNYpqWC8Z8",
+    "official_url": "https://www.kawaiimoneyexchange.com/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "かわいい外観で親しみやすい。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "maturoku-ticket-ningyocho",
+    "chain_id": "marutoku-ticket",
+    "name": {
+      "ja": "マルトクチケット人形町店",
+      "en": "Marutoku Ticket Ningyocho"
+    },
+    "area_id": "ningyocho-kayabacho",
+    "address": {
+      "ja": "東京都中央区日本橋人形町2-1-4 水天宮ミサワビル1F",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.684355,
+      "lng": 139.784284
+    },
+    "nearest": [
+      {
+        "station": "人形町",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "水天宮前",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "土日祝日",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": false,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.0,
+    "google_maps_url": "https://maps.app.goo.gl/EYfywzNrBUtN7BqY7",
+    "official_url": "https://marutokuticket.com/shop/ningyocho/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "maturoku-ticket-shinbashi",
+    "chain_id": "marutoku-ticket",
+    "name": {
+      "ja": "マルトクチケット新橋本店",
+      "en": "Marutoku Ticket Shinbashi"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2-16-1ニュー新橋ビル1F（130）",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.666243,
+      "lng": 139.757499
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": "烏森口",
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:30"
+      ],
+      "tue": [
+        "10:00",
+        "19:30"
+      ],
+      "wed": [
+        "10:00",
+        "19:30"
+      ],
+      "thu": [
+        "10:00",
+        "19:30"
+      ],
+      "fri": [
+        "10:00",
+        "19:30"
+      ],
+      "sat": [
+        "10:00",
+        "16:00"
+      ],
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "日曜日・祝日",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.6,
+    "google_maps_url": "https://maps.app.goo.gl/Am7xHzPZrmcPyrCh8",
+    "official_url": "https://marutokuticket.com/shop/shinbashi/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "maturoku-ticket-shinjuku",
+    "chain_id": "marutoku-ticket",
+    "name": {
+      "ja": "マルトクチケット新宿店",
+      "en": "Marutoku Ticket Shinjuku"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区西新宿1-2-10",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.69296,
+      "lng": 139.699424
+    },
+    "nearest": [
+      {
+        "station": "新宿西口",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "新宿",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "なし",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.4,
+    "google_maps_url": "https://maps.app.goo.gl/qj8cAvizsecLjd9p8",
+    "official_url": "https://marutokuticket.com/shop/shinjyuku/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "kounan-ticket-new-shinbashi-Building",
+    "chain_id": "kounan-ticket",
+    "name": {
+      "ja": "甲南チケットニュー新橋ビル店",
+      "en": "Kounan Ticket New Shinbashi Builing"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2丁目16番1号 ニュー新橋ビル146号室",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.666282,
+      "lng": 139.757382
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": "烏森口",
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "16:00"
+      ],
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "日曜日・祝日",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.4,
+    "google_maps_url": "https://maps.app.goo.gl/AvrvibTZqCJzvgku6",
+    "official_url": "https://www.kounan.com/shop/?mode=show&seq=67",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "kounan-ticket-shinjuku",
+    "chain_id": "kounan-ticket",
+    "name": {
+      "ja": "甲南チケット新宿店",
+      "en": "Kounan Ticket Shinjuku"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区西新宿1-2-13",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.693353,
+      "lng": 139.699428
+    },
+    "nearest": [
+      {
+        "station": "新宿西口",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "新宿",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "なし",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.4,
+    "google_maps_url": "https://maps.app.goo.gl/UeobzcKiho9yvEtt7",
+    "official_url": "https://www.kounan.com/shop/?mode=show&seq=48",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "外貨購入・売却専用の窓口あり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "ticket-oz-ueno-ameyoko",
+    "chain_id": "ticket-oz",
+    "name": {
+      "ja": "チケットOZ 上野アメ横店",
+      "en": "Ticket OZ Ueno Ameyoko"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "〒１１０-０００５ 東京都台東区上野４−１−１０",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.708193,
+      "lng": 139.774607
+    },
+    "nearest": [
+      {
+        "station": "御徒町",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "上野",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.4,
+    "google_maps_url": "https://maps.app.goo.gl/yGGrWhsDyc1Tdri37",
+    "official_url": "https://www.web-oz.net/category/2068271.html",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "ticket-oz-okachimachi",
+    "chain_id": "ticket-oz",
+    "name": {
+      "ja": "チケットOZ 御徒町駅前店",
+      "en": "Ticket OZ Okachimachi"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "東京都台東区上野３−２８−９",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.7077353977616,
+      "lng": 139.774081617963
+    },
+    "nearest": [
+      {
+        "station": "御徒町",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "上野",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": null,
+    "google_maps_url": null,
+    "official_url": "https://www.web-oz.net/category/2068271.html",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "閉鎖されている可能性あり。",
+      "en": ""
+    },
+    "status": "unknown",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "ticket-oz-shinjuku",
+    "chain_id": "ticket-oz",
+    "name": {
+      "ja": "チケットOZ 新宿店",
+      "en": "Ticket OZ Shinjuku"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区西新宿１−２−１３",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.693302,
+      "lng": 139.699389
+    },
+    "nearest": [
+      {
+        "station": "新宿西口",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "新宿",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.5,
+    "google_maps_url": "https://maps.app.goo.gl/xENRVHuad4HVH8Nd8",
+    "official_url": "https://www.web-oz.net/category/2068271.html",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "dollar-ranger-shinjuku-nishiguchi",
+    "chain_id": "dollar-ranger",
+    "name": {
+      "ja": "ドルレンジャー 新宿西口店",
+      "en": "Dollar Ranger Shinjuku Nishiguchi"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区西新宿7-1-2",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.693874,
+      "lng": 139.699244
+    },
+    "nearest": [
+      {
+        "station": "新宿西口",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "西武新宿",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "20:00"
+      ],
+      "tue": [
+        "10:00",
+        "20:00"
+      ],
+      "wed": [
+        "10:00",
+        "20:00"
+      ],
+      "thu": [
+        "10:00",
+        "20:00"
+      ],
+      "fri": [
+        "10:00",
+        "20:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "19:00"
+      ],
+      "holiday": [
+        "10:00",
+        "19:00"
+      ],
+      "closed_note": {
+        "ja": "年末年始",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.8,
+    "google_maps_url": "https://maps.app.goo.gl/DsP5bcAYrk1nmLAw8",
+    "official_url": "https://d-ranger.jp/shop/shinjuku/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "日本円から外貨購入のレートが非常に良い。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "dollar-ranger-yaesu",
+    "chain_id": "dollar-ranger",
+    "name": {
+      "ja": "ドルレンジャー トフロム八重洲店",
+      "en": "Dollar Ranger Tofuromu Yaesu"
+    },
+    "area_id": "tokyo-station",
+    "address": {
+      "ja": "東京都中央区八重洲一丁目9番1号 / 6番1号",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.681074,
+      "lng": 139.771009
+    },
+    "nearest": [
+      {
+        "station": "東京",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "日本橋",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        [
+          "10:00",
+          "15:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "tue": [
+        [
+          "10:00",
+          "15:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "wed": [
+        [
+          "10:00",
+          "15:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "thu": [
+        [
+          "10:00",
+          "15:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "fri": [
+        [
+          "10:00",
+          "15:00"
+        ],
+        [
+          "16:00",
+          "20:00"
+        ]
+      ],
+      "sat": null,
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "土曜祝日",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.0,
+    "google_maps_url": "https://maps.app.goo.gl/4ThdsLAnfsoBTYaC7",
+    "official_url": "https://d-ranger.jp/shop/tokyo-yaesu/",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": null
+  },
+  {
+    "id": "yokohama-ticket-service-shinjuku-minamiguchi",
+    "chain_id": "yokohama-ticket",
+    "name": {
+      "ja": "ヨコハマチケットサービス新宿南口店（本店）",
+      "en": "Yokohama Ticket Service Shinjuku South Exit (Main Store)"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区新宿4-2-9",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.689364,
+      "lng": 139.702695
+    },
+    "nearest": [
+      {
+        "station": "新宿",
+        "exit": "南口",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "18:00"
+      ],
+      "sun": [
+        "10:00",
+        "18:00"
+      ],
+      "holiday": [
+        "10:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "年中無休",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": null,
+      "sell_foreign": null,
+      "credit_card": null,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.2,
+    "google_maps_url": "https://maps.app.goo.gl/TBG8nTnRhRPLwetX9",
+    "official_url": "https://yokohamaticket.co.jp/tenpo/chizu-shinjuku.htm",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "各店舗独自のレート（他店の条件は適用不可）。本店。近隣（新宿・西新宿・代々木周辺）は無料デリバリーあり。外貨両替の取扱いは要確認。",
+      "en": ""
+    },
+    "status": "unknown",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "yokohama-ticket-service-shinjuku-higashiguchi",
+    "chain_id": "yokohama-ticket",
+    "name": {
+      "ja": "ヨコハマチケットサービス新宿東口店",
+      "en": "Yokohama Ticket Service Shinjuku East Exit"
+    },
+    "area_id": "shinjuku",
+    "address": {
+      "ja": "東京都新宿区新宿3-36-12",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.690646,
+      "lng": 139.702195
+    },
+    "nearest": [
+      {
+        "station": "新宿",
+        "exit": "東口",
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "19:00"
+      ],
+      "tue": [
+        "11:00",
+        "19:00"
+      ],
+      "wed": [
+        "11:00",
+        "19:00"
+      ],
+      "thu": [
+        "11:00",
+        "19:00"
+      ],
+      "fri": [
+        "11:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "18:00"
+      ],
+      "sun": [
+        "11:00",
+        "18:00"
+      ],
+      "holiday": [
+        "11:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "年中無休",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": null,
+      "sell_foreign": null,
+      "credit_card": null,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.3,
+    "google_maps_url": "https://maps.app.goo.gl/TbMX3Jp6v1QxrvPdA",
+    "official_url": "https://yokohamaticket.co.jp/tenpo/chizu-shinjuku_higashi.htm",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "各店舗独自のレート（他店の条件は適用不可）。外貨両替の取扱いは要確認。",
+      "en": ""
+    },
+    "status": "unknown",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "yokohama-ticket-service-ueno",
+    "chain_id": "yokohama-ticket",
+    "name": {
+      "ja": "ヨコハマチケットサービス上野店",
+      "en": "Yokohama Ticket Service Ueno"
+    },
+    "area_id": "ueno-okachimachi",
+    "address": {
+      "ja": "東京都台東区上野4-9-5 早田ビル",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.710006,
+      "lng": 139.773807
+    },
+    "nearest": [
+      {
+        "station": "上野",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "19:00"
+      ],
+      "sun": [
+        "10:00",
+        "18:00"
+      ],
+      "holiday": [
+        "10:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "年中無休",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": null,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.6,
+    "google_maps_url": "https://maps.app.goo.gl/Xs6P7QBVG8dXD1as5",
+    "official_url": "https://yokohamaticket.co.jp/tenpo/chizu-ueno.htm",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "各店舗独自のレート（他店の条件は適用不可）。近隣（上野・東上野・池之端・湯島周辺）は無料デリバリーあり。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-11-29"
+  },
+  {
+    "id": "yokohama-ticket-service-ikebukuro",
+    "chain_id": "yokohama-ticket",
+    "name": {
+      "ja": "ヨコハマチケットサービス池袋店",
+      "en": "Yokohama Ticket Service Ikebukuro"
+    },
+    "area_id": "ikebukuro",
+    "address": {
+      "ja": "東京都豊島区東池袋1-39-5",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.732193,
+      "lng": 139.714129
+    },
+    "nearest": [
+      {
+        "station": "池袋",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "18:00"
+      ],
+      "sun": [
+        "10:00",
+        "18:00"
+      ],
+      "holiday": [
+        "10:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "年中無休",
+        "en": "Open every day"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": null,
+      "sell_foreign": null,
+      "credit_card": null,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 4.2,
+    "google_maps_url": "https://maps.app.goo.gl/vDT43QJq6TWsF4618",
+    "official_url": "https://yokohamaticket.co.jp/tenpo/chizu-ikebukuro.htm",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "各店舗独自のレート（他店の条件は適用不可）。外貨両替の取扱いは要確認。",
+      "en": ""
+    },
+    "status": "unknown",
+    "verified_at": "2026-11-29"
+  }
+]

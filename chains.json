@@ -1,0 +1,156 @@
+[
+  {
+    "id": "dollar-ranger",
+    "name": {
+      "ja": "ドルレンジャー",
+      "en": "Dollar Ranger"
+    },
+    "type": "kinken",
+    "official_url": "https://d-ranger.jp/",
+    "rate_disclosure": "web",
+    "credit_card": false
+  },
+  {
+    "id": "travelex",
+    "name": {
+      "ja": "トラベレックス",
+      "en": "Travelex"
+    },
+    "type": "exchange",
+    "official_url": "https://www.travelex.co.jp/",
+    "rate_disclosure": "store",
+    "credit_card": true
+  },
+  {
+    "id": "global-exchange",
+    "name": {
+      "ja": "グローバルエクスチェンジ",
+      "en": "Global Exchange"
+    },
+    "type": "exchange",
+    "official_url": "https://www.globalexchange.jp/",
+    "rate_disclosure": "phone",
+    "credit_card": false
+  },
+  {
+    "id": "credo",
+    "name": {
+      "ja": "CREDO",
+      "en": "CREDO"
+    },
+    "type": "financial",
+    "official_url": "https://credo-llc.net/",
+    "rate_disclosure": "web",
+    "credit_card": false
+  },
+  {
+    "id": "sakura-currency",
+    "name": {
+      "ja": "サクラカレンシー",
+      "en": "SAKURA CURRENCY"
+    },
+    "type": "exchange",
+    "official_url": "https://sakura-currency.co.jp/",
+    "rate_disclosure": "phone",
+    "credit_card": false
+  },
+  {
+    "id": "shinwa-exchange",
+    "name": {
+      "ja": "新和エクスチェンジ",
+      "en": "Shinwa Exchange"
+    },
+    "type": "exchange",
+    "official_url": "https://shinwa-exchange.jp/",
+    "rate_disclosure": "web",
+    "credit_card": false
+  },
+  {
+    "id": "world-currency-shop",
+    "name": {
+      "ja": "ワールドカレンシーショップ",
+      "en": "World Currency Shop"
+    },
+    "type": "exchange",
+    "official_url": "https://www.tokyo-card.co.jp/wcs/",
+    "rate_disclosure": "web",
+    "credit_card": false
+  },
+  {
+    "id": "viewcard-exchange",
+    "name": {
+      "ja": "ビューカード外貨両替センター",
+      "en": "VIEW CARD Currency Exchange Center"
+    },
+    "type": "exchange",
+    "official_url": "https://www.travelex.co.jp/stores-by-area",
+    "rate_disclosure": "store",
+    "credit_card": false
+  },
+  {
+    "id": "access-ticket",
+    "name": {
+      "ja": "アクセスチケット",
+      "en": "Access Ticket"
+    },
+    "type": "kinken",
+    "official_url": null,
+    "rate_disclosure": "store",
+    "credit_card": false
+  },
+  {
+    "id": "yokohama-ticket",
+    "name": {
+      "ja": "ヨコハマチケットサービス",
+      "en": "Yokohama Ticket Service"
+    },
+    "type": "kinken",
+    "official_url": "https://yokohamaticket.co.jp/",
+    "rate_disclosure": null,
+    "credit_card": null
+  },
+  {
+    "id": "the-exchange",
+    "name": {
+      "ja": "ザ・エクスチェンジ",
+      "en": "The Exchange"
+    },
+    "type": "exchange",
+    "official_url": "https://exchange-tokyo.com/ginza/?gad_source=6&gad_campaignid=22981076092&gbraid=0AAAABBPEtorGYuT45NGt9qjePlesJNFLi&gclid=CjwKCAiAlKrYBhBuEiwA4o3xo7vxxyWFMFNhGFmY6RsIY9oBb906hS6-CkOfBQqkDC89AiuTiEyrDBoCJ6kQAvD_BwE",
+    "rate_disclosure": "web",
+    "credit_card": false
+  },
+  {
+    "id": "marutoku-ticket",
+    "name": {
+      "ja": "マルトクチケット",
+      "en": "Marutoku Ticket"
+    },
+    "type": "kinken",
+    "official_url": "https://marutokuticket.com/shop/",
+    "rate_disclosure": "store",
+    "credit_card": false
+  },
+  {
+    "id": "kounan-ticket",
+    "name": {
+      "ja": "甲南チケット",
+      "en": "Kounan Ticket"
+    },
+    "type": "kinken",
+    "official_url": "https://www.kounan.com/exchange/",
+    "rate_disclosure": "web",
+    "credit_card": false
+  },
+  {
+    "id": "ticket-oz",
+    "name": {
+      "ja": "チケットオズ",
+      "en": "Ticket OZ"
+    },
+    "type": "kinken",
+    "official_url": "https://www.web-oz.net/category/2068271.html",
+    "rate_disclosure": "web",
+    "credit_card": false
+  }
+]

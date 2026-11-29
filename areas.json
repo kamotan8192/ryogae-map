@@ -1,0 +1,307 @@
+[
+  {
+    "id": "ginza-yurakucho",
+    "name": {
+      "ja": "銀座・有楽町",
+      "en": "Ginza / Yurakucho"
+    },
+    "stations": [
+      "有楽町",
+      "銀座",
+      "東銀座",
+      "新橋"
+    ],
+    "map": {
+      "lat": 35.6717,
+      "lng": 139.764,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": 520,
+      "y": 610,
+      "label_position": "right"
+    },
+    "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
+    "status": "published"
+  },
+  {
+    "id": "shibuya",
+    "name": {
+      "ja": "渋谷",
+      "en": "Shibuya"
+    },
+    "stations": [
+      "渋谷"
+    ],
+    "map": {
+      "lat": 35.658,
+      "lng": 139.7016,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": 180,
+      "y": 700,
+      "label_position": "left"
+    },
+    "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
+    "status": "published"
+  },
+  {
+    "id": "shinjuku",
+    "name": {
+      "ja": "新宿",
+      "en": "Shinjuku"
+    },
+    "stations": [
+      "新宿",
+      "新宿三丁目",
+      "西新宿"
+    ],
+    "map": {
+      "lat": 35.6896,
+      "lng": 139.7006,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": 170,
+      "y": 420,
+      "label_position": "left"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "ueno-okachimachi",
+    "name": {
+      "ja": "上野・御徒町",
+      "en": "Ueno / Okachimachi"
+    },
+    "stations": [
+      "上野",
+      "上野御徒町",
+      "御徒町",
+      "上野広小路"
+    ],
+    "map": {
+      "lat": 35.7101,
+      "lng": 139.7745,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "nippori",
+    "name": {
+      "ja": "日暮里・西日暮里",
+      "en": "Nippori"
+    },
+    "stations": [
+      "日暮里",
+      "西日暮里"
+    ],
+    "map": {
+      "lat": 35.7278,
+      "lng": 139.771,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "asakusa",
+    "name": {
+      "ja": "浅草",
+      "en": "Asakusa"
+    },
+    "stations": [
+      "浅草"
+    ],
+    "map": {
+      "lat": 35.711,
+      "lng": 139.7967,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "tokyo-station",
+    "name": {
+      "ja": "東京駅・日本橋",
+      "en": "Tokyo Station / Nihonbashi"
+    },
+    "stations": [
+      "東京",
+      "大手町",
+      "日本橋",
+      "京橋"
+    ],
+    "map": {
+      "lat": 35.6812,
+      "lng": 139.7671,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "akihabara",
+    "name": {
+      "ja": "秋葉原",
+      "en": "Akihabara"
+    },
+    "stations": [
+      "秋葉原",
+      "末広町",
+      "岩本町"
+    ],
+    "map": {
+      "lat": 35.6984,
+      "lng": 139.7731,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "ikebukuro",
+    "name": {
+      "ja": "池袋",
+      "en": "Ikebukuro"
+    },
+    "stations": [
+      "池袋"
+    ],
+    "map": {
+      "lat": 35.7295,
+      "lng": 139.7109,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "shinagawa",
+    "name": {
+      "ja": "品川",
+      "en": "Shinagawa"
+    },
+    "stations": [
+      "品川",
+      "高輪ゲートウェイ"
+    ],
+    "map": {
+      "lat": 35.6285,
+      "lng": 139.7387,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "harajuku",
+    "name": {
+      "ja": "原宿",
+      "en": "harajuku"
+    },
+    "stations": [
+      "原宿",
+      "明治神宮前",
+      "表参道"
+    ],
+    "map": {
+      "lat": 35.6702,
+      "lng": 139.7027,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "shinbashi",
+    "name": {
+      "ja": "新橋",
+      "en": "Shinbashi"
+    },
+    "stations": [
+      "新橋"
+    ],
+    "map": {
+      "lat": 35.6662,
+      "lng": 139.7583,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  },
+  {
+    "id": "ningyocho-kayabacho",
+    "name": {
+      "ja": "人形町・茅場町",
+      "en": "Ningyocho / Kayabacho"
+    },
+    "stations": [
+      "人形町",
+      "茅場町",
+      "水天宮前"
+    ],
+    "map": {
+      "lat": 35.6863,
+      "lng": 139.7826,
+      "zoom": 16
+    },
+    "illustration": {
+      "x": null,
+      "y": null,
+      "label_position": "right"
+    },
+    "blog_url": null,
+    "status": "planned"
+  }
+]

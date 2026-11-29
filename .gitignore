@@ -1,0 +1,6 @@
+# レートの金額が入っているので公開しない
+ryogae-map-input.xlsx
+~$*.xlsx
+excel_to_json.py
+build_pages.py
+__pycache__/

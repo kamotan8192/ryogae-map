@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CREDOの店舗一覧（東京）｜場所と手数料率を比較｜東京外貨両替所マップ</title>
+<meta name="description" content="東京にあるCREDOの2店舗の場所、営業時間、米ドル・ユーロなどの手数料率の目安を地図で比較できます。">
+<link rel="canonical" href="https://map.tokyotech-express.com/chain/credo/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CREDOの店舗一覧（東京）｜場所と手数料率を比較｜東京外貨両替所マップ">
+<meta property="og:description" content="東京にあるCREDOの2店舗の場所、営業時間、米ドル・ユーロなどの手数料率の目安を地図で比較できます。">
+<meta property="og:url" content="https://map.tokyotech-express.com/chain/credo/">
+<meta property="og:site_name" content="東京外貨両替所マップ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="/assets/pages.css">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "ItemList", "url": "https://map.tokyotech-express.com/chain/credo/", "itemListElement": [{"@type": "ListItem", "position": 1, "url": "https://map.tokyotech-express.com/store/ginza-exchange/", "name": "銀座エクスチェンジ"}, {"@type": "ListItem", "position": 2, "url": "https://map.tokyotech-express.com/store/shibuya-exchange/", "name": "渋谷エクスチェンジ"}]}, {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "トップ", "item": "https://map.tokyotech-express.com/"}, {"@type": "ListItem", "position": 2, "name": "CREDOの店舗一覧"}]}]</script>
+</head>
+<body>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/"><span class="brand-mark" aria-hidden="true">¥</span>東京外貨両替所マップ</a>
+<nav aria-label="サイト内"><a href="/">地図で探す</a><a href="/#areas-list">エリア</a><a href="/#chains-list">チェーン</a></nav>
+</div></header>
+<main class="wrap">
+<nav class="crumbs" aria-label="パンくずリスト"><ol><li><a href="/">トップ</a></li><li aria-current="page">CREDOの店舗一覧</li></ol></nav>
+<h1>CREDOの店舗一覧（東京）</h1>
+<p class="lead">東京にあるCREDOの2店舗を、地図と手数料率の目安で比較できます。</p>
+<div id="map" class="map" style="margin-top:16px" role="img" aria-label="CREDOの店舗の地図"></div>
+<div class="btns"><a class="btn" href="https://credo-llc.net/" target="_blank" rel="noopener">CREDOの公式サイト</a></div>
+<h2>店舗ごとの手数料率</h2>
+<p>同じチェーンでも、店舗によって手数料率や営業時間が違うことがあります。</p>
+<div class="scroll"><table><thead><tr><th>両替所</th><th>エリア</th><th>米ドル 円→外貨</th><th>米ドル 外貨→円</th><th>ユーロ 円→外貨</th><th>口コミ</th></tr></thead><tbody><tr><td><a href="/store/ginza-exchange/">銀座エクスチェンジ</a></td><td>銀座・有楽町</td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="stars-bar" aria-hidden="true"><span style="width:94%"></span></span><b>4.7</b></span></td></tr><tr><td><a href="/store/shibuya-exchange/">渋谷エクスチェンジ</a></td><td>渋谷</td><td><span class="badge" style="background:#9AA5B1">未確認</span></td><td><span class="badge" style="background:#9AA5B1">未確認</span></td><td><span class="badge" style="background:#9AA5B1">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="stars-bar" aria-hidden="true"><span style="width:92%"></span></span><b>4.6</b></span></td></tr></tbody></table></div><p class="note">手数料率の目安（米ドル・円→外貨）が低い順。手数料率は確認日時点の目安です。</p>
+</main>
+<footer><div class="wrap">© 2026 <a href="https://tokyotech-express.com/">東工大EXPRESS｜海外旅行研究所</a>　地図データ © OpenStreetMap contributors　国旗画像 flagcdn.com</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function(){
+  var pts = [[35.668451, 139.759683, "銀座エクスチェンジ", "#1B6FB5", "/store/ginza-exchange/"], [35.661255, 139.698692, "渋谷エクスチェンジ", "#9AA5B1", "/store/shibuya-exchange/"]];
+  if (!pts.length || !window.L) return;
+  var map = L.map("map", { scrollWheelZoom: false });
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19, attribution: "&copy; OpenStreetMap contributors" }).addTo(map);
+  var b = [];
+  pts.forEach(function(p){
+    var svg = '<span class="pin"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 29.2C11 29.2 1.2 17.6 1.2 11a9.8 9.8 0 0 1 19.6 0c0 6.6-9.8 18.2-9.8 18.2z" fill="' + p[3] + '" stroke="#fff" stroke-width="2"/><circle cx="11" cy="11" r="3.6" fill="#fff"/></svg></span>';
+    var m = L.marker([p[0], p[1]], { icon: L.divIcon({ className: "", iconSize: [22, 30], iconAnchor: [11, 30], popupAnchor: [0, -28], html: svg }), title: p[2] }).addTo(map);
+    if (p[4]) m.bindPopup('<a href="' + p[4] + '">' + p[2] + '</a>'); else m.bindPopup(p[2]);
+    b.push([p[0], p[1]]);
+  });
+  if (b.length === 1) map.setView(b[0], 17); else map.fitBounds(b, { padding: [30, 30], maxZoom: 17 });
+})();
+</script>
+</body>
+</html>
