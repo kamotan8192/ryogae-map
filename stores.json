@@ -77,10 +77,15 @@
     "google_rating": 3.1,
     "google_maps_url": "https://maps.app.goo.gl/yGr2t9ybkv6wE15j7",
     "official_url": "https://d-ranger.jp/shop/ginza3cho-me/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/dollar-ranger-ginza3-1.webp",
+        "alt": "ドルレンジャー 銀座三丁目店の外観"
+      }
+    ],
     "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
     "comment": {
-      "ja": "外貨購入なら銀座エリアで最もレートが良い。外貨購入は最小購入単位があるので注意。",
+      "ja": "外貨購入なら銀座エリアで最もレートが良い。外貨購入は最小購入単位があるので注意。整理券を取って窓口に向かう。",
       "en": ""
     },
     "status": "open",
@@ -164,10 +169,15 @@
     "google_rating": 4.7,
     "google_maps_url": "https://maps.app.goo.gl/b8tyZsVywz5winbB7",
     "official_url": "https://ginza.exchange/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/ginza-exchange-1.webp",
+        "alt": "銀座エクスチェンジが入る建物の外観 店舗は1階"
+      }
+    ],
     "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
     "comment": {
-      "ja": "外貨売却ならエリア最良。インドルピーも扱う。",
+      "ja": "外貨売却ならエリア最良。外国人観光客向けのサービスあり。インドルピーも扱う。店舗は1階。",
       "en": ""
     },
     "status": "open",
