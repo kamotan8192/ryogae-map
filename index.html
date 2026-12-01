@@ -19,16 +19,16 @@
 <meta name="theme-color" content="#183B56">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
-  --ink:#171717; --body:#222222; --sub:#666666; --line:#E0E0E0; --line2:#BDBDBD; --brand:#183B56; --bg:#FFFFFF; --soft:#F3F3F3; --white:#FFFFFF;
+  --ink:#171717; --body:#444444; --sub:#666666; --line:#E0E0E0; --line2:#BDBDBD; --brand:#183B56; --bg:#FFFFFF; --soft:#F3F3F3; --white:#FFFFFF;
   /* 手数料率の5段階（色はここだけ） */
   --f0:#1B6FB5; --f1:#2E9A57; --f2:#C9971C; --f3:#DD6B20; --f4:#BF2F2F; --none:#9A9A9A;
   /* 互換用（古い変数名を参照している箇所のため） */
   --navy:#171717; --accent:#171717; --text:#171717;
-  --font:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+  --font:"Inter","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
   --panel-w:400px; --rule:3px solid #171717; --rule2:2px solid #171717;
 }
 *{box-sizing:border-box}
@@ -54,21 +54,26 @@ button{font-family:inherit;color:inherit}
 .site-nav a{color:var(--sub);text-decoration:none}
 .site-nav a:hover{color:var(--ink);text-decoration:underline}
 
-/* ファーストビュー */
-.hero{padding:30px 0 0}
-.hero-top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 40px;align-items:end;padding-bottom:22px}
-.hero h1{margin:0;font-size:40px;line-height:1.3;font-weight:900;letter-spacing:.01em;color:var(--ink)}
-.hero .sub{margin:8px 0 0;font-size:20px;font-weight:700;color:var(--ink)}
-.hero .desc{margin:12px 0 0;max-width:40em;font-size:16px;color:var(--body)}
+/* ファーストビュー：左にコピー、右に写真（画面の右端まで） */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:0 64px;align-items:stretch;min-height:clamp(540px,calc(100vh - 54px),760px);padding:0 0 56px}
+.hero-copy{display:flex;flex-direction:column;justify-content:center;padding:72px 0 24px}
+.hero h1{margin:0;font-size:52px;line-height:1.22;font-weight:900;letter-spacing:.01em;color:var(--ink)}
+.hero .sub{margin:22px 0 0;font-size:26px;line-height:1.5;font-weight:700;color:var(--brand)}
+.hero .q{margin:36px 0 0;font-size:17px;font-weight:700;color:var(--ink)}
+.hero .q,.hero .desc{word-break:auto-phrase}
+.hero .desc{margin:8px 0 0;max-width:32em;font-size:16px;line-height:1.9;color:var(--body)}
 .hero .meta{margin:8px 0 0;font-size:14px;color:var(--sub)}
 .hero .meta:empty{display:none}
-.hero .meta b{color:var(--ink);font-size:17px;font-weight:900}
-.hero-actions{display:flex;flex-wrap:wrap;gap:8px}
-.values{display:grid;grid-template-columns:repeat(3,1fr);border-top:var(--rule2);border-bottom:1px solid var(--line)}
-.values div{padding:14px 18px 14px 0}
-.values div + div{padding-left:18px;border-left:1px solid var(--line)}
-.values strong{display:block;font-size:20px;font-weight:700;letter-spacing:.06em;line-height:1.2;color:var(--brand)}
-.values span{display:block;margin-top:4px;font-size:15px;color:var(--body)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.hero-actions .btn{min-height:56px;padding:10px 26px;font-size:16px}
+.hero-sub-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:20px;font-size:14px;color:var(--sub)}
+.hero-sub-actions .facts:empty{display:none}
+.hero-sub-actions .facts b{font-family:"Inter",var(--font);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.text-link{border:0;background:none;padding:6px 0;font-size:14px;font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.text-link:hover{color:var(--ink)}
+.hero-photo{position:relative;margin:0 calc(-1 * (max(0px,(100vw - 1320px) / 2) + 20px)) 0 0;isolation:isolate}
+.hero-photo::before{content:"";position:absolute;left:-32px;bottom:-32px;width:38%;height:34%;background:var(--brand);z-index:-1}
+.hero-photo img{display:block;width:100%;height:100%;min-height:420px;object-fit:cover;background:#DCE4EA}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;font-size:15px;font-weight:500;cursor:pointer;border-radius:4px}
 .btn:hover{background:var(--soft)}
 .btn-primary{background:var(--ink);color:#fff;font-weight:700}
@@ -77,17 +82,17 @@ button{font-family:inherit;color:inherit}
 .btn[aria-busy="true"]{opacity:.7;cursor:progress}
 
 /* 操作バー */
-.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;padding:18px 0 14px}
+.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;padding:28px 0 18px}
 .field{display:flex;flex-direction:column;gap:5px;position:relative}
 .field-label{font-size:14px;color:var(--sub);font-weight:500}
-.seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:4px;overflow:hidden;background:#fff}
+.seg{display:inline-flex;border:1.5px solid var(--brand);border-radius:4px;overflow:hidden;background:#fff}
 .seg button{border:0;background:transparent;padding:7px 14px;font-size:15px;font-weight:400;cursor:pointer;min-height:40px}
 .seg button[aria-pressed="true"]{font-weight:700}
-.seg button + button{border-left:1.5px solid var(--ink)}
-.seg button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.seg button + button{border-left:1.5px solid var(--brand)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
 .toggle{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;background:#fff;font-size:15px;font-weight:400;cursor:pointer;user-select:none}
 .toggle:has(input:checked){border-color:var(--ink);font-weight:700}
-.toggle input{width:16px;height:16px;accent-color:var(--ink);margin:0}
+.toggle input{width:16px;height:16px;accent-color:var(--brand);margin:0}
 .cur-btn{display:inline-flex;align-items:center;gap:8px;min-width:210px;min-height:42px;padding:6px 34px 6px 10px;border:1px solid var(--line2);border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23171717'/%3E%3C/svg%3E") no-repeat right 12px center;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
 .flag{width:24px;height:18px;object-fit:cover;border:1px solid rgba(0,0,0,.15);border-radius:2px;flex:none;background:var(--soft)}
 .cur-list{position:absolute;top:100%;left:0;z-index:1500;margin:4px 0 0;padding:4px 0;list-style:none;min-width:240px;background:#fff;border:1px solid var(--line2);border-radius:6px}
@@ -99,17 +104,18 @@ button{font-family:inherit;color:inherit}
 .areas button{border:1px solid var(--line2);background:#fff;border-radius:4px;padding:5px 12px;font-size:14px;font-weight:400;cursor:pointer;min-height:38px}
 .areas button:hover{border-color:var(--ink)}
 .areas button:hover{background:var(--soft)}
-.areas button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.areas button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 .areas .count{margin-left:6px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* 地図／路線図の切り替え */
-.view-tabs{display:flex;gap:28px;border-bottom:var(--rule2)}
-.view-tabs button{border:0;background:none;padding:10px 2px 8px;font-size:17px;font-weight:500;color:var(--sub);cursor:pointer;border-bottom:5px solid transparent;margin-bottom:-2px;border-radius:0}
-.view-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink);font-weight:700}
+.view-tabs{display:flex;gap:32px;border-bottom:2px solid var(--ink)}
+.view-tabs button{border:0;background:none;padding:12px 2px 10px;font-size:18px;font-weight:500;color:var(--sub);cursor:pointer;border-bottom:5px solid transparent;margin-bottom:-2px;border-radius:0}
+.view-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand);font-weight:700}
 
 /* 地図＋パネル */
 .explorer{display:grid;grid-template-columns:minmax(0,1fr) var(--panel-w);border:1px solid var(--line);border-top:0;background:#fff}
 .map-wrap{position:relative}
+.explorer{scroll-margin-top:12px}
 #map{height:calc(100vh - 170px);min-height:520px;max-height:860px;background:#EEE}
 .map-hint{position:absolute;top:10px;left:56px;z-index:500;background:rgba(255,255,255,.95);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:5px 10px;font-size:13px;font-weight:400;pointer-events:none}
 .panel{border-left:1px solid var(--line);display:flex;flex-direction:column;height:calc(100vh - 170px);min-height:520px;max-height:860px}
@@ -120,7 +126,7 @@ button{font-family:inherit;color:inherit}
 .sortbar button{border:0;background:#fff;padding:4px 12px;cursor:pointer;min-height:34px;font-weight:400}
 .sortbar button[aria-pressed="true"]{font-weight:700}
 .sortbar button + button{border-left:1px solid var(--line2)}
-.sortbar button[aria-pressed="true"]{background:var(--ink);color:#fff}
+.sortbar button[aria-pressed="true"]{background:var(--brand);color:#fff}
 .sortbar button:disabled{color:#AAA;cursor:default}
 .panel-body{overflow-y:auto;flex:1}
 .store-list{list-style:none;margin:0;padding:0}
@@ -202,7 +208,7 @@ button{font-family:inherit;color:inherit}
 .line-tools .label{font-size:14px;font-weight:400;color:var(--sub)}
 .route-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#fff;padding:4px 12px;font-size:14px;font-weight:500;cursor:pointer;min-height:38px;border-radius:4px}
 .route-btn:hover{border-color:var(--ink)}
-.route-btn[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:700}
+.route-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
 .line-svg{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto}
 .line-svg .area{cursor:pointer}
 .line-svg .area:focus{outline:none}
@@ -245,9 +251,9 @@ button{font-family:inherit;color:inherit}
 .area-over .sub2{font-size:13.5px;color:var(--sub)}
 
 /* 本文 */
-.content{padding:48px 0 8px}
-.content h2{margin:0 0 6px;font-size:25px;font-weight:700;line-height:1.4;color:var(--ink)}
-.content .h2-sub{margin:0 0 16px;color:var(--sub);font-size:15px}
+.content{padding:88px 0 8px}
+.content h2{margin:0 0 10px;font-size:34px;font-weight:900;line-height:1.35;letter-spacing:.01em;color:var(--ink)}
+.content .h2-sub{margin:0 0 24px;color:var(--sub);font-size:15px}
 .content p{max-width:44em;margin:0 0 12px}
 .table-scroll{overflow-x:auto;border-top:var(--rule2)}
 .all-table{width:100%;border-collapse:collapse;font-size:15px;min-width:680px}
@@ -273,21 +279,11 @@ footer a{color:#fff}
 
 
 
-/* ファーストビュー：淡いブルーグレーの帯で明るく */
 html{overflow-x:clip}
-.hero{position:relative;isolation:isolate}
-.hero::before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:#EEF3F7;z-index:-1}
-.hero h1{color:var(--brand)}
-.hero .sub{font-weight:500;color:#2B3A47;font-size:18px;line-height:1.7}
-.hero .desc{color:#4A5763}
-.values{border-top:2px solid var(--brand);border-bottom:0}
-.values div + div{border-left-color:#D3DEE7}
 .btn:not(.btn-primary){background:#fff}
 /* ===== スマホ向けの追加調整 ===== */
-.values em{display:none}
 .t-short{display:none}
 .line-swipe{display:none}
-.hero h1{font-weight:900}
 .btn-primary{background:var(--brand);border-color:var(--brand)}
 .btn-primary:hover{background:#24506F}
 @media (max-width:960px){
@@ -300,14 +296,13 @@ html{overflow-x:clip}
 
 
 @media (max-width:960px){
-  .hero-top{grid-template-columns:1fr}
-  .hero h1{font-size:28px}
-  .hero .sub{font-size:17px}
-  .values{grid-template-columns:1fr}
-  .values div{display:flex;align-items:baseline;gap:12px;padding:9px 0}
-  .values div + div{padding-left:0;border-left:0;border-top:1px solid var(--line)}
-  .values strong{flex:none;width:6.2em;font-size:15px;letter-spacing:.04em}
-  .values span{margin:0;font-size:14px;line-height:1.6}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0;gap:0;padding-bottom:40px}
+  .hero-copy{padding:48px 0 32px}
+  .hero h1{font-size:42px}
+  .hero .sub{font-size:22px}
+  .hero-photo{margin:0 -20px}
+  .hero-photo::before{display:none}
+  .hero-photo img{min-height:0;height:auto;aspect-ratio:16/8}
   .explorer{grid-template-columns:minmax(0,1fr)}
   .map-wrap,.line-view,.panel{min-width:0}
   #map{height:58vh;min-height:360px}
@@ -320,10 +315,15 @@ html{overflow-x:clip}
   .line-view{height:auto;min-height:0;max-height:none}
   .line-legend{display:flex}
 }
+@media (max-width:640px){
+  .content{padding-top:56px}
+  .content h2{font-size:26px}
+}
 @media (max-width:520px){
   .wrap{padding:0 14px}
   .hero-actions{flex-direction:column}
   .hero-actions .btn{width:100%}
+  .hero-photo{margin:0 -14px}
   .cur-btn{min-width:180px}
   .profile{grid-template-columns:6em 1fr}
 }
@@ -332,28 +332,22 @@ html{overflow-x:clip}
   .site-header .wrap{min-height:0;padding-top:8px;padding-bottom:6px}
   .site-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 16px;font-size:13.5px;-webkit-overflow-scrolling:touch}
   .site-nav a{flex:none;padding:2px 0}
-  /* ファーストビューを短く */
-  .hero{padding-top:18px}
-  .hero-top{gap:12px;padding-bottom:14px}
-  .hero h1{font-size:24px;font-weight:700;line-height:1.35}
-  .hero .sub{font-size:16px;margin-top:4px}
-  .hero .desc{display:none}
-  .hero .meta{margin-top:6px}
-  .hero-actions{flex-direction:row}
-  .hero-actions .btn{flex:1;width:auto;min-height:44px;padding:6px 10px;font-size:14px}
-  .values{grid-template-columns:repeat(3,1fr);border-top:2px solid var(--brand)}
-  .hero .sub{font-size:15px}
-  .hero{padding-bottom:4px}
-  .values div{display:block;padding:8px 6px 8px 0}
-  .values div + div{padding-left:8px;border-top:0;border-left:1px solid var(--line)}
-  .values strong{width:auto;font-size:13px}
-  .values span{display:none}
+  /* ファーストビュー */
+  .hero-copy{padding:32px 0 24px}
+  .hero h1{font-size:32px;line-height:1.3}
+  .hero .sub{font-size:19px;margin-top:12px}
+  .hero .q{margin-top:20px;font-size:15px}
+  .hero .desc{font-size:14.5px;line-height:1.8}
+  .hero-actions{margin-top:24px;gap:10px}
+  .hero-actions .btn{min-height:52px;font-size:15px}
+  .hero-sub-actions{margin-top:12px}
+  .hero{padding-bottom:24px}
+  .hero-photo img{aspect-ratio:2/1}
   .t-long{display:none}
   .t-short{display:inline}
   .line-tools{gap:6px 8px;padding:10px}
   .line-tools .label{width:100%;font-size:13px}
   .route-btn{flex:1;justify-content:center;padding:4px 6px;font-size:13.5px}
-  .values em{display:block;font-style:normal;font-size:13px;color:var(--body);margin-top:2px}
   /* 操作部分：方向と通貨を横に並べ、ラベルを小さく */
   .controls{gap:10px 10px;padding:14px 0 10px}
   .field-label{font-size:13px}
@@ -382,25 +376,28 @@ html{overflow-x:clip}
 
 <main>
   <div class="wrap">
-    <section class="hero">
-      <div class="hero-top">
-      <div>
-        <h1>東京の外貨両替所、<br><span class="nw">レートの良いお店は</span><span class="nw">どこにある？</span></h1>
-        <p class="sub" id="hero-sub">新宿・銀座・渋谷など、都内の両替所を駅ごとに比べられます。</p>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">東京の外貨両替、<br><span class="nw">どこがお得？</span></h1>
+        <p class="sub">場所も、レートも、ひと目で比較。</p>
+        <p class="q">東京の外貨両替所は、案外少ない。レートは良い？ いま営業している？</p>
+        <p class="desc" id="hero-sub">銀座・新宿・渋谷など、東京の両替所を地図で比較して、いちばんお得に行ける両替所を提案します。</p>
         <p class="meta" id="data-meta"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#explorer">両替所を地図から探す</a>
+          <button class="btn" id="locate" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="t-long">現在地の近くを探す</span><span class="t-short">近くを探す</span></button>
+        </div>
+        <div class="hero-sub-actions">
+          <span class="facts" id="hero-facts"></span>
+          <button class="text-link" id="cheapest" type="button">手数料が安い順に見る</button>
+        </div>
       </div>
-      <div class="hero-actions">
-        <button class="btn btn-primary" id="locate" type="button">
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16" stroke="currentColor" stroke-width="1.6"/></svg>
-          <span class="t-long">現在地の近くを探す</span><span class="t-short">近くを探す</span></button>
-        <button class="btn" id="cheapest" type="button"><span class="t-long">手数料が安い順に見る</span><span class="t-short">安い順に見る</span></button>
-      </div>
-      </div>
-      <div class="values">
-        <div><strong>LOCATION</strong><span>両替所の場所が、地図と路線図で分かる</span><em>場所が分かる</em></div>
-        <div><strong>COMPARE</strong><span>実際の為替レートとの差（手数料率）で比べられる</span><em>手数料率を比較</em></div>
-        <div><strong>ACCESS</strong><span>最寄り駅・出口と、Googleマップの道順をすぐに開ける</span><em>道順を開ける</em></div>
-      </div>
+      <figure class="hero-photo">
+        <!-- 写真：日本円・米ドル・ユーロの紙幣を1枚で写したもの。/images/hero-banknotes.png に置く（横1600px程度、WebPでも可） -->
+        <img src="/images/hero-banknotes.png" alt="日本円・米ドル・ユーロの紙幣" width="1600" height="1200" fetchpriority="high">
+      </figure>
     </section>
 
     <div class="controls">
@@ -432,7 +429,7 @@ html{overflow-x:clip}
       <button type="button" role="tab" id="tab-map" aria-controls="map" aria-selected="true">地図で探す</button>
       <button type="button" role="tab" id="tab-line" aria-controls="line-view" aria-selected="false">路線図で探す</button>
     </div>
-    <section class="explorer" aria-label="両替所の地図">
+    <section class="explorer" id="explorer" aria-label="両替所の地図">
       <div class="map-wrap">
         <div id="map" role="tabpanel" aria-labelledby="tab-map"></div>
         <div id="line-view" class="line-view" role="tabpanel" aria-labelledby="tab-line" hidden>
@@ -625,7 +622,9 @@ async function main() {
   const topAreas = Object.entries(areaCount).sort((a, b) => b[1] - a[1]).slice(0, 3)
     .map(([id]) => (areaById[id]?.name.ja || "").split("・")[0]).filter(Boolean);
   document.getElementById("hero-sub").textContent =
-    `${topAreas.join("・")}など、都内の両替所を駅ごとに比べられます。`;
+    `${topAreas.join("・")}など、東京の両替所${open.length}店舗を地図で比較して、いちばんお得に行ける両替所を提案します。`;
+  document.getElementById("hero-facts").innerHTML =
+    `掲載 <b>${open.length}</b>店舗` + (newest ? `　最終確認 <b>${esc(newest.slice(0, 10).replaceAll("-", "/"))}</b>` : "");
   // データが古い形式のときだけ注意を出す（ふだんは何も表示しない）
   document.getElementById("data-meta").textContent = oldFormat ? "※rates.json が古い形式です。py excel_to_json.py を実行し直してください。" : "";
 
