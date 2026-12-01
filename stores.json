@@ -5096,7 +5096,12 @@
     "google_rating": 2.8,
     "google_maps_url": "https://maps.app.goo.gl/LqPo2MHL6swCEyP39",
     "official_url": "https://ticketcabin.com/shop/procabin",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/ticket-cabin-new-shinbashi-building-3-1.webp",
+        "alt": "レートがお店のディスプレイに大きく表示されており、安心感があります。ディスプレイの左側に窓口があります。"
+      }
+    ],
     "blog_url": null,
     "comment": {
       "ja": "スイスフランなどマイナー通貨を多く扱っています。また、どの通貨に在庫があるかを一目でわかるようにウィンドウに展示をしているのも素晴らしいです。「特価」と銘打って、実際のレートよりもお得に特定の紙幣を購入できることもあります。(100ドル札)店員さんの対応も丁寧で、マイナー通貨(タイバーツ、スイスフランなど)で筆者はお世話になりました。",
