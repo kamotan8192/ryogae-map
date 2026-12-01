@@ -1,7 +1,7 @@
 [
   {
     "store_id": "dollar-ranger-ginza3",
-    "checked_at": "2026-11-28T09:37:00+09:00",
+    "checked_at": "2026-11-29T09:37:00+09:00",
     "source": "web",
     "note": "https://d-ranger.jp/shop/ginza3cho-me/",
     "fees": {
@@ -76,7 +76,7 @@
     }
   },
   {
-    "store_id": "shiwa-exchange-ueno",
+    "store_id": "shinwa-exchange-ueno",
     "checked_at": null,
     "source": "web",
     "note": "https://shinwa-exchange.jp/",
@@ -729,7 +729,7 @@
   },
   {
     "store_id": "kounan-ticket-new-shinbashi-Building",
-    "checked_at": "2026-11-27T10:10:00+09:00",
+    "checked_at": "2026-11-29T10:10:00+09:00",
     "source": "web",
     "note": "甲南チケット本部のレート（店舗では異なる場合あり）。実際のレート＝三菱UFJ銀行 公表仲値（TTM）2026/11/27。台湾ドルはTTMの公表がないため空欄。",
     "fees": {
@@ -769,7 +769,7 @@
   },
   {
     "store_id": "kounan-ticket-shinjuku",
-    "checked_at": "2026-11-27T10:10:00+09:00",
+    "checked_at": "2026-11-29T10:10:00+09:00",
     "source": "web",
     "note": "甲南チケット本部のレート（店舗では異なる場合あり）。実際のレート＝三菱UFJ銀行 公表仲値（TTM）2026/11/27。台湾ドルはTTMの公表がないため空欄。",
     "fees": {
@@ -912,6 +912,190 @@
       "AUD": {
         "buy": -0.41,
         "sell": 3.68
+      }
+    }
+  },
+  {
+    "store_id": "ticket-cabin-new-shinbashi-building",
+    "checked_at": "2026-12-01T16:01:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 1.09,
+        "sell": 3.58
+      },
+      "EUR": {
+        "buy": 0.9,
+        "sell": 2.82
+      },
+      "CNY": {
+        "buy": 3.34,
+        "sell": 6.76
+      },
+      "GBP": {
+        "buy": 0.46,
+        "sell": 2.42
+      },
+      "TWD": {
+        "buy": 10.7,
+        "sell": 12.96
+      },
+      "KRW": {
+        "buy": 0.41,
+        "sell": 1.99
+      },
+      "SGD": {
+        "buy": 0.26,
+        "sell": 2.71
+      },
+      "AUD": {
+        "buy": 0.03,
+        "sell": 3.49
+      },
+      "NZD": {
+        "buy": 0.16,
+        "sell": 3.86
+      }
+    }
+  },
+  {
+    "store_id": "ticket-cabin-new-shinbashi-building-3",
+    "checked_at": "2026-12-01T16:01:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 0.46,
+        "sell": 3.77
+      },
+      "EUR": {
+        "buy": 0.32,
+        "sell": 2.82
+      },
+      "CNY": {
+        "buy": 1.25,
+        "sell": 4.67
+      },
+      "GBP": {
+        "buy": 0.32,
+        "sell": 2.22
+      },
+      "TWD": {
+        "buy": 4.53,
+        "sell": 6.79
+      },
+      "KRW": {
+        "buy": 0.33,
+        "sell": 1.83
+      },
+      "SGD": {
+        "buy": 0.18,
+        "sell": 2.07
+      },
+      "AUD": {
+        "buy": -0.07,
+        "sell": 2.92
+      },
+      "NZD": {
+        "buy": 0.05,
+        "sell": 3.17
+      }
+    }
+  },
+  {
+    "store_id": "shimbashi-ticket",
+    "checked_at": "2026-12-01T16:01:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 0.09,
+        "sell": 0.99
+      },
+      "EUR": {
+        "buy": 0.13,
+        "sell": 1.14
+      },
+      "CNY": {
+        "buy": 0.04,
+        "sell": 3.3
+      },
+      "GBP": {
+        "buy": 0.22,
+        "sell": 1.22
+      },
+      "TWD": {
+        "buy": 3.29,
+        "sell": 1.23
+      },
+      "KRW": {
+        "buy": -0.08,
+        "sell": 2.49
+      },
+      "SGD": {
+        "buy": -0.06,
+        "sell": 1.91
+      },
+      "AUD": {
+        "buy": -0.35,
+        "sell": 2.31
+      }
+    }
+  },
+  {
+    "store_id": "ticket-hanbai-kaitori",
+    "checked_at": "2026-12-01T16:01:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": -0.12,
+        "sell": 0.93
+      },
+      "EUR": {
+        "buy": 0.58,
+        "sell": 1.03
+      }
+    }
+  },
+  {
+    "store_id": "ticket-no-sakuraya",
+    "checked_at": "2026-12-01T16:01:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 0.38,
+        "sell": 2.31
+      },
+      "EUR": {
+        "buy": 0.5,
+        "sell": 0.48
+      },
+      "CNY": {
+        "buy": 5.09,
+        "sell": 5.05
+      },
+      "GBP": {
+        "buy": 1.88,
+        "sell": 2.45
+      },
+      "TWD": {
+        "buy": 2.12,
+        "sell": 5.29
+      },
+      "KRW": {
+        "buy": 1.66,
+        "sell": 2.32
+      },
+      "AUD": {
+        "buy": 3.91,
+        "sell": 6.84
+      },
+      "NZD": {
+        "buy": 1.54,
+        "sell": 13.89
       }
     }
   },

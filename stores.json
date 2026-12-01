@@ -1048,7 +1048,7 @@
     "verified_at": "2026-11-27"
   },
   {
-    "id": "shiwa-exchange-ueno",
+    "id": "shinwa-exchange-ueno",
     "chain_id": "shinwa-exchange",
     "name": {
       "ja": "新和エクスチェンジ上野店",
@@ -3478,7 +3478,7 @@
     "photos": [],
     "blog_url": null,
     "comment": {
-      "ja": "日本最大級の金券ショップ「アクセスチケット」の新橋店です。ビルの入り口すぐのところに店舗があるので、非常に活気があります。外貨購入のレートが非常によく、筆者は何度もお世話になっています。12:00~13:00や17;00~18:00は混雑するので、待ち時間が発生する場合があります。外貨は売り切れになることがあるので、歩いて1分ほどのアクセスチケットニュー新橋ビル店も併せて利用すると良いでしょう。紙幣のきれいさや、額面は指定できないのには注意です。",
+      "ja": "日本最大級の金券ショップ「アクセスチケット」の新橋店です。ビルの入り口すぐのところに店舗があるので、非常に活気があります。外貨購入のレートが非常によく、筆者は何度もお世話になっています。12:00~13:00や17:00~18:00は混雑するので、待ち時間が発生する場合があります。外貨は売り切れになることがあるので、歩いて1分ほどのアクセスチケットニュー新橋ビル店も併せて利用すると良いでしょう。紙幣のきれいさや、額面は指定できないのには注意です。",
       "en": ""
     },
     "status": "open",
@@ -4832,7 +4832,7 @@
     "services": {
       "buy_foreign": true,
       "sell_foreign": true,
-      "credit_card": null,
+      "credit_card": false,
       "small_bills": null,
       "english_staff": null,
       "reservation": null
@@ -4930,5 +4930,428 @@
     },
     "status": "unknown",
     "verified_at": "2026-11-29"
+  },
+  {
+    "id": "ticket-cabin-new-shinbashi-building",
+    "chain_id": "ticket-cabin",
+    "name": {
+      "ja": "チケットキャビンニュー新橋ビル店",
+      "en": "TICKET CABIN New Shinbashi Building"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2丁目16番1号",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.666109,
+      "lng": 139.757173
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "17:00"
+      ],
+      "sun": [
+        "10:00",
+        "17:00"
+      ],
+      "holiday": [
+        "10:00",
+        "17:00"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 2.7,
+    "google_maps_url": "https://maps.app.goo.gl/WSTdknuECsRpVe3g7",
+    "official_url": "https://ticketcabin.com/shop/shinbashi",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "奥行きが長いお店で、外貨レートは通路の奥の方に表示されています。チケットキャビンの3号店の方が在庫が良いので、筆者は3号店をメインに利用しています。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-12-01"
+  },
+  {
+    "id": "ticket-cabin-new-shinbashi-building-3",
+    "chain_id": "ticket-cabin",
+    "name": {
+      "ja": "チケットキャビンニュー新橋ビル3号店",
+      "en": "TICKET CABIN New Shinbashi Building 3"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2丁目16番1号 ニュー新橋ビル1F 144号",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.666282,
+      "lng": 139.757382
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "10:00",
+        "17:00"
+      ],
+      "sun": [
+        "10:00",
+        "17:00"
+      ],
+      "holiday": [
+        "10:00",
+        "17:00"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 2.8,
+    "google_maps_url": "https://maps.app.goo.gl/LqPo2MHL6swCEyP39",
+    "official_url": "https://ticketcabin.com/shop/procabin",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "スイスフランなどマイナー通貨を多く扱っています。また、どの通貨に在庫があるかを一目でわかるようにウィンドウに展示をしているのも素晴らしいです。「特価」と銘打って、実際のレートよりもお得に特定の紙幣を購入できることもあります。(100ドル札)店員さんの対応も丁寧で、マイナー通貨(タイバーツ、スイスフランなど)で筆者はお世話になりました。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-12-01"
+  },
+  {
+    "id": "shimbashi-ticket",
+    "chain_id": null,
+    "name": {
+      "ja": "新橋チケット",
+      "en": "Shinbashi Ticket"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2-16-1ニュー新橋ビル137号室",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.666282,
+      "lng": 139.757382
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:00"
+      ],
+      "tue": [
+        "10:00",
+        "19:00"
+      ],
+      "wed": [
+        "10:00",
+        "19:00"
+      ],
+      "thu": [
+        "10:00",
+        "19:00"
+      ],
+      "fri": [
+        "10:00",
+        "19:00"
+      ],
+      "sat": [
+        "11:00",
+        "16:00"
+      ],
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "日曜日・祝日",
+        "en": "Sunday Pulich holiday"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.8,
+    "google_maps_url": "https://maps.app.goo.gl/Fi669LG7TpdmxPaP9",
+    "official_url": "https://shimbashitk.shop/help/about",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "JR新橋駅の駅名版がモチーフの看板のお店です。外貨の買い取りのレートが非常によく、海外帰りの日本人や訪日外国人におすすめの店舗です。また、外貨買い取りの自動販売機もあり、混雑を避けられるのもメリットです。窓口も2~3個ほどあるので、満足度が高い店舗です。筆者も、外貨買い取りの自動販売機を利用しています。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-12-01"
+  },
+  {
+    "id": "ticket-hanbai-kaitori",
+    "chain_id": null,
+    "name": {
+      "ja": "チケット販売・買い取りセンター",
+      "en": "Ticket Hanbai＆Kaitori Center"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2丁目16番1号",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.666267,
+      "lng": 139.757652
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:30"
+      ],
+      "tue": [
+        "10:00",
+        "19:30"
+      ],
+      "wed": [
+        "10:00",
+        "19:30"
+      ],
+      "thu": [
+        "10:00",
+        "19:30"
+      ],
+      "fri": [
+        "10:00",
+        "19:30"
+      ],
+      "sat": [
+        "10:00",
+        "16:00"
+      ],
+      "sun": [
+        "10:00",
+        "16:00"
+      ],
+      "holiday": [
+        "10:00",
+        "16:00"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.7,
+    "google_maps_url": "https://maps.app.goo.gl/nGr8YDUGCiz8YSPT8",
+    "official_url": "https://o-dekake.net/kinken/tokyo/zshop@nsb_marutoku-sb.html",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "男性の店員さんの対応に評判のある店です。(公式HPは見つかりませんでした。)取り扱い通貨は、ドル、ユーロ、人民元、韓国ウォンのみな点に注意してください。また、高額紙幣は取り扱いません。(100ドル札や50ドル札など。）逆に言えば、1ドル紙幣や5ドル紙幣を多く保有していらっしゃいます。筆者はジンバブエ旅行に行く際に、1ドル紙幣が30枚ほど必要だったので、こちらの店舗を利用させていただきました。確かに店員さんの対応がよく、安心できました。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-12-01"
+  },
+  {
+    "id": "ticket-no-sakuraya",
+    "chain_id": null,
+    "name": {
+      "ja": "チケットのさくらや",
+      "en": "Ticket no Sakuraya"
+    },
+    "area_id": "shinbashi",
+    "address": {
+      "ja": "東京都港区新橋2丁目16番1号",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.666412,
+      "lng": 139.757462
+    },
+    "nearest": [
+      {
+        "station": "新橋",
+        "exit": null,
+        "walk_min": null
+      },
+      {
+        "station": "内幸町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "10:00",
+        "19:30"
+      ],
+      "tue": [
+        "10:00",
+        "19:30"
+      ],
+      "wed": [
+        "10:00",
+        "19:30"
+      ],
+      "thu": [
+        "10:00",
+        "19:30"
+      ],
+      "fri": [
+        "10:00",
+        "19:30"
+      ],
+      "sat": [
+        "10:00",
+        "19:30"
+      ],
+      "sun": null,
+      "holiday": null,
+      "closed_note": {
+        "ja": "日曜日・祝日",
+        "en": "Sunday Pulich holiday"
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": null,
+      "reservation": null
+    },
+    "google_rating": 3.9,
+    "google_maps_url": "https://maps.app.goo.gl/oMHvVX2ZGjF7nYEe9",
+    "official_url": "https://o-dekake.net/kinken/tokyo/zshop@nsb_sakura.html",
+    "photos": [],
+    "blog_url": null,
+    "comment": {
+      "ja": "写真撮影禁止な店舗です。ドル、ユーロは、100ドル札用、50ユーロ札用の優遇レートがあり、こちらは手数料率が0％前後とお得なレートになっています。ほかの通貨のレートは他店と比較するとやや劣りますが、売り切れることも少なく、急いで両替したい歳に重宝しています。店員さんの対応も良く、グーグルの口コミも近隣店と比較して高めです。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-12-01"
   }
 ]

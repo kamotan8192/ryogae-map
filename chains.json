@@ -152,5 +152,16 @@
     "official_url": "https://www.web-oz.net/category/2068271.html",
     "rate_disclosure": "web",
     "credit_card": false
+  },
+  {
+    "id": "ticket-cabin",
+    "name": {
+      "ja": "チケットキャビン",
+      "en": "TICKET CABIN"
+    },
+    "type": "kinken",
+    "official_url": "https://ticketcabin.com/shoplist",
+    "rate_disclosure": "store",
+    "credit_card": false
   }
 ]
