@@ -3980,7 +3980,7 @@
     "verified_at": "2026-11-29"
   },
   {
-    "id": "kounan-ticket-new-shinbashi-Building",
+    "id": "kounan-ticket-new-shinbashi-building",
     "chain_id": "kounan-ticket",
     "name": {
       "ja": "甲南チケットニュー新橋ビル店",
@@ -4051,10 +4051,19 @@
     "google_rating": 3.4,
     "google_maps_url": "https://maps.app.goo.gl/AvrvibTZqCJzvgku6",
     "official_url": "https://www.kounan.com/shop/?mode=show&seq=67",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/kounan-ticket-new-shinbashi-building-1.webp",
+        "alt": "黄色い文字が特徴的な甲南チケット。混雑時には窓口を増やして対応してくださります。"
+      },
+      {
+        "file": "images/stores/kounan-ticket-new-shinbashi-building-2.webp",
+        "alt": "窓口の横にある自動販売機。外貨の取り扱いはない。"
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "",
+      "ja": "甲南チケットは関西を中心に展開する金券ショップです。黄色い看板に黒い文字が特徴的。混雑時には窓口を増やして対応してくださるのでありがたいです。通貨が売り切れの場合は、両替レート表に「Sold Out」と明記してくれるので、一目でわかります。筆者は甲南チケットの窓口の横にある自動販売機をよく利用しています。",
       "en": ""
     },
     "status": "open",
