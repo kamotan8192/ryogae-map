@@ -428,6 +428,42 @@
     }
   },
   {
+    "store_id": "travelex-shimbashi",
+    "checked_at": "2026-12-01T16:07:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 2.71,
+        "sell": null
+      },
+      "EUR": {
+        "buy": 3.58,
+        "sell": null
+      },
+      "CNY": {
+        "buy": 11.88,
+        "sell": null
+      },
+      "GBP": {
+        "buy": 8.32,
+        "sell": null
+      },
+      "KRW": {
+        "buy": 16.43,
+        "sell": null
+      },
+      "AUD": {
+        "buy": 12.86,
+        "sell": null
+      },
+      "NZD": {
+        "buy": 15.68,
+        "sell": null
+      }
+    }
+  },
+  {
     "store_id": "the-exchange-ginza",
     "checked_at": "2026-11-29T17:37:00+09:00",
     "source": "web",
