@@ -3398,7 +3398,7 @@
     "verified_at": "2026-11-29"
   },
   {
-    "id": "acccess-ticket-shinbashi",
+    "id": "access-ticket-shinbashi",
     "chain_id": "access-ticket",
     "name": {
       "ja": "アクセスチケット新橋店",
@@ -3478,14 +3478,14 @@
     "photos": [],
     "blog_url": null,
     "comment": {
-      "ja": "",
+      "ja": "日本最大級の金券ショップ「アクセスチケット」の新橋店です。ビルの入り口すぐのところに店舗があるので、非常に活気があります。外貨購入のレートが非常によく、筆者は何度もお世話になっています。12:00~13:00や17;00~18:00は混雑するので、待ち時間が発生する場合があります。外貨は売り切れになることがあるので、歩いて1分ほどのアクセスチケットニュー新橋ビル店も併せて利用すると良いでしょう。紙幣のきれいさや、額面は指定できないのには注意です。",
       "en": ""
     },
     "status": "open",
     "verified_at": "2026-11-29"
   },
   {
-    "id": "acccess-ticket-new-shinbashi",
+    "id": "access-ticket-new-shinbashi",
     "chain_id": "access-ticket",
     "name": {
       "ja": "アクセスチケットニュー新橋店",
@@ -3556,14 +3556,14 @@
     "photos": [],
     "blog_url": null,
     "comment": {
-      "ja": "",
+      "ja": "ニュー新橋ビルにはいるアクセスチケットの2つめの店舗です。土日がお休みになるので、歩いて1分ほどのアクセスチケット新橋店も併せて利用すると良いでしょう。外貨購入のレートが非常によく、筆者は何度もお世話になっています。",
       "en": ""
     },
     "status": "open",
     "verified_at": "2026-11-29"
   },
   {
-    "id": "acccess-ticket-akihabara",
+    "id": "access-ticket-akihabara",
     "chain_id": "access-ticket",
     "name": {
       "ja": "アクセスチケット秋葉原店",
@@ -3727,14 +3727,14 @@
     "photos": [],
     "blog_url": null,
     "comment": {
-      "ja": "かわいい外観で親しみやすい。",
+      "ja": "かわいい外観で親しみやすいのが特徴で、外国人観光客にも多く利用されています。サービスの質は高く、手数料を多く取られたり、急激にレートが変わったりすることが少なく、安心して利用できる店舗です。外貨の交換量の相談などにも乗ってくれ、接客も良かったです。",
       "en": ""
     },
     "status": "open",
     "verified_at": "2026-11-29"
   },
   {
-    "id": "maturoku-ticket-ningyocho",
+    "id": "marutoku-ticket-ningyocho",
     "chain_id": "marutoku-ticket",
     "name": {
       "ja": "マルトクチケット人形町店",
@@ -3812,7 +3812,7 @@
     "verified_at": "2026-11-29"
   },
   {
-    "id": "maturoku-ticket-shinbashi",
+    "id": "marutoku-ticket-shinbashi",
     "chain_id": "marutoku-ticket",
     "name": {
       "ja": "マルトクチケット新橋本店",
@@ -3886,14 +3886,14 @@
     "photos": [],
     "blog_url": null,
     "comment": {
-      "ja": "",
+      "ja": "緑色に丸いアイコンが特徴的な店舗です。都内に3店舗ある「マルトクチケット」の本店です。外貨を売却するレートが多店舗よりも良く、特に中国元や台湾ドルのレートの良さは抜群です。窓口の数が少ないので混雑には注意が必要。比較的静かで落ち着いている店舗。",
       "en": ""
     },
     "status": "open",
     "verified_at": "2026-11-29"
   },
   {
-    "id": "maturoku-ticket-shinjuku",
+    "id": "marutoku-ticket-shinjuku",
     "chain_id": "marutoku-ticket",
     "name": {
       "ja": "マルトクチケット新宿店",
