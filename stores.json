@@ -3553,7 +3553,12 @@
     "google_rating": 2.5,
     "google_maps_url": "https://maps.app.goo.gl/MUK1HBZLFb4g8J118",
     "official_url": "https://www.access-ticket.com/shop/detail/68",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/access-ticket-new-shinbashi-1.webp",
+        "alt": "ニュー新橋ビル内にはアクセスチケットが2店舗。こちらの店舗は奥まったところにあるので規模は小さめで比較的穏やか。"
+      }
+    ],
     "blog_url": null,
     "comment": {
       "ja": "ニュー新橋ビルにはいるアクセスチケットの2つめの店舗です。土日がお休みになるので、歩いて1分ほどのアクセスチケット新橋店も併せて利用すると良いでしょう。外貨購入のレートが非常によく、筆者は何度もお世話になっています。",
