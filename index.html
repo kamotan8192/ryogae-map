@@ -205,7 +205,8 @@ button{font-family:inherit;color:inherit}
 .mini b{display:block;font-size:16px;font-weight:700;color:var(--ink)}
 .mini .addr{display:block;margin-top:4px}
 .mini .st{display:block;color:var(--sub);font-size:13.5px}
-.mini .row{display:flex;align-items:center;gap:8px;margin-top:6px}
+.mini .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px}
+.mini .status{white-space:nowrap}
 .mini a{display:inline-block;margin-top:6px;font-weight:500;font-size:14px}
 
 /* 路線図 */
@@ -291,12 +292,19 @@ html{overflow-x:clip}
 /* ===== スマホ向けの追加調整 ===== */
 .t-short{display:none}
 .line-swipe{display:none}
+.line-zoom{display:none}
 .btn-primary{background:var(--brand);border-color:var(--brand)}
 .btn-primary:hover{background:#24506F}
 @media (max-width:960px){
   /* 路線図：輪の形のまま、横にスクロールして見る */
-  .line-svg{display:block;width:780px;max-width:none}
-  .line-svg-box{overflow-x:auto;-webkit-overflow-scrolling:touch;border-bottom:1px solid var(--line)}
+  /* 路線図：2本指で拡大・縮小、なぞって上下左右に移動 */
+  .line-svg{display:block;width:calc(780px * var(--lz, 1));max-width:none}
+  .line-zoom-wrap{position:relative}
+  .line-svg-box{--lz:1;overflow:auto;max-height:min(62vh,560px);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain;border-bottom:1px solid var(--line)}
+  .line-zoom{display:flex;flex-direction:column;position:absolute;top:10px;left:10px;z-index:2;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#fff}
+  .line-zoom button{width:44px;height:44px;border:0;background:#fff;font:400 24px/1 var(--font);color:var(--ink);cursor:pointer}
+  .line-zoom button + button{border-top:1px solid var(--line2)}
+  .line-zoom button:disabled{color:#BBB}
   .line-swipe{display:block;margin:0;padding:6px 14px 0;font-size:13px;color:var(--sub);text-align:center}
   .line-list{border-top:1px solid var(--line)}
 }
@@ -362,6 +370,7 @@ html{overflow-x:clip}
   .cur-btn{min-width:0;width:100%}
   .controls .field:nth-child(2){flex:1;min-width:150px}
   .toggle{min-height:40px;font-size:14px}
+  .leaflet-popup-content{min-width:0}
   .areas button{min-height:44px;padding:6px 14px;font-size:15px}
 }
 </style>
@@ -441,8 +450,14 @@ html{overflow-x:clip}
             <button type="button" class="route-btn" data-route="NRT" aria-pressed="false">✈ 成田空港<span class="t-long">へのルート</span></button>
             <button type="button" class="route-btn" data-route="HND" aria-pressed="false">✈ 羽田空港<span class="t-long">へのルート</span></button>
           </div>
-          <p class="line-swipe">← 路線図は横にスクロールできます →</p>
-          <div id="line-svg-box" class="line-svg-box"></div>
+          <p class="line-swipe">2本の指で拡大・縮小、なぞって移動できます</p>
+          <div class="line-zoom-wrap">
+            <div id="line-svg-box" class="line-svg-box"></div>
+            <div class="line-zoom" role="group" aria-label="路線図の拡大・縮小">
+              <button type="button" data-lz="in" aria-label="拡大">+</button>
+              <button type="button" data-lz="out" aria-label="縮小">−</button>
+            </div>
+          </div>
           <div class="line-legend" id="line-legend"></div>
           <ul class="line-list" id="line-list"></ul>
         </div>
@@ -650,6 +665,11 @@ async function main() {
 
   function popupHtml(s) {
     const b = bucket(feeOf(s)), d = meDist(s);
+    // スマホでは地図からはみ出さないよう短くする（住所や口コミは下の「店舗の詳細」で見られる）
+    if (NARROW.matches) return `<div class="mini"><b>${esc(s.name.ja)}</b>
+      ${stationText(s) ? `<span class="st">${esc(stationText(s).split("／")[0])}</span>` : ""}
+      <span class="row"><span class="badge" style="background:${b.color}">${b.label}</span>${statusHtml(openStatus(s))}</span>
+      <a href="#panel">詳しく見る ↓</a></div>`;
     return `<div class="mini"><b>${esc(s.name.ja)}</b>
       ${s.address?.ja ? `<span class="addr">${esc(s.address.ja)}</span>` : ""}
       ${stationText(s) ? `<span class="st">${esc(stationText(s))}</span>` : ""}
@@ -871,7 +891,7 @@ async function main() {
     if (hasLoc(s) && state.view === "map") {
       // 吹き出しは札の上に出す（広げた札ならその札の位置）
       const at = tagPos[s.id] || L.latLng(s.location.lat, s.location.lng);
-      L.popup({ offset: [0, tagPos[s.id] ? -14 : -30], closeButton: true, autoPan: true, autoPanPaddingTopLeft: [10, 60] }).setLatLng(at).setContent(popupHtml(s)).openOn(map);
+      L.popup({ offset: [0, tagPos[s.id] ? -14 : -30], closeButton: true, autoPan: true, keepInView: true, maxWidth: Math.min(300, map.getSize().x - 140), minWidth: Math.min(220, map.getSize().x - 140), autoPanPaddingTopLeft: [NARROW.matches ? 56 : 10, 12], autoPanPaddingBottomRight: [10, 12] }).setLatLng(at).setContent(popupHtml(s)).openOn(map);
     }
     if (NARROW.matches && !opt.fromMap) document.getElementById("map").scrollIntoView({ block: "start" });
   }
@@ -1132,6 +1152,38 @@ async function main() {
     else if (a) { e.preventDefault(); pickArea(a.dataset.area); }
   });
 
+  // ===== 路線図の拡大・縮小（スマホ） =====
+  const lbox = document.getElementById("line-svg-box");
+  let lineScale = 1;
+  const lzMin = () => Math.min(1, (lbox.clientWidth || 360) / 780);  // 一番引くと横幅ぴったり
+  const LZ_MAX = 2.6;
+  function setLineScale(next, cx, cy) {
+    next = Math.max(lzMin(), Math.min(LZ_MAX, next));
+    if (cx == null) { cx = lbox.clientWidth / 2; cy = lbox.clientHeight / 2; }
+    const r = next / lineScale, sx = lbox.scrollLeft + cx, sy = lbox.scrollTop + cy;
+    lineScale = next;
+    lbox.style.setProperty("--lz", next.toFixed(3));
+    lbox.scrollLeft = sx * r - cx; lbox.scrollTop = sy * r - cy;  // 指の位置を中心に拡大
+    document.querySelector('[data-lz="in"]').disabled = next >= LZ_MAX - 0.01;
+    document.querySelector('[data-lz="out"]').disabled = next <= lzMin() + 0.01;
+  }
+  document.querySelector(".line-zoom").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lz]"); if (b) setLineScale(lineScale * (b.dataset.lz === "in" ? 1.35 : 1 / 1.35));
+  });
+  let pinch = null;
+  const touchInfo = (t, rect) => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY),
+    x: (t[0].clientX + t[1].clientX) / 2 - rect.left, y: (t[0].clientY + t[1].clientY) / 2 - rect.top });
+  lbox.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) { const i = touchInfo(e.touches, lbox.getBoundingClientRect()); pinch = { d0: i.d, s0: lineScale }; }
+  }, { passive: true });
+  lbox.addEventListener("touchmove", (e) => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();  // ページ全体の拡大ではなく、路線図だけを拡大する
+    const i = touchInfo(e.touches, lbox.getBoundingClientRect());
+    setLineScale(pinch.s0 * i.d / pinch.d0, i.x, i.y);
+  }, { passive: false });
+  lbox.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; });
+
   // ===== 地図／路線図の切り替え =====
   const tabMap = document.getElementById("tab-map"), tabLine = document.getElementById("tab-line");
   function setView(v, push = true) {
@@ -1149,7 +1201,7 @@ async function main() {
       }, 30);
     }
     if (push) history.replaceState(null, "", v === "line" ? "#line" : location.pathname + location.search);
-    if (v === "line" && NARROW.matches) setTimeout(() => { const b = document.getElementById("line-svg-box"); if (b) b.scrollLeft = 70; }, 50);
+    if (v === "line" && NARROW.matches) setTimeout(() => { setLineScale(lineScale); if (lineScale === 1) lbox.scrollLeft = 70; }, 50);
     refresh();
   }
   tabMap.addEventListener("click", () => setView("map"));
