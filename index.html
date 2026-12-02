@@ -891,7 +891,7 @@ async function main() {
     if (hasLoc(s) && state.view === "map") {
       // 吹き出しは札の上に出す（広げた札ならその札の位置）
       const at = tagPos[s.id] || L.latLng(s.location.lat, s.location.lng);
-      L.popup({ offset: [0, tagPos[s.id] ? -14 : -30], closeButton: true, autoPan: true, keepInView: true, maxWidth: Math.min(300, map.getSize().x - 140), minWidth: Math.min(220, map.getSize().x - 140), autoPanPaddingTopLeft: [NARROW.matches ? 56 : 10, 12], autoPanPaddingBottomRight: [10, 12] }).setLatLng(at).setContent(popupHtml(s)).openOn(map);
+      L.popup({ offset: [0, tagPos[s.id] ? -14 : -30], closeButton: true, autoPan: true, maxWidth: Math.min(300, map.getSize().x - 140), minWidth: Math.min(220, map.getSize().x - 140), autoPanPaddingTopLeft: [NARROW.matches ? 56 : 10, 12], autoPanPaddingBottomRight: [10, 12] }).setLatLng(at).setContent(popupHtml(s)).openOn(map);
     }
     if (NARROW.matches && !opt.fromMap) document.getElementById("map").scrollIntoView({ block: "start" });
   }
@@ -935,6 +935,7 @@ async function main() {
   };
   function setArea(id, fly = true) {
     state.area = id || null; state.selected = null;
+    map.closePopup();  // 前の店の吹き出しを閉じてから移動する
     if (state.area) state.route = null;
     renderAreaButtons(); renderMarkers(); renderLine();
     const bnds = state.area ? areaBounds(areaById[state.area]) : null;
@@ -967,7 +968,7 @@ async function main() {
       }
       if (meMarker) meMarker.remove();
       meMarker = L.marker([state.me.lat, state.me.lng], { icon: L.divIcon({ className: "", iconSize: null, html: '<span class="me" title="現在地"></span>' }), zIndexOffset: 5000, interactive: false }).addTo(map);
-      state.sort = "near"; state.area = null; state.selected = null; renderAreaButtons();
+      state.sort = "near"; state.area = null; state.selected = null; renderAreaButtons(); map.closePopup();
       const near = open.filter(hasLoc).map((s) => ({ s, d: meDist(s) })).sort((a, b) => a.d - b.d).slice(0, 5);
       const bb = L.latLngBounds([[state.me.lat, state.me.lng], ...near.map(({ s }) => [s.location.lat, s.location.lng])]);
       if (TOKYO_BOUNDS.pad(0.05).contains([state.me.lat, state.me.lng])) map.fitBounds(bb, { padding: [50, 50], maxZoom: 17 }); else fitAll();
@@ -1135,6 +1136,7 @@ async function main() {
   }
   function pickRoute(k) {
     state.route = state.route === k ? null : k;
+    map.closePopup();
     state.area = null; state.selected = null;
     renderAreaButtons(); refresh();
   }
