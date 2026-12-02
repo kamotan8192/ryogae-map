@@ -66,9 +66,6 @@ button{font-family:inherit;color:inherit}
 .hero .meta:empty{display:none}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .hero-actions .btn{min-height:56px;padding:10px 26px;font-size:16px;white-space:nowrap}
-.hero-sub-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 20px;margin-top:20px;font-size:14px;color:var(--sub)}
-.hero-sub-actions .facts:empty{display:none}
-.hero-sub-actions .facts b{font-family:"Inter",var(--font);font-size:15px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
 .text-link{border:0;background:none;padding:6px 0;font-size:14px;font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
 .text-link:hover{color:var(--ink)}
 .hero-photo{position:absolute;z-index:-1;top:0;bottom:0;right:-20px;width:80%;margin:0;opacity:.9;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 18%,#000 48%),linear-gradient(to bottom,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 18%,#000 48%),linear-gradient(to bottom,#000 78%,transparent 100%);mask-composite:intersect}
@@ -104,12 +101,12 @@ button{font-family:inherit;color:inherit}
 .cur-list li{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:15px;cursor:pointer}
 .cur-list li[aria-selected="true"]{font-weight:700}
 .cur-list li.is-active,.cur-list li:hover{background:var(--soft)}
-.areas{display:flex;flex-wrap:wrap;gap:6px}
-.areas button{border:1px solid var(--line2);background:#fff;border-radius:4px;padding:5px 12px;font-size:14px;font-weight:400;cursor:pointer;min-height:38px}
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.areas button{border:1px solid var(--line2);background:#fff;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:500;cursor:pointer;min-height:48px;white-space:nowrap}
 .areas button:hover{border-color:var(--ink)}
 .areas button:hover{background:var(--soft)}
 .areas button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
-.areas .count{margin-left:6px;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+.areas .count{margin-left:8px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* 地図／路線図の切り替え */
 .view-tabs{display:flex;gap:32px;border-bottom:2px solid var(--ink)}
@@ -198,7 +195,9 @@ button{font-family:inherit;color:inherit}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .leaflet-popup-content-wrapper{border-radius:8px;box-shadow:none;border:1px solid var(--line2)}
 .leaflet-popup-tip{box-shadow:none;border:1px solid var(--line2)}
-.leaflet-popup-content{margin:12px 14px;font:14px/1.65 var(--font);color:var(--body);min-width:220px}
+.leaflet-container a.leaflet-popup-close-button{top:6px;right:6px;width:36px;height:36px;font:400 26px/34px var(--font);color:var(--sub);border-radius:50%}
+.leaflet-container a.leaflet-popup-close-button:hover{background:var(--soft);color:var(--ink)}
+.leaflet-popup-content{margin:12px 44px 12px 14px;font:14px/1.65 var(--font);color:var(--body);min-width:220px}
 .mini b{display:block;font-size:16px;font-weight:700;color:var(--ink)}
 .mini .addr{display:block;margin-top:4px}
 .mini .st{display:block;color:var(--sub);font-size:13.5px}
@@ -267,10 +266,10 @@ button{font-family:inherit;color:inherit}
 .all-table .chain{display:block;font-size:13px;color:var(--sub)}
 .all-table a{font-weight:500;text-decoration:none;color:var(--ink)}
 .all-table a:hover{text-decoration:underline}
-.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));column-gap:24px;border-top:var(--rule2)}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:24px;border-top:var(--rule2)}
 .link-grid a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);text-decoration:none}
-.link-grid strong{font-size:16px;font-weight:500;color:var(--ink)}
-.link-grid span{font-size:18px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.link-grid strong{min-width:0;font-size:16px;font-weight:500;color:var(--ink)}
+.link-grid span{flex:none;white-space:nowrap;font-size:18px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
 .link-grid a:hover strong{text-decoration:underline}
 .formula{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;max-width:44em;margin:12px 0 18px;padding:14px 16px;background:var(--soft);border-radius:8px;font-size:15px}
 .formula dt{font-weight:500;font-size:14px;color:var(--sub)}
@@ -345,7 +344,6 @@ html{overflow-x:clip}
   .hero .desc{font-size:14.5px;line-height:1.8}
   .hero-actions{margin-top:24px;gap:10px}
   .hero-actions .btn{min-height:52px;font-size:15px}
-  .hero-sub-actions{margin-top:12px}
   .t-long{display:none}
   .t-short{display:inline}
   .line-tools{gap:6px 8px;padding:10px}
@@ -360,6 +358,7 @@ html{overflow-x:clip}
   .cur-btn{min-width:0;width:100%}
   .controls .field:nth-child(2){flex:1;min-width:150px}
   .toggle{min-height:40px;font-size:14px}
+  .areas button{min-height:44px;padding:6px 14px;font-size:15px}
 }
 </style>
 </head>
@@ -392,10 +391,6 @@ html{overflow-x:clip}
           <button class="btn" id="locate" type="button">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16" stroke="currentColor" stroke-width="1.6"/></svg>
             <span class="t-long">現在地の近くを探す</span><span class="t-short">近くを探す</span></button>
-        </div>
-        <div class="hero-sub-actions">
-          <span class="facts" id="hero-facts"></span>
-          <button class="text-link" id="cheapest" type="button">手数料が安い順に見る</button>
         </div>
       </div>
       <figure class="hero-photo">
@@ -621,8 +616,6 @@ async function main() {
     .map(([id]) => (areaById[id]?.name.ja || "").split("・")[0]).filter(Boolean);
   document.getElementById("hero-sub").textContent =
     `${topAreas.join("・")}など、東京の両替所${open.length}店舗を地図で比較して、いちばんお得に行ける両替所を提案します。`;
-  document.getElementById("hero-facts").innerHTML =
-    `掲載 <b>${open.length}</b>店舗` + (newest ? `　最終確認 <b>${esc(newest.slice(0, 10).replaceAll("-", "/"))}</b>` : "");
   // データが古い形式のときだけ注意を出す（ふだんは何も表示しない）
   document.getElementById("data-meta").textContent = oldFormat ? "※rates.json が古い形式です。py excel_to_json.py を実行し直してください。" : "";
 
@@ -795,7 +788,7 @@ async function main() {
     renderDetail(s);
     if (hasLoc(s) && state.view === "map") {
       if (opt.pan || !map.getBounds().contains([s.location.lat, s.location.lng])) map.setView([s.location.lat, s.location.lng], Math.max(map.getZoom(), 16));
-      L.popup({ offset: [0, -30], closeButton: false, autoPan: true }).setLatLng([s.location.lat, s.location.lng]).setContent(popupHtml(s)).openOn(map);
+      L.popup({ offset: [0, -30], closeButton: true, autoPan: true, autoPanPaddingTopLeft: [10, 60] }).setLatLng([s.location.lat, s.location.lng]).setContent(popupHtml(s)).openOn(map);
     }
     if (NARROW.matches && !opt.fromMap) document.getElementById("map").scrollIntoView({ block: "start" });
   }
@@ -827,7 +820,7 @@ async function main() {
   // ===== エリア =====
   const counts = {};
   open.forEach((s) => (counts[s.area_id] = (counts[s.area_id] || 0) + 1));
-  const usedAreas = areas.filter((a) => counts[a.id]);
+  const usedAreas = areas.filter((a) => counts[a.id]).sort((a, b) => counts[b.id] - counts[a.id]);  // 店舗数が多い順
   const areaBox = document.getElementById("area-buttons");
   const areaBounds = (a) => {
     const pts = open.filter((s) => s.area_id === a.id && hasLoc(s)).map((s) => [s.location.lat, s.location.lng]);
@@ -881,10 +874,6 @@ async function main() {
       locBtn.removeAttribute("aria-busy");
       alert(err.code === 1 ? "現在地の利用が許可されていません。ブラウザの設定で位置情報を許可してください。" : "現在地を取得できませんでした。電波の良い場所でもう一度お試しください。");
     }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
-  });
-  document.getElementById("cheapest").addEventListener("click", () => {
-    state.sort = "fee"; state.selected = null; refresh();
-    document.querySelector(".explorer").scrollIntoView({ block: "start" });
   });
 
   // ===== ページ下の一覧・リンク集（店舗ページ・エリアページへ） =====
