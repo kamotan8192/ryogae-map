@@ -182,17 +182,16 @@ button{font-family:inherit;color:inherit}
 
 /* 地図上のピン（地図そのものは加工しない） */
 .leaflet-div-icon{background:none;border:none}
-.tag{position:relative;display:inline-block;transform:translate(calc(-50% + var(--dx,0px)),calc(-100% - 7px + var(--dy,0px)));padding:3px 8px;border-radius:3px;color:#fff;font:700 13px/1.35 var(--font);white-space:nowrap;border:2px solid #fff;cursor:pointer;font-variant-numeric:tabular-nums}
+.tag{position:relative;display:inline-block;transform:translate(-50%,calc(-100% - 7px));padding:3px 8px;border-radius:3px;color:#fff;font:700 13px/1.35 var(--font);white-space:nowrap;border:2px solid #fff;cursor:pointer;font-variant-numeric:tabular-nums}
 .tag::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top:6px solid #fff}
 .pin{display:block;width:22px;height:30px;cursor:pointer}
 .pin svg{display:block;overflow:visible}
 .pin.is-selected svg{transform:scale(1.3);transform-origin:50% 100%}
 .tag.is-selected{outline:3px solid var(--ink);outline-offset:1px}
-/* 密集地：ずらした値札と、本当の位置をつなぐ線 */
-.tag.is-moved::after{display:none}
-.lead{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.lead line{stroke:#171717;stroke-width:1.5;stroke-opacity:.7}
-.lead circle{stroke:#fff;stroke-width:2}
+/* 密集地：近い店をまとめた札（色＝その中で一番お得な店） */
+.tag.group{display:inline-flex;align-items:center;gap:6px;padding-right:4px}
+.tag.group .cnt{display:inline-block;padding:0 6px;border-radius:2px;background:#fff;color:var(--ink);font-size:12px;line-height:1.5}
+.pin .num{font:900 11px/1 var(--font);fill:var(--ink)}
 .me{display:block;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);border:4px solid #fff;outline:2px solid var(--ink)}
 .legend{background:#fff;border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font:13px/1.8 var(--font);color:var(--body)}
 .legend b{font-size:13px;font-weight:700;color:var(--ink)}
@@ -656,68 +655,65 @@ async function main() {
       ${NARROW.matches ? `<a href="#panel">詳しく見る</a>` : `<a href="${pageUrl(s)}">店舗のページを開く</a>`}</div>`;
   }
 
-  // 値札の幅を文字から見積もる（重なりの判定用）
-  const measureCtx = document.createElement("canvas").getContext("2d");
-  const tagSize = (label) => { measureCtx.font = `700 13px ${getComputedStyle(document.body).fontFamily}`; return { w: Math.ceil(measureCtx.measureText(label).width) + 20, h: 26 }; };
-  // 重ならない位置を探す：まず真上、だめなら左右・上下の近い場所へずらす
-  // 近い位置から順に試す（縦に長く積み上げず、左右にも広げる）
-  const OFFSETS = [[0, 0]];
-  for (const dy of [-30, 30, -60, 60, -90, 90]) { OFFSETS.push([0, dy]); for (const sx of [-1, 1]) OFFSETS.push([sx, dy]); }
-  OFFSETS.splice(1, 0, [-1, 0], [1, 0]);
-  function placeTags(items) {
-    const boxes = [];
-    const hit = (r) => boxes.some((o) => r.x1 < o.x2 + 2 && r.x2 > o.x1 - 2 && r.y1 < o.y2 + 2 && r.y2 > o.y1 - 2);
-    // 選択中 → お得な店 の順に良い場所を割り当てる
-    items.sort((a, b) => (b.sel - a.sel) || (a.b.idx - b.b.idx));
-    for (const it of items) {
-      const { w, h } = tagSize(it.b.short), p = map.latLngToLayerPoint([it.s.location.lat, it.s.location.lng]);
-      let pick = null;
-      for (const [sx, dy] of OFFSETS) {
-        const dx = sx * (w / 2 + 14);
-        const r = { x1: p.x + dx - w / 2, x2: p.x + dx + w / 2, y1: p.y - 7 - h + dy, y2: p.y - 7 + dy };
-        if (!hit(r)) { pick = { dx, dy, r }; break; }
-      }
-      if (!pick) pick = { dx: 0, dy: 0, r: { x1: p.x - w / 2, x2: p.x + w / 2, y1: p.y - 7 - h, y2: p.y - 7 } };
-      boxes.push(pick.r);
-      Object.assign(it, { dx: pick.dx, dy: pick.dy, h });
+  // 画面上で近い店をまとめる（拡大するとばらける。同じ建物の店は最大まで拡大してもまとまったまま）
+  function groupStores(items, radius) {
+    const groups = [];
+    // お得な店から順に核にする
+    for (const it of [...items].sort((a, b) => a.b.idx - b.b.idx)) {
+      const p = map.latLngToLayerPoint([it.s.location.lat, it.s.location.lng]);
+      const g = groups.find((g) => Math.hypot(g.p.x - p.x, g.p.y - p.y) < radius);
+      if (g) g.items.push(it); else groups.push({ p, items: [it] });
     }
+    return groups;
   }
-  function tagHtml(it) {
-    const { b, sel, dx = 0, dy = 0, h = 26 } = it;
-    const moved = dx !== 0 || dy !== 0;
-    let lead = "";
-    if (moved) {
-      // 値札の下辺（上にずらしたとき）か上辺（下にずらしたとき）の中央へ線を引く
-      const ty = dy <= 0 ? dy - 7 : dy - 7 - h;
-      lead = `<svg class="lead" width="1" height="1" aria-hidden="true"><line x1="0" y1="0" x2="${dx}" y2="${ty}"/><circle cx="0" cy="0" r="4" fill="${b.color}"/></svg>`;
-    }
-    return `${lead}<span class="tag${sel ? " is-selected" : ""}${moved ? " is-moved" : ""}" style="background:${b.color};--dx:${dx}px;--dy:${dy}px">${b.short}</span>`;
-  }
+  const pinSvg = (color, n) => `<svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 29.2C11 29.2 1.2 17.6 1.2 11a9.8 9.8 0 0 1 19.6 0c0 6.6-9.8 18.2-9.8 18.2z" fill="${color}" stroke="#fff" stroke-width="2"/>${n > 1
+    ? `<circle cx="11" cy="11" r="6.4" fill="#fff"/><text class="num" x="11" y="14.8" text-anchor="middle">${n}</text>` : `<circle cx="11" cy="11" r="3.6" fill="#fff"/>`}</svg>`;
 
   function renderMarkers() {
     layer.clearLayers();
     const asTag = map.getZoom() >= TAG_ZOOM;
-    const items = open.filter((s) => hasLoc(s) && visible(s))
-      .map((s) => ({ s, b: bucket(feeOf(s)), sel: state.selected === s.id }));
-    const tags = items.filter((it) => asTag || it.sel);
-    placeTags(tags);
-    for (const it of items) {
-      const { s, b, sel } = it;
-      const html = asTag || sel ? tagHtml(it)
-        : `<span class="pin${sel ? " is-selected" : ""}"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 29.2C11 29.2 1.2 17.6 1.2 11a9.8 9.8 0 0 1 19.6 0c0 6.6-9.8 18.2-9.8 18.2z" fill="${b.color}" stroke="#fff" stroke-width="2"/><circle cx="11" cy="11" r="3.6" fill="#fff"/></svg></span>`;
-      // 値札は先端（ずらした場合は線の端の点）が店舗の位置、ピンは針の先が店舗の位置
-      const icon = asTag || sel ? L.divIcon({ className: "", iconSize: null, html })
+    const items = open.filter((s) => hasLoc(s) && visible(s)).map((s) => ({ s, b: bucket(feeOf(s)) }));
+    // 選んだ店はまとめずに、いつも単独の札で手前に出す
+    const selItem = items.find((it) => it.s.id === state.selected);
+    const groups = groupStores(items.filter((it) => it !== selItem), asTag ? 46 : 22);
+    if (selItem) groups.push({ items: [selItem], sel: true });
+    for (const g of groups) {
+      const n = g.items.length, best = g.items[0], b = best.b;
+      const sel = !!g.sel;
+      let html, icon, latlng;
+      if (n === 1) {
+        const s = best.s;
+        latlng = [s.location.lat, s.location.lng];
+        html = asTag || sel ? `<span class="tag${sel ? " is-selected" : ""}" style="background:${b.color}">${b.short}</span>`
+          : `<span class="pin">${pinSvg(b.color, 1)}</span>`;
+      } else {
+        // まとめた札は、店の位置の真ん中に置く
+        latlng = [g.items.reduce((a, it) => a + it.s.location.lat, 0) / n, g.items.reduce((a, it) => a + it.s.location.lng, 0) / n];
+        html = asTag ? `<span class="tag group" style="background:${b.color}">${b.short}<span class="cnt">${n}店</span></span>`
+          : `<span class="pin">${pinSvg(b.color, n)}</span>`;
+      }
+      // 値札は先端が店舗の位置、ピンは針の先が店舗の位置
+      icon = asTag || sel ? L.divIcon({ className: "", iconSize: null, html })
         : L.divIcon({ className: "", iconSize: [22, 30], iconAnchor: [11, 30], html });
-      const m = L.marker([s.location.lat, s.location.lng], {
-        icon, title: s.name.ja, keyboard: true, riseOnHover: true,
-        zIndexOffset: (sel ? 3000 : 0) + (9 - b.idx) * 100 });  // お得なお店ほど手前に
-      m.on("click", () => select(s.id, { fromMap: true }));
-      markers[s.id] = m;
+      const title = n === 1 ? best.s.name.ja : `${n}店舗（一番お得 ${b.label}）`;
+      const m = L.marker(latlng, { icon, title, keyboard: true, riseOnHover: true,
+        zIndexOffset: (sel ? 3000 : 0) + (9 - b.idx) * 100 + (n > 1 ? 50 : 0) });  // お得なお店ほど手前に
+      if (n === 1) { m.on("click", () => select(best.s.id, { fromMap: true })); markers[best.s.id] = m; }
+      else m.on("click", () => openGroup(g.items.map((it) => it.s)));
       layer.addLayer(m);
     }
   }
+  // まとめた札を押したとき：その店たちが見える所まで拡大し、右の一覧（手数料が安い順）に並べる
+  function openGroup(list) {
+    state.selected = null; state.sort = "fee"; map.closePopup();
+    const bb = L.latLngBounds(list.map((s) => [s.location.lat, s.location.lng]));
+    const target = Math.min(map.getBoundsZoom(bb.pad(0.6)), map.getMaxZoom());
+    if (target > map.getZoom()) map.flyToBounds(bb.pad(0.6), { maxZoom: map.getMaxZoom(), duration: 0.5 });
+    else map.setView(bb.getCenter(), map.getZoom());  // これ以上ばらけない（同じ建物など）ときは一覧で選ぶ
+    if (NARROW.matches) setTimeout(() => document.getElementById("panel").scrollIntoView({ block: "start", behavior: "smooth" }), 600);
+  }
   let lastTag = null;
-  map.on("zoomend", () => { const t = map.getZoom() >= TAG_ZOOM; if (t !== lastTag || t || state.selected) { lastTag = t; renderMarkers(); } });
+  map.on("zoomend", () => { lastTag = map.getZoom() >= TAG_ZOOM; renderMarkers(); });  // 拡大・縮小のたびにまとめ直す
 
   // ===== 右パネル =====
   const head = document.getElementById("panel-head"), body = document.getElementById("panel-body");
