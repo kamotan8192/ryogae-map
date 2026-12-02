@@ -1285,7 +1285,7 @@
     "currencies": [],
     "services": {
       "buy_foreign": true,
-      "sell_foreign": true,
+      "sell_foreign": false,
       "credit_card": false,
       "small_bills": false,
       "english_staff": false,
@@ -1294,10 +1294,19 @@
     "google_rating": 3.4,
     "google_maps_url": "https://maps.app.goo.gl/EGvRg4uLT6etYzHP6",
     "official_url": "https://www.access-ticket.com/shop/detail/30",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/access-ticket-nippori-1.webp",
+        "alt": "アクセスチケット日暮里店 無人店舗で自販機で外貨を購入する"
+      },
+      {
+        "file": "images/stores/access-ticket-nippori-2.webp",
+        "alt": "アクセスチケット日暮里店の取り扱い外貨の一覧 2026年9月に撮影。"
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "無人店舗。取扱い通貨に限りがある。",
+      "ja": "アクセスチケットの無人店舗。大通り沿いの1階、マクドナルドの下。外貨は、アメリカドル、ユーロ、韓国ウォン、中国元のみが対応。また、高額紙幣のみ購入可能なので注意が必要。成田空港の玄関口ということもあって、京成の株主優待券が人気。",
       "en": ""
     },
     "status": "open",
@@ -5254,7 +5263,7 @@
     "id": "ticket-hanbai-kaitori",
     "chain_id": null,
     "name": {
-      "ja": "チケット販売・買い取りセンター",
+      "ja": "チケット販売・買取センター",
       "en": "Ticket Hanbai＆Kaitori Center"
     },
     "area_id": "shinbashi",
