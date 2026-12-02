@@ -2001,10 +2001,15 @@
     "google_rating": 4.6,
     "google_maps_url": "https://maps.app.goo.gl/texit3zebPtgAZAY8",
     "official_url": "https://www.travelex.co.jp/stores/shimbashi/6033",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/travelex-shimbashi-1.webp",
+        "alt": "トラベレックス新橋店は、りそな銀行1階の中にテナントがある 専用の窓口があり安心して両替できる。"
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "りそな銀行内。りそなグループのキャッシュカード提示で割引レート。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "ja": "りそな銀行内。りそなグループのキャッシュカード提示で割引レート。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。レートの表示が、外貨購入の方向のみで、外貨売却のレートは示されないので注意が必要。",
       "en": ""
     },
     "status": "open",
@@ -3475,10 +3480,23 @@
     "google_rating": 3.6,
     "google_maps_url": "https://maps.app.goo.gl/1dpqSYfJtsKKGeXy8",
     "official_url": "https://www.access-ticket.com/shop/detail/27",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/access-ticket-shinbashi-1.webp",
+        "alt": "ニュー新橋ビル入ってすぐにあるアクセスチケット 多くの人でにぎわっている"
+      },
+      {
+        "file": "images/stores/access-ticket-shinbashi-2.webp",
+        "alt": "店の左には自動販売機もある (外貨の取り扱いはしていない)"
+      },
+      {
+        "file": "images/stores/access-ticket-shinbashi-3.webp",
+        "alt": "アクセスチケット新橋店が入るニュー新橋ビル"
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "日本最大級の金券ショップ「アクセスチケット」の新橋店です。ビルの入り口すぐのところに店舗があるので、非常に活気があります。外貨購入のレートが非常によく、筆者は何度もお世話になっています。12:00~13:00や17:00~18:00は混雑するので、待ち時間が発生する場合があります。外貨は売り切れになることがあるので、歩いて1分ほどのアクセスチケットニュー新橋ビル店も併せて利用すると良いでしょう。紙幣のきれいさや、額面は指定できないのには注意です。",
+      "ja": "日本最大級の金券ショップ「アクセスチケット」の新橋店です。ビルの入り口すぐのところに店舗があるので、非常に活気があります。外貨購入のレートが非常によく、筆者は何度もお世話になっています。12:00~13:00や17:00~18:00は混雑するので、待ち時間が発生する場合があります。外貨は売り切れになることがあるので、歩いて1分ほどのアクセスチケットニュー新橋ビル店も併せて利用すると良いでしょう。紙幣のきれいさや、額面は指定できないのには注意です。「買取」と「購入」の2つの窓口があるのも特徴的です。外貨を購入する場合は「購入」、外貨を日本円に変える場合は、「買取( We Buy)」の列に並びます。",
       "en": ""
     },
     "status": "open",
@@ -3888,7 +3906,16 @@
     "google_rating": 3.6,
     "google_maps_url": "https://maps.app.goo.gl/Am7xHzPZrmcPyrCh8",
     "official_url": "https://marutokuticket.com/shop/shinbashi/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/marutoku-ticket-shinbashi-1.webp",
+        "alt": "壁が緑色なのが特徴の「マルトクチケット」"
+      },
+      {
+        "file": "images/stores/marutoku-ticket-shinbashi-2.webp",
+        "alt": "緑と赤、白のロゴが目印"
+      }
+    ],
     "blog_url": null,
     "comment": {
       "ja": "緑色に丸いアイコンが特徴的な店舗です。都内に3店舗ある「マルトクチケット」の本店です。外貨を売却するレートが多店舗よりも良く、特に中国元や台湾ドルのレートの良さは抜群です。窓口の数が少ないので混雑には注意が必要。比較的静かで落ち着いている店舗。",
@@ -5026,6 +5053,10 @@
     "photos": [
       {
         "file": "images/stores/ticket-cabin-new-shinbashi-building-1.webp",
+        "alt": "チケットキャビンは奥に長い店舗 外貨のレートはお店の奥に表示"
+      },
+      {
+        "file": "images/stores/ticket-cabin-new-shinbashi-building-2.webp",
         "alt": "チケットキャビンの入るニュー新橋ビルの外観 店舗は1階"
       }
     ],
@@ -5300,6 +5331,10 @@
     "photos": [
       {
         "file": "images/stores/ticket-hanbai-kaitori-1.webp",
+        "alt": "チケット販売買い取りセンターの外観。緑色の看板の店舗。規模は他店と比較すると小さめだが賑わっている。"
+      },
+      {
+        "file": "images/stores/ticket-hanbai-kaitori-2.webp",
         "alt": "チケット販売買い取りセンターが入るニュー新橋ビルの外観 店舗は1階"
       }
     ],
