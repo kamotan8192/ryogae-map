@@ -1297,7 +1297,7 @@
     "photos": [
       {
         "file": "images/stores/access-ticket-nippori-1.webp",
-        "alt": "アクセスチケット日暮里店 無人店舗で自販機で外貨を購入する"
+        "alt": "アクセスチケット日暮里店 無人店舗で自販機で外貨を購入する。"
       },
       {
         "file": "images/stores/access-ticket-nippori-2.webp",
@@ -1379,14 +1379,27 @@
     "google_rating": 5.0,
     "google_maps_url": "https://maps.app.goo.gl/a8WhaqZPATbxMoaQ8",
     "official_url": "https://shinwa-exchange.jp/%e5%ba%97%e8%88%97%e6%83%85%e5%a0%b1/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/shinwa-exchange-asakusa-1",
+        "alt": "浅草雷門から東に200mほど進んだ場所にある新和エクスチェンジ浅草店。店舗は2階にあるので階段を使って上がっていきます。"
+      },
+      {
+        "file": "images/stores/shinwa-exchange-asakusa-2",
+        "alt": "シャッターが閉まりかかっていることもありますが、安全な店舗です。"
+      },
+      {
+        "file": "images/stores/shinwa-exchange-asakusa-3",
+        "alt": "レートはQRコードを読み込んで確認できます。手数料も安く、おすすめな店舗です。"
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "外貨購入・外貨売却のレートが非常に良い。営業日は変更の可能性があり。",
+      "ja": "外貨購入・外貨売却のレートが非常に良い店舗です。営業日は変更の可能性があるため注意が必要です。実際に筆者が訪れた際にも臨時でお休みの場合がありました。レートは浅草地区では非常によく、大きな通りに面しておりアクセスが良いのも特徴です。",
       "en": ""
     },
     "status": "open",
-    "verified_at": "2026-11-27"
+    "verified_at": "2026-12-03"
   },
   {
     "id": "sakura-currency-asakusa-kaminarimon",
@@ -2013,7 +2026,7 @@
     "photos": [
       {
         "file": "images/stores/travelex-shimbashi-1.webp",
-        "alt": "トラベレックス新橋店は、りそな銀行1階の中にテナントがある 専用の窓口があり安心して両替できる。"
+        "alt": "トラベレックス新橋店は、りそな銀行1階の中にテナントがあります。専用の窓口があるため安心して両替できます。"
       }
     ],
     "blog_url": null,
@@ -2100,7 +2113,7 @@
     "photos": [],
     "blog_url": null,
     "comment": {
-      "ja": "浅草文化観光センター内。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "ja": "浅草文化観光センター内の1階にあり、雷門など浅草の主要観光地から最もアクセスの良い両替所です。浅草の他の店舗と比較すると、レートが非常に悪いのでおすすめできません。美南アランドや中東の紙幣を扱っているのは強みです。なお、店舗の撮影は禁止でした。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）があります。",
       "en": ""
     },
     "status": "open",
@@ -3492,7 +3505,7 @@
     "photos": [
       {
         "file": "images/stores/access-ticket-shinbashi-1.webp",
-        "alt": "ニュー新橋ビル入ってすぐにあるアクセスチケット 多くの人でにぎわっている"
+        "alt": "ニュー新橋ビル入ってすぐにあるアクセスチケット。多くの人でにぎわっています。"
       },
       {
         "file": "images/stores/access-ticket-shinbashi-2.webp",
@@ -5062,7 +5075,7 @@
     "photos": [
       {
         "file": "images/stores/ticket-cabin-new-shinbashi-building-1.webp",
-        "alt": "チケットキャビンは奥に長い店舗 外貨のレートはお店の奥に表示"
+        "alt": "チケットキャビンは奥に長い店舗です。外貨のレートはお店の奥に表示されています。"
       },
       {
         "file": "images/stores/ticket-cabin-new-shinbashi-building-2.webp",
@@ -5248,6 +5261,10 @@
     "photos": [
       {
         "file": "images/stores/shimbashi-ticket-1.webp",
+        "alt": "新橋チケットの店舗の様子です。JRの新橋駅の駅名標をモチーフにしたかわいいデザインです。"
+      },
+      {
+        "file": "images/stores/shimbashi-ticket-2.webp",
         "alt": "新橋チケットが入るニュー新橋ビル 店舗は1階"
       }
     ],
@@ -5430,7 +5447,7 @@
     "photos": [
       {
         "file": "images/stores/ticket-no-sakuraya-1.webp",
-        "alt": "チケットのさくらやが入るニュー新橋ビルの外観 店舗は1階"
+        "alt": "チケットのさくらやが入るニュー新橋ビルの外観で、店舗は1階にあります。お店は撮影禁止でした。"
       }
     ],
     "blog_url": null,
@@ -5440,5 +5457,105 @@
     },
     "status": "open",
     "verified_at": "2026-12-01"
+  },
+  {
+    "id": "global-bank",
+    "chain_id": null,
+    "name": {
+      "ja": "グローバルバンク",
+      "en": "Global Bank"
+    },
+    "area_id": "asakusa",
+    "address": {
+      "ja": "https://www.globalbank.jp/access.php",
+      "en": ""
+    },
+    "location": {
+      "lat": 35.711821,
+      "lng": 139.793009
+    },
+    "nearest": [
+      {
+        "station": "浅草",
+        "exit": "つくばエクスプレス",
+        "walk_min": null
+      },
+      {
+        "station": "田原町",
+        "exit": null,
+        "walk_min": null
+      }
+    ],
+    "hours": {
+      "mon": [
+        "11:00",
+        "18:00"
+      ],
+      "tue": [
+        "11:00",
+        "18:00"
+      ],
+      "wed": [
+        "11:00",
+        "18:00"
+      ],
+      "thu": [
+        "11:00",
+        "18:00"
+      ],
+      "fri": [
+        "11:00",
+        "18:00"
+      ],
+      "sat": [
+        "12:00",
+        "18:00"
+      ],
+      "sun": [
+        "12:00",
+        "18:00"
+      ],
+      "holiday": [
+        "12:00",
+        "18:00"
+      ],
+      "closed_note": {
+        "ja": "不明",
+        "en": ""
+      }
+    },
+    "currencies": [],
+    "services": {
+      "buy_foreign": true,
+      "sell_foreign": true,
+      "credit_card": false,
+      "small_bills": null,
+      "english_staff": true,
+      "reservation": true
+    },
+    "google_rating": 4.8,
+    "google_maps_url": "https://maps.app.goo.gl/KroMVRkTbfj2Chet9",
+    "official_url": "https://www.globalbank.jp/",
+    "photos": [
+      {
+        "file": "images/stores/global-bank-1.webp",
+        "alt": "商店街の角にあり、わかりやすい立地の店舗です。つくばエクスプレスの浅草駅から近く、雷門や仲見世通りからもすぐにアクセスできます。"
+      },
+      {
+        "file": "images/stores/global-bank-2.webp",
+        "alt": "レートが大きく表示されており、安心して両替ができます。"
+      },
+      {
+        "file": "images/stores/global-bank-3.webp",
+        "alt": "雷門から少し離れているため、比較的落ち着いています。"
+      }
+    ],
+    "blog_url": null,
+    "comment": {
+      "ja": "つくばエクスプレスの浅草駅側にある店舗で、雷門から徒歩5分ほどの場所にあります。商店街の角の1階に位置しており、大きなレートが書かれたディスプレイが特徴です。小額紙幣の対応や、外国人観光客への対応が好評で、Google口コミの水準も高いのが魅力の一つです。レートが明記されているので、安心して両替ができます。",
+      "en": ""
+    },
+    "status": "open",
+    "verified_at": "2026-12-03"
   }
 ]
