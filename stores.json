@@ -2110,7 +2110,20 @@
     "google_rating": 4.4,
     "google_maps_url": "https://maps.app.goo.gl/LjgrmDmv2dF1pR1L6",
     "official_url": "https://www.travelex.co.jp/stores/asakusa/6089",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/travelex-asakusa-1.webp",
+        "alt": "トラベレックス浅草店は浅草文化観光センターの1階にあります。お店は店舗の奥まったところにあるので注意が必要です。"
+      },
+      {
+        "file": "images/stores/travelex-asakusa-2.webp",
+        "alt": "こちらの大通りではない方の入り口の方が便利です。"
+      },
+      {
+        "file": "images/stores/travelex-asakusa-3.webp",
+        "alt": "トラベレックス浅草店が入る浅草文化観光センターの外装。"
+      }
+    ],
     "blog_url": null,
     "comment": {
       "ja": "浅草文化観光センター内の1階にあり、雷門など浅草の主要観光地から最もアクセスの良い両替所です。浅草の他の店舗と比較すると、レートが非常に悪いのでおすすめできません。美南アランドや中東の紙幣を扱っているのは強みです。なお、店舗の撮影は禁止でした。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）があります。",
