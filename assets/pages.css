@@ -63,4 +63,11 @@ html[lang=en] h1,html[lang=en] h2{font-feature-settings:normal;letter-spacing:-.
 .about dl.formula{display:grid;grid-template-columns:9em 1fr;gap:6px 14px;margin:12px 0;padding:14px 16px;background:var(--soft);border-radius:8px;font-size:15px}
 .about dl.formula dt{font-weight:700}.about dl.formula dd{margin:0}
 .legend-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.author{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;margin-top:8px}
+.author-photo{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:center 30%;border-radius:10px}
+.author-text p:first-child{margin-top:0}
+.author-text ul{padding-left:1.2em}.author-text li{margin:6px 0}
+.author-photos{margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.author-photos .photo{height:auto;aspect-ratio:4/3}
+@media (max-width:760px){.author{grid-template-columns:1fr}.author-photo{max-width:260px}}
 @media (max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:24px}.links{columns:1}.site-header nav a{display:none}.site-header nav a.lang{display:inline;margin-left:0}dl.info{grid-template-columns:7em 1fr}.about dl.formula{grid-template-columns:1fr}}
