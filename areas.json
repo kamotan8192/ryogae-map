@@ -11,6 +11,12 @@
       "東銀座",
       "新橋"
     ],
+    "stations_en": [
+      "Yurakucho",
+      "Ginza",
+      "Higashi-ginza",
+      "Shimbashi"
+    ],
     "map": {
       "lat": 35.6717,
       "lng": 139.764,
@@ -32,6 +38,9 @@
     },
     "stations": [
       "渋谷"
+    ],
+    "stations_en": [
+      "Shibuya"
     ],
     "map": {
       "lat": 35.658,
@@ -56,6 +65,11 @@
       "新宿",
       "新宿三丁目",
       "西新宿"
+    ],
+    "stations_en": [
+      "Shinjuku",
+      "Shinjuku-sanchome",
+      "Nishi-shinjuku"
     ],
     "map": {
       "lat": 35.6896,
@@ -82,6 +96,12 @@
       "御徒町",
       "上野広小路"
     ],
+    "stations_en": [
+      "Ueno",
+      "Ueno-okachimachi",
+      "Okachimachi",
+      "Ueno-hirokoji"
+    ],
     "map": {
       "lat": 35.7101,
       "lng": 139.7745,
@@ -99,11 +119,15 @@
     "id": "nippori",
     "name": {
       "ja": "日暮里・西日暮里",
-      "en": "Nippori"
+      "en": "Nippori / Nishi-nippori"
     },
     "stations": [
       "日暮里",
       "西日暮里"
+    ],
+    "stations_en": [
+      "Nippori",
+      "Nishi-nippori"
     ],
     "map": {
       "lat": 35.7278,
@@ -126,6 +150,9 @@
     },
     "stations": [
       "浅草"
+    ],
+    "stations_en": [
+      "Asakusa"
     ],
     "map": {
       "lat": 35.711,
@@ -152,6 +179,12 @@
       "日本橋",
       "京橋"
     ],
+    "stations_en": [
+      "Tokyo",
+      "Otemachi",
+      "Nihombashi",
+      "Kyobashi"
+    ],
     "map": {
       "lat": 35.6812,
       "lng": 139.7671,
@@ -176,6 +209,11 @@
       "末広町",
       "岩本町"
     ],
+    "stations_en": [
+      "Akihabara",
+      "Suehirocho",
+      "Iwamotocho"
+    ],
     "map": {
       "lat": 35.6984,
       "lng": 139.7731,
@@ -197,6 +235,9 @@
     },
     "stations": [
       "池袋"
+    ],
+    "stations_en": [
+      "Ikebukuro"
     ],
     "map": {
       "lat": 35.7295,
@@ -221,6 +262,10 @@
       "品川",
       "高輪ゲートウェイ"
     ],
+    "stations_en": [
+      "Shinagawa",
+      "Takanawa Gateway"
+    ],
     "map": {
       "lat": 35.6285,
       "lng": 139.7387,
@@ -238,12 +283,17 @@
     "id": "harajuku",
     "name": {
       "ja": "原宿",
-      "en": "harajuku"
+      "en": "Harajuku"
     },
     "stations": [
       "原宿",
       "明治神宮前",
       "表参道"
+    ],
+    "stations_en": [
+      "Harajuku",
+      "Meiji-jingumae",
+      "Omote-sando"
     ],
     "map": {
       "lat": 35.6702,
@@ -266,6 +316,9 @@
     },
     "stations": [
       "新橋"
+    ],
+    "stations_en": [
+      "Shimbashi"
     ],
     "map": {
       "lat": 35.6662,
@@ -290,6 +343,11 @@
       "人形町",
       "茅場町",
       "水天宮前"
+    ],
+    "stations_en": [
+      "Ningyocho",
+      "Kayabacho",
+      "Suitengumae"
     ],
     "map": {
       "lat": 35.6863,

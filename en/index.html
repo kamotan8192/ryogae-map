@@ -1,0 +1,1310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokyo Currency Exchange Map | Find the best rates to change money into yen</title>
+<meta name="description" content="Compare currency exchange shops in Tokyo on a map. See how far each shop's rate is from the mid-market rate for US dollars, euros, pounds and more, and find shops near you, open now, or on the way from Narita and Haneda airports.">
+<link rel="canonical" href="https://exchange-map.tokyotech-express.com/en/">
+<link rel="alternate" hreflang="ja" href="https://exchange-map.tokyotech-express.com/">
+<link rel="alternate" hreflang="en" href="https://exchange-map.tokyotech-express.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://exchange-map.tokyotech-express.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tokyo Currency Exchange Map | Where to get the best rate for yen">
+<meta property="og:description" content="A map of Tokyo's currency exchange shops, color-coded by how far their rates are from the mid-market rate. Find shops near you or on the way to the airport.">
+<meta property="og:url" content="https://exchange-map.tokyotech-express.com/en/">
+<meta property="og:site_name" content="Tokyo Currency Exchange Map">
+<meta property="og:image" content="https://exchange-map.tokyotech-express.com/icons/icon-512.png">
+<link rel="icon" href="/icons/favicon.ico" sizes="32x32">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+<link rel="manifest" href="/icons/site.webmanifest">
+<meta name="theme-color" content="#183B56">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{
+  --ink:#171717; --body:#444444; --sub:#666666; --line:#E0E0E0; --line2:#BDBDBD; --brand:#183B56; --bg:#FFFFFF; --soft:#F3F3F3; --white:#FFFFFF;
+  /* 手数料率の5段階（色はここだけ） */
+  --f0:#1B6FB5; --f1:#2E9A57; --f2:#C9971C; --f3:#DD6B20; --f4:#BF2F2F; --none:#9A9A9A;
+  /* 互換用（古い変数名を参照している箇所のため） */
+  --navy:#171717; --accent:#171717; --text:#171717;
+  --font:"Inter","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+  --panel-w:400px; --rule:3px solid #171717; --rule2:2px solid #171717;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--body);font-family:var(--font);font-size:16px;line-height:1.85;font-weight:400}
+/* 文字の間を詰めるのは大きな見出しだけ */
+h1,h2,h3,.brand{font-feature-settings:"palt" 1}
+a{color:var(--ink);text-underline-offset:3px}
+button{font-family:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.nw{white-space:nowrap}
+.wrap{max-width:1320px;margin:0 auto;padding:0 20px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* ヘッダー：案内板の黒帯 */
+.site-header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
+.site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;min-height:54px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--brand);text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.02em}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--brand);color:#fff;font-weight:900;font-size:16px}
+.site-nav{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;font-weight:400}
+.site-nav a{color:var(--sub);text-decoration:none}
+.site-nav a:hover{color:var(--ink);text-decoration:underline}
+.site-nav a.lang{color:var(--brand);font-weight:700}
+
+/* ファーストビュー：左にコピー、右に写真（画面の右端まで） */
+.hero{position:relative;isolation:isolate;padding:56px 0 40px;min-height:520px;display:flex;align-items:center}
+.hero-copy{position:relative;z-index:1;max-width:640px}
+.hero h1{margin:0;font-size:56px;text-shadow:0 0 24px #fff,0 0 8px #fff;line-height:1.22;font-weight:900;letter-spacing:.01em;color:var(--ink)}
+.hero .sub{margin:18px 0 0;text-shadow:0 0 16px #fff,0 0 6px #fff;font-size:26px;line-height:1.5;font-weight:700;color:var(--brand)}
+.hero .q{margin:28px 0 0;text-shadow:0 0 12px #fff,0 0 4px #fff;font-size:17px;font-weight:700;color:var(--ink)}
+.hero .q,.hero .desc{word-break:auto-phrase}
+.hero .desc{margin:8px 0 0;max-width:32em;font-size:16px;line-height:1.9;color:var(--body)}
+.hero .meta{margin:8px 0 0;font-size:14px;color:var(--sub)}
+.hero .meta:empty{display:none}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hero-actions .btn{min-height:56px;padding:10px 26px;font-size:16px;white-space:nowrap}
+.text-link{border:0;background:none;padding:6px 0;font-size:14px;font-weight:700;color:var(--brand);text-decoration:underline;text-underline-offset:4px;cursor:pointer;min-height:44px}
+.text-link:hover{color:var(--ink)}
+.hero-photo{position:absolute;z-index:-1;top:0;bottom:0;right:-20px;width:80%;margin:0;opacity:.9;-webkit-mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 18%,#000 48%),linear-gradient(to bottom,#000 78%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent 0,rgba(0,0,0,.35) 18%,#000 48%),linear-gradient(to bottom,#000 78%,transparent 100%);mask-composite:intersect}
+
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:right center}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;font-size:15px;font-weight:500;cursor:pointer;border-radius:4px}
+.btn:hover{background:var(--soft)}
+.btn-primary{background:var(--ink);color:#fff;font-weight:700}
+.btn-primary:hover{background:#333}
+.btn svg{flex:none}
+.btn[aria-busy="true"]{opacity:.7;cursor:progress}
+
+/* 操作バー */
+.controls{position:relative;isolation:isolate;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;padding:40px 0 32px;margin-bottom:28px}
+/* 絞り込みエリア：パスポートと紙幣の写真を薄く敷く（画面幅いっぱい） */
+.controls::before{content:"";position:absolute;z-index:-2;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:#F6F8FA url("/images/controls-bg.png") no-repeat left 0 top 45%/cover;opacity:.26}
+.controls::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:linear-gradient(to right,rgba(255,255,255,.15),rgba(255,255,255,.55) 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.controls .field-label{color:var(--ink);font-weight:700}
+.field{display:flex;flex-direction:column;gap:5px;position:relative}
+.field-label{font-size:14px;color:var(--sub);font-weight:500}
+.seg{display:inline-flex;border:1.5px solid var(--brand);border-radius:4px;overflow:hidden;background:#fff}
+.seg button{border:0;background:transparent;padding:7px 14px;font-size:15px;font-weight:400;cursor:pointer;min-height:40px}
+.seg button[aria-pressed="true"]{font-weight:700}
+.seg button + button{border-left:1.5px solid var(--brand)}
+.seg button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.toggle{display:inline-flex;align-items:center;gap:8px;min-height:42px;padding:6px 12px;border:1px solid var(--line2);border-radius:6px;background:#fff;font-size:15px;font-weight:400;cursor:pointer;user-select:none}
+.toggle:has(input:checked){border-color:var(--ink);font-weight:700}
+.toggle input{width:16px;height:16px;accent-color:var(--brand);margin:0}
+.cur-btn{display:inline-flex;align-items:center;gap:8px;min-width:210px;min-height:42px;padding:6px 34px 6px 10px;border:1px solid var(--line2);border-radius:6px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%23171717'/%3E%3C/svg%3E") no-repeat right 12px center;font-size:15px;font-weight:500;cursor:pointer;text-align:left}
+.flag{width:24px;height:18px;object-fit:cover;border:1px solid rgba(0,0,0,.15);border-radius:2px;flex:none;background:var(--soft)}
+.cur-list{position:absolute;top:100%;left:0;z-index:1500;margin:4px 0 0;padding:4px 0;list-style:none;min-width:240px;background:#fff;border:1px solid var(--line2);border-radius:6px}
+.cur-list[hidden]{display:none}
+.cur-list li{display:flex;align-items:center;gap:10px;padding:9px 12px;font-size:15px;cursor:pointer}
+.cur-list li[aria-selected="true"]{font-weight:700}
+.cur-list li.is-active,.cur-list li:hover{background:var(--soft)}
+.areas{display:flex;flex-wrap:wrap;gap:8px}
+.areas button{border:1px solid var(--line2);background:#fff;border-radius:4px;padding:8px 16px;font-size:16px;font-weight:500;cursor:pointer;min-height:48px;white-space:nowrap}
+.areas button:hover{border-color:var(--ink)}
+.areas button:hover{background:var(--soft)}
+.areas button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.areas .count{margin-left:8px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
+
+/* 地図／路線図の切り替え */
+.view-tabs{display:flex;gap:32px;border-bottom:2px solid var(--ink)}
+.view-tabs button{border:0;background:none;padding:12px 2px 10px;font-size:18px;font-weight:500;color:var(--sub);cursor:pointer;border-bottom:5px solid transparent;margin-bottom:-2px;border-radius:0}
+.view-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand);font-weight:700}
+
+/* 地図＋パネル */
+.explorer{display:grid;grid-template-columns:minmax(0,1fr) var(--panel-w);border:1px solid var(--line);border-top:0;background:#fff}
+.map-wrap{position:relative}
+.explorer{scroll-margin-top:12px}
+#map{height:calc(100vh - 170px);min-height:520px;max-height:860px;background:#EEE}
+.map-hint{position:absolute;top:10px;left:56px;z-index:500;background:rgba(255,255,255,.95);color:var(--ink);border:1px solid var(--line2);border-radius:4px;padding:5px 10px;font-size:13px;font-weight:400;pointer-events:none}
+.panel{border-left:1px solid var(--line);display:flex;flex-direction:column;height:calc(100vh - 170px);min-height:520px;max-height:860px}
+.panel-head{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
+.panel-head h2{margin:0;font-size:19px;font-weight:700;line-height:1.4;color:var(--ink)}
+.panel-head .sub{display:block;font-size:14px;line-height:1.6;color:var(--sub);margin-top:3px}
+.sortbar{display:flex;gap:0;margin-top:10px;font-size:14px;border:1px solid var(--line2);border-radius:4px;overflow:hidden;width:max-content}
+.sortbar button{border:0;background:#fff;padding:4px 12px;cursor:pointer;min-height:34px;font-weight:400}
+.sortbar button[aria-pressed="true"]{font-weight:700}
+.sortbar button + button{border-left:1px solid var(--line2)}
+.sortbar button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.sortbar button:disabled{color:#AAA;cursor:default}
+.panel-body{overflow-y:auto;flex:1}
+.store-list{list-style:none;margin:0;padding:0}
+.store-list li{border-bottom:1px solid var(--line)}
+.store-list button{display:grid;grid-template-columns:6px 1fr auto;gap:0 14px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:13px 18px 13px 0;cursor:pointer}
+.store-list button:hover{background:var(--soft)}
+.store-list .bar{align-self:stretch;border-radius:0 3px 3px 0}
+.store-list .name{font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
+.store-list .line2{display:block;font-size:14px;color:var(--sub);line-height:1.65}
+.store-list .fee{font-size:17px;font-weight:900;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.store-list .dist{display:block;font-size:13px;color:var(--sub);font-weight:400}
+.status{display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:400;margin-right:10px;color:var(--sub)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.status-open{color:#1E7A3E;font-weight:500}
+.status-closed{color:var(--sub)}
+.status-unknown{color:#8A8A8A}
+.empty{padding:20px 18px;color:var(--sub);font-size:15px}
+
+/* 詳細 */
+.detail-back{border:0;background:none;color:var(--sub);font-size:14px;font-weight:500;padding:12px 18px 4px;cursor:pointer}
+.detail-back:hover{color:var(--ink);text-decoration:underline}
+.detail-photo{display:block;width:calc(100% - 36px);margin:6px 18px 0;aspect-ratio:16/9;object-fit:cover;background:var(--soft);border-radius:8px}
+.thumbs{display:flex;gap:6px;padding:6px 18px 0}
+.thumbs button{border:2px solid transparent;border-radius:6px;overflow:hidden;padding:0;background:none;cursor:pointer}
+.thumbs button[aria-current="true"]{border-color:var(--ink)}
+.thumbs img{display:block;width:56px;height:40px;object-fit:cover}
+.detail-main{padding:14px 18px 24px}
+.detail h3{margin:0;font-size:22px;line-height:1.4;font-weight:700;color:var(--ink)}
+.detail .chain{font-size:14px;color:var(--sub);margin-top:2px}
+.where{margin:12px 0 0;font-size:15px;line-height:1.75}
+.where .addr{font-weight:500}
+.where .station{margin-top:2px}
+.fee-block{display:flex;align-items:center;gap:14px;margin:18px 0 0;padding:14px;background:var(--soft);border-radius:8px}
+.fee-chip{display:inline-block;min-width:6em;padding:6px 12px;border-radius:4px;color:#fff;font-weight:900;font-size:21px;text-align:center;font-variant-numeric:tabular-nums}
+.fee-block .what{font-size:14px;color:var(--sub);line-height:1.55}
+.dl{display:grid;grid-template-columns:6em 1fr;gap:8px 12px;margin:18px 0 0;font-size:15px}
+.dl dt{color:var(--sub);font-size:14px;font-weight:400}
+.dl dd{margin:0}
+.fee-table{width:100%;border-collapse:collapse;margin:22px 0 0;font-size:15px}
+.fee-table caption{text-align:left;font-size:16px;font-weight:700;color:var(--ink);padding-bottom:6px}
+.fee-table th,.fee-table td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.fee-table thead th{font-size:13px;color:var(--sub);font-weight:400;border-bottom:1px solid var(--line2)}
+.fee-table tr.is-current td{background:var(--soft);font-weight:500}
+.fee-table td:first-child{display:flex;align-items:center;gap:8px}
+.badge{display:inline-block;min-width:5.8em;padding:2px 8px;border-radius:3px;color:#fff;font-size:14px;font-weight:700;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.note{font-size:13.5px;color:var(--sub);margin-top:12px;line-height:1.75}
+.stars{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+.stars .s{font-size:13px}
+.stars b{font-weight:700;font-size:14px}
+.stars small{font-size:13px;color:var(--sub);margin-left:4px}
+
+/* 地図上のピン（地図そのものは加工しない） */
+.leaflet-div-icon{background:none;border:none}
+.tag{position:relative;display:inline-block;transform:translate(-50%,calc(-100% - 7px));padding:3px 8px;border-radius:3px;color:#fff;font:700 13px/1.35 var(--font);white-space:nowrap;border:2px solid #fff;cursor:pointer;font-variant-numeric:tabular-nums}
+.tag::after{content:"";position:absolute;left:50%;bottom:-8px;margin-left:-5px;border:5px solid transparent;border-top:6px solid #fff}
+.pin{display:block;width:22px;height:30px;cursor:pointer}
+.pin svg{display:block;overflow:visible}
+.pin.is-selected svg{transform:scale(1.3);transform-origin:50% 100%}
+.tag.is-selected{outline:3px solid var(--ink);outline-offset:1px}
+/* 密集地：重なる店は、本当の位置（黒い点）から放射状に札を広げる */
+.tag.spread{transform:translate(-50%,-50%)}
+.tag.spread::after{display:none}
+.leaflet-leads-pane{pointer-events:none}
+.me{display:block;width:18px;height:18px;transform:translate(-50%,-50%);border-radius:50%;background:var(--ink);border:4px solid #fff;outline:2px solid var(--ink)}
+.legend{background:#fff;border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font:13px/1.8 var(--font);color:var(--body)}
+.legend b{font-size:13px;font-weight:700;color:var(--ink)}
+.legend summary{cursor:pointer}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.leaflet-popup-content-wrapper{border-radius:8px;box-shadow:none;border:1px solid var(--line2)}
+.leaflet-popup-tip{box-shadow:none;border:1px solid var(--line2)}
+.leaflet-container a.leaflet-popup-close-button{top:6px;right:6px;width:36px;height:36px;font:400 26px/34px var(--font);color:var(--sub);border-radius:50%}
+.leaflet-container a.leaflet-popup-close-button:hover{background:var(--soft);color:var(--ink)}
+.leaflet-popup-content{margin:12px 44px 12px 14px;font:14px/1.65 var(--font);color:var(--body);min-width:220px}
+.mini b{display:block;font-size:16px;font-weight:700;color:var(--ink)}
+.mini .addr{display:block;margin-top:4px}
+.mini .st{display:block;color:var(--sub);font-size:13.5px}
+.mini .row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin-top:6px}
+.mini .status{white-space:nowrap}
+.mini a{display:inline-block;margin-top:6px;font-weight:500;font-size:14px}
+
+/* 路線図 */
+.line-view{height:calc(100vh - 170px);min-height:520px;max-height:860px;overflow:auto;background:#fff;position:relative}
+.line-view[hidden],#map[hidden]{display:none}
+.line-tools{position:sticky;top:0;z-index:3;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 14px;background:#fff;border-bottom:1px solid var(--line);font-size:14px}
+.line-tools .label{font-size:14px;font-weight:400;color:var(--sub)}
+.route-btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line2);background:#fff;padding:4px 12px;font-size:14px;font-weight:500;cursor:pointer;min-height:38px;border-radius:4px}
+.route-btn:hover{border-color:var(--ink)}
+.route-btn[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:700}
+.line-svg{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto}
+.line-svg .area{cursor:pointer}
+.line-svg .area:focus{outline:none}
+.line-svg .area:hover .box{fill:#F0F0F0}
+.line-svg .area:focus-visible .box{stroke-width:5}
+.line-svg .area.is-sel .box{fill:#171717}
+.line-svg .area.is-sel .nm{fill:#fff}
+.line-svg .area.is-dim{opacity:.25}
+.line-svg .airport{cursor:pointer}
+.line-svg .airport:hover rect{fill:#24506F}
+.line-svg .airport.is-sel rect{fill:#171717}
+
+.line-svg text{font-family:var(--font)}
+.line-legend{display:none;flex-wrap:wrap;gap:4px 12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
+.line-legend b{width:100%;font-size:13px;font-weight:700}
+.line-legend span{display:inline-flex;align-items:center;gap:5px}
+.line-legend i{display:inline-block;width:12px;height:12px;border-radius:3px}
+.line-list{display:none;list-style:none;margin:0;padding:6px 0 12px}
+.line-list li{position:relative}
+.line-list button{display:grid;grid-template-columns:46px 1fr auto;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:0 14px 0 0;min-height:58px;cursor:pointer}
+.line-list button:hover{background:var(--soft)}
+.line-list .rail{position:relative;align-self:stretch}
+.line-list .rail::before{content:"";position:absolute;left:18px;top:0;bottom:0;width:8px;background:#80C241}
+.line-list li:first-child .rail::before{top:50%}
+.line-list .branch .rail::after{content:"";position:absolute;left:32px;top:-6px;bottom:50%;border-left:4px dashed #E85298}
+.line-list .node{position:absolute;left:11px;top:50%;width:22px;height:22px;margin-top:-11px;border:3px solid #171717;border-radius:4px;background:#fff}
+.line-list .branch .node{left:25px;width:16px;height:16px;margin-top:-8px}
+.line-list .branch .nm,.line-list .branch .sub2{padding-left:8px}
+.line-list .nm{font-weight:700;font-size:16px;line-height:1.45;color:var(--ink)}
+.line-list .sub2{display:block;font-size:13px;color:var(--sub)}
+.line-list .air{display:inline-block;font-size:13px;font-weight:500;color:var(--sub);margin-right:8px}
+.line-list .right{text-align:right;white-space:nowrap;font-size:14px;font-weight:400}
+.line-list li.is-dim{opacity:.3}
+.line-list li.is-sel button{background:var(--soft)}
+.area-over{list-style:none;margin:0;padding:0}
+.area-over li{border-bottom:1px solid var(--line)}
+.area-over button{display:grid;grid-template-columns:1fr auto;gap:2px 10px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:11px 16px;cursor:pointer}
+.area-over button:hover{background:var(--soft)}
+.area-over .nm{font-weight:700;color:var(--ink)}
+.area-over .sub2{font-size:13.5px;color:var(--sub)}
+
+/* 本文 */
+.content{padding:88px 0 8px}
+.content h2{margin:0 0 10px;font-size:34px;font-weight:900;line-height:1.35;letter-spacing:.01em;color:var(--ink)}
+.content .h2-sub{margin:0 0 24px;color:var(--sub);font-size:15px}
+.content p{max-width:44em;margin:0 0 12px}
+.table-scroll{overflow-x:auto;border-top:var(--rule2)}
+.all-table{width:100%;border-collapse:collapse;font-size:15px;min-width:680px}
+.all-table th,.all-table td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.all-table thead th{font-size:13px;font-weight:400;color:var(--sub);border-bottom:1px solid var(--line2)}
+.all-table tbody tr:hover{background:var(--soft)}
+.all-table .chain{display:block;font-size:13px;color:var(--sub)}
+.all-table a{font-weight:500;text-decoration:none;color:var(--ink)}
+.all-table a:hover{text-decoration:underline}
+.link-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));column-gap:24px;border-top:var(--rule2)}
+.link-grid a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:13px 16px 13px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.link-grid strong{min-width:0;font-size:16px;font-weight:500;color:var(--ink)}
+.link-grid span{flex:none;white-space:nowrap;font-size:18px;font-weight:900;color:var(--ink);font-variant-numeric:tabular-nums}
+.link-grid a:hover strong{text-decoration:underline}
+.formula{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;max-width:44em;margin:12px 0 18px;padding:14px 16px;background:var(--soft);border-radius:8px;font-size:15px}
+.formula dt{font-weight:500;font-size:14px;color:var(--sub)}
+.formula dd{margin:0}
+.profile{display:grid;grid-template-columns:8em 1fr;gap:8px 16px;margin:0;max-width:44em}
+.profile dt{color:var(--sub);font-size:15px;font-weight:400}
+.profile dd{margin:0}
+footer{margin-top:56px;background:var(--brand);color:#C9D4DE;font-size:13.5px;padding:20px 0}
+footer a{color:#fff}
+
+
+
+html{overflow-x:clip}
+.btn:not(.btn-primary){background:#fff}
+/* ===== スマホ向けの追加調整 ===== */
+.t-short{display:none}
+.line-swipe{display:none}
+.line-zoom{display:none}
+.btn-primary{background:var(--brand);border-color:var(--brand)}
+.btn-primary:hover{background:#24506F}
+@media (max-width:960px){
+  /* 路線図：輪の形のまま、横にスクロールして見る */
+  /* 路線図：2本指で拡大・縮小、なぞって上下左右に移動 */
+  .line-svg{display:block;width:calc(780px * var(--lz, 1));max-width:none}
+  .line-zoom-wrap{position:relative}
+  .line-svg-box{--lz:1;overflow:auto;max-height:min(62vh,560px);-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y;overscroll-behavior:contain;border-bottom:1px solid var(--line)}
+  .line-zoom{display:flex;flex-direction:column;position:absolute;top:10px;left:10px;z-index:2;border:1px solid var(--line2);border-radius:6px;overflow:hidden;background:#fff}
+  .line-zoom button{width:44px;height:44px;border:0;background:#fff;font:400 24px/1 var(--font);color:var(--ink);cursor:pointer}
+  .line-zoom button + button{border-top:1px solid var(--line2)}
+  .line-zoom button:disabled{color:#BBB}
+  .line-swipe{display:block;margin:0;padding:6px 14px 0;font-size:13px;color:var(--sub);text-align:center}
+  .line-list{border-top:1px solid var(--line)}
+}
+
+
+@media (max-width:960px){
+  /* タブレット・スマホ：写真を上に敷き、下へ向かって白に溶かして文字を重ねる */
+  .hero{padding:170px 0 32px;min-height:0;display:block}
+  .hero-copy{max-width:none}
+  .hero h1{font-size:42px}
+  .hero .sub{font-size:22px}
+  .hero h1,.hero .sub{text-shadow:0 0 18px #fff,0 0 6px #fff}
+  .hero-photo{top:0;bottom:auto;left:-20px;right:-20px;width:auto;height:400px;opacity:.85;-webkit-mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.35) 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.35) 80%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
+  .hero-photo img{object-position:center 40%}
+  .explorer{grid-template-columns:minmax(0,1fr)}
+  .map-wrap,.line-view,.panel{min-width:0}
+  #map{height:58vh;min-height:360px}
+  .panel{border-left:0;border-top:1px solid var(--line);height:auto;max-height:none;min-height:0}
+  .panel-body{overflow:visible}
+  .controls .areas-field{width:100%}
+  .areas{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .areas button{flex:none}
+  .map-hint{display:none}
+  .line-view{height:auto;min-height:0;max-height:none}
+  .line-legend{display:flex}
+}
+@media (max-width:640px){
+  .content{padding-top:56px}
+  .content h2{font-size:26px}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  .hero-actions .btn:first-child{flex:1.5}
+  .hero-photo{left:-14px;right:-14px}
+  .cur-btn{min-width:180px}
+  .profile{grid-template-columns:6em 1fr}
+}
+@media (max-width:640px){
+  /* ヘッダー：メニューは1行で横スクロール */
+  .site-header .wrap{min-height:0;padding-top:8px;padding-bottom:6px}
+  .site-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 16px;font-size:13.5px;-webkit-overflow-scrolling:touch}
+  .site-nav a{flex:none;padding:2px 0}
+  /* ファーストビュー */
+  .hero{padding:110px 0 20px}
+  .hero-photo{height:300px}
+  .hero h1{font-size:32px;line-height:1.3}
+  .hero .sub{font-size:19px;margin-top:12px}
+  .hero .q{margin-top:20px;font-size:15px}
+  .hero .desc{font-size:14.5px;line-height:1.8}
+  .hero-actions{margin-top:24px;gap:10px}
+  .hero-actions .btn{min-height:52px;font-size:15px}
+  .t-long{display:none}
+  .t-short{display:inline}
+  .line-tools{gap:6px 8px;padding:10px}
+  .line-tools .label{width:100%;font-size:13px}
+  .route-btn{flex:1;justify-content:center;padding:4px 6px;font-size:13.5px}
+  /* 操作部分：方向と通貨を横に並べ、ラベルを小さく */
+  .controls{gap:10px 10px;padding:22px 0 20px;margin-bottom:20px}
+  .controls::before{background-position:left -40px center;opacity:.2}
+  .controls::after{background:linear-gradient(to bottom,rgba(255,255,255,.25),rgba(255,255,255,.6))}
+  .field-label{font-size:13px}
+  .seg button{padding:6px 10px;font-size:14px}
+  .cur-btn{min-width:0;width:100%}
+  .controls .field:nth-child(2){flex:1;min-width:150px}
+  .toggle{min-height:40px;font-size:14px}
+  .leaflet-popup-content{min-width:0}
+  .areas button{min-height:44px;padding:6px 14px;font-size:15px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/en/"><span class="brand-mark" aria-hidden="true">¥</span>Tokyo Currency Exchange Map</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="#list">All shops</a>
+      <a href="#areas-list">Areas</a>
+      <a href="#chains-list">Chains</a>
+      <a href="#about-fee">What is markup?</a>
+      <a href="/en/about/">About</a>
+      <a class="lang" href="/" hreflang="ja" lang="ja">日本語</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <h1 id="hero-title">Where to change<br><span class="nw">money in Tokyo?</span></h1>
+        <p class="sub">Locations and rates, compared at a glance.</p>
+        <p class="q">Tokyo has fewer exchange shops than you'd think. Is the rate good? Are they open now?</p>
+        <p class="desc" id="hero-sub">Compare exchange shops in Ginza, Shinjuku, Shibuya and across Tokyo on one map, and find the best place to change your money into yen.</p>
+        <p class="meta" id="data-meta"></p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#explorer"><span class="t-long">Browse the map</span><span class="t-short">Browse map</span></a>
+          <button class="btn" id="locate" type="button">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="currentColor"/><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M8 0v2.5M8 13.5V16M0 8h2.5M13.5 8H16" stroke="currentColor" stroke-width="1.6"/></svg>
+            <span class="t-long">Find shops near me</span><span class="t-short">Near me</span></button>
+        </div>
+      </div>
+      <figure class="hero-photo">
+        <!-- 写真：日本円・米ドル・ユーロの紙幣を1枚で写したもの。/images/hero-banknotes.png に置く（横1600px程度、WebPでも可） -->
+        <img src="/images/hero-banknotes.png" alt="Japanese yen, US dollar and euro banknotes" width="1600" height="1200" fetchpriority="high">
+      </figure>
+    </section>
+
+    <div class="controls">
+      <div class="field">
+        <span class="field-label" id="dir-label">Direction</span>
+        <div class="seg" id="dir" role="group" aria-labelledby="dir-label">
+          <button type="button" data-v="sell" aria-pressed="true">Foreign → Yen</button>
+          <button type="button" data-v="buy" aria-pressed="false">Yen → Foreign</button>
+        </div>
+      </div>
+      <div class="field">
+        <span class="field-label" id="cur-label">Currency</span>
+        <button class="cur-btn" id="cur-btn" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="cur-label cur-btn"></button>
+        <ul class="cur-list" id="cur-list" role="listbox" aria-labelledby="cur-label" tabindex="-1" hidden></ul>
+      </div>
+      <div class="field">
+        <span class="field-label">Opening hours</span>
+        <label class="toggle"><input type="checkbox" id="open-only">Open now only</label>
+      </div>
+      <div class="field areas-field">
+        <span class="field-label" id="area-label">Area</span>
+        <div class="areas" id="area-buttons" role="group" aria-labelledby="area-label"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="view-tabs" role="tablist" aria-label="View">
+      <button type="button" role="tab" id="tab-map" aria-controls="map" aria-selected="true">Map</button>
+      <button type="button" role="tab" id="tab-line" aria-controls="line-view" aria-selected="false">Train map</button>
+    </div>
+    <section class="explorer" id="explorer" aria-label="Map of exchange shops">
+      <div class="map-wrap">
+        <div id="map" role="tabpanel" aria-labelledby="tab-map"></div>
+        <div id="line-view" class="line-view" role="tabpanel" aria-labelledby="tab-line" hidden>
+          <div class="line-tools">
+            <span class="label">Changing money on the way to the airport?</span>
+            <button type="button" class="route-btn" data-route="NRT" aria-pressed="false">✈ Narita<span class="t-long"> Airport route</span></button>
+            <button type="button" class="route-btn" data-route="HND" aria-pressed="false">✈ Haneda<span class="t-long"> Airport route</span></button>
+          </div>
+          <p class="line-swipe">Pinch to zoom, drag to move</p>
+          <div class="line-zoom-wrap">
+            <div id="line-svg-box" class="line-svg-box"></div>
+            <div class="line-zoom" role="group" aria-label="Zoom the train map">
+              <button type="button" data-lz="in" aria-label="Zoom in">+</button>
+              <button type="button" data-lz="out" aria-label="Zoom out">−</button>
+            </div>
+          </div>
+          <div class="line-legend" id="line-legend"></div>
+          <ul class="line-list" id="line-list"></ul>
+        </div>
+        <div class="map-hint" aria-hidden="true">Tap a pin or label to see the shop's details</div>
+      </div>
+      <aside class="panel" id="panel" aria-live="polite">
+        <div class="panel-head" id="panel-head"></div>
+        <div class="panel-body" id="panel-body"></div>
+      </aside>
+    </section>
+    <p class="note">Markups are estimates based on rates on the date we checked. They can change a lot when the yen moves sharply, so please check the rate at the shop before you exchange. Opening hours may also change.</p>
+  </div>
+
+  <div class="wrap">
+    <section class="content" id="list">
+      <h2>All exchange shops</h2>
+      <p class="h2-sub" id="list-caption"></p>
+      <div class="table-scroll">
+        <table class="all-table">
+          <thead><tr><th>Shop</th><th>Area / station</th><th>Markup</th><th>Rating</th><th>Last checked</th></tr></thead>
+          <tbody id="all-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="content" id="areas-list">
+      <h2>Browse by area</h2>
+      <p class="h2-sub">Exchange shop locations and markups, area by area.</p>
+      <div class="link-grid" id="area-grid"></div>
+    </section>
+
+    <section class="content" id="chains-list">
+      <h2>Browse by chain</h2>
+      <p class="h2-sub">Branches of the same chain can have different markups and opening hours.</p>
+      <div class="link-grid" id="chain-grid"></div>
+    </section>
+
+    <section class="content" id="about-fee">
+      <h2>What is markup?</h2>
+      <p>Many exchange shops advertise “no commission”, but their fee is built into the rate they offer. This map shows the <strong>markup</strong>: how much worse a shop’s rate is than the <strong>mid-market rate</strong> (the reference rate published by MUFG Bank). Lower is better.</p>
+      <dl class="formula">
+        <dt>Foreign → Yen</dt><dd>(mid-market rate − shop’s rate) ÷ mid-market rate</dd>
+        <dt>Yen → Foreign</dt><dd>(shop’s rate − mid-market rate) ÷ mid-market rate</dd>
+      </dl>
+      <p>For example, a 3% markup on ¥100,000 worth of currency costs you about ¥3,000. A negative markup means the shop’s rate is better than the mid-market rate. Because rates move every day, we show markups in five bands: below 0%, 0–1.5%, 1.5–3%, 3–4.5% and 4.5%+. Shops we haven’t checked yet are shown as “Not checked”. <a href="/en/about/#how-we-collect-data">How we collect data</a></p>
+    </section>
+
+    <section class="content" id="operator">
+      <h2>About this site</h2>
+      <dl class="profile">
+        <dt>Site</dt><dd>Tokyo Currency Exchange Map</dd>
+        <dt>Run by</dt><dd><a href="https://tokyotech-express.com/">Tokyo Tech EXPRESS</a> (Japanese travel blog)</dd>
+        <dt>About</dt><dd><a href="/en/about/">About this site and the author</a></dd>
+        <dt>Social</dt><dd><a href="https://www.instagram.com/travel_express_tokyo/" rel="noopener" target="_blank">Instagram (@travel_express_tokyo)</a></dd>
+      </dl>
+      <p style="margin-top:16px">All information was checked in person at the shops or on their official websites on the dates shown. We try to keep it accurate but cannot guarantee it. We are not affiliated with any of the shops. Ratings are Google Maps ratings copied on the date we checked.</p>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 <a href="https://tokyotech-express.com/">Tokyo Tech EXPRESS</a> · Map data © OpenStreetMap contributors · Flags: flagcdn.com</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+// ===== 言語（<html lang="en"> のページは英語で表示。英語版 /en/index.html は excel_to_json.py が自動で作る） =====
+const EN = document.documentElement.lang === "en";
+const t = (ja, en) => EN ? en : ja;                 // 日本語版と英語版の文言
+const BASE = EN ? "/en" : "";                        // 店舗ページ・エリアページへのリンク先
+const nm = (o) => o ? (EN ? (o.en || o.ja || "") : (o.ja || "")) : "";  // 店名・エリア名（英語が空なら日本語）
+const txt = (o) => o ? (EN ? (o.en || "") : (o.ja || "")) : "";         // 住所・コメントなど（英語が空なら出さない）
+const SEP = t("／", " / ");
+const fmtDate = (iso) => !iso ? "" : EN
+  ? new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+  : iso.slice(0, 10).replaceAll("-", "/");
+const photoSrc = (f) => /^https?:/.test(f) ? f : "/" + String(f).replace(/^\//, "");
+
+// ===== 設定 =====
+const CURRENCIES = [  // 人民元は選択肢に出さない
+  { code: "USD", ja: "米ドル", en: "US dollar", flag: "us" }, { code: "EUR", ja: "ユーロ", en: "Euro", flag: "eu" },
+  { code: "GBP", ja: "英ポンド", en: "British pound", flag: "gb" }, { code: "KRW", ja: "韓国ウォン", en: "Korean won", flag: "kr" },
+  { code: "TWD", ja: "台湾ドル", en: "Taiwan dollar", flag: "tw" }, { code: "SGD", ja: "シンガポールドル", en: "Singapore dollar", flag: "sg" },
+  { code: "AUD", ja: "豪ドル", en: "Australian dollar", flag: "au" }, { code: "NZD", ja: "NZドル", en: "New Zealand dollar", flag: "nz" }
+];
+const curName = (c) => EN ? c.en : c.ja;
+const CUR = Object.fromEntries(CURRENCIES.map((c) => [c.code, c]));
+const flagImg = (c) => `<img class="flag" src="https://flagcdn.com/24x18/${c.flag}.png" srcset="https://flagcdn.com/48x36/${c.flag}.png 2x" width="24" height="18" alt="" loading="lazy">`;
+const BUCKETS = [
+  { max: 0,        label: t("0%未満", "Below 0%"), short: t("0%未満", "<0%"),   leg: t("0%未満", "Below 0% (better than market)"), color: "var(--f0)" },
+  { max: 1.5,      label: t("0〜1.5%", "0–1.5%"),  short: t("〜1.5%", "≤1.5%"), color: "var(--f1)" },
+  { max: 3,        label: t("1.5〜3%", "1.5–3%"),  short: t("〜3%", "≤3%"),     color: "var(--f2)" },
+  { max: 4.5,      label: t("3〜4.5%", "3–4.5%"),  short: t("〜4.5%", "≤4.5%"), color: "var(--f3)" },
+  { max: Infinity, label: t("4.5%以上", "4.5%+"), short: t("4.5%〜", "4.5%+"), color: "var(--f4)" }
+];
+BUCKETS.forEach((b, i) => (b.idx = i));
+const NO_DATA = { label: t("未確認", "Not checked"), short: t("未確認", "N/A"), color: "var(--none)", idx: 9 };
+const TOKYO_BOUNDS = L.latLngBounds([35.56, 139.60], [35.80, 139.90]);
+const TAG_ZOOM = 14;  // これより引いた表示では、値札の代わりに小さな点で表示する
+const DAY_JA = EN ? { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun", holiday: "Holidays" }
+  : { mon: "月", tue: "火", wed: "水", thu: "木", fri: "金", sat: "土", sun: "日", holiday: "祝" };
+// 祝日（営業中の判定に使う。毎年追加する）
+const HOLIDAYS = new Set([
+  "2026-01-01","2026-01-12","2026-02-11","2026-02-23","2026-03-20","2026-04-29","2026-05-03","2026-05-04","2026-05-05","2026-05-06",
+  "2026-07-20","2026-08-11","2026-09-21","2026-09-22","2026-09-23","2026-10-12","2026-11-03","2026-11-23",
+  "2027-01-01","2027-01-11","2027-02-11","2027-02-23","2027-03-21","2027-03-22","2027-04-29","2027-05-03","2027-05-04","2027-05-05",
+  "2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"
+]);
+const NARROW = window.matchMedia("(max-width: 960px)");
+// 英語版は、訪日客向けに「外貨→円」を最初に表示する
+const state = { dir: EN ? "sell" : "buy", cur: "USD", area: null, selected: null, openOnly: false, sort: "fee", me: null, view: "map", route: null };
+// 英語版の最初の通貨：URLの ?cur=GBP → 前回選んだ通貨 → ブラウザの地域設定（英国ならポンドなど）→ 米ドル
+const CUR_KEY = "ryogae-map-cur";
+if (EN) {
+  const REGION_CUR = { GB: "GBP", AU: "AUD", NZ: "NZD", SG: "SGD", KR: "KRW", TW: "TWD", US: "USD" };
+  const EURO = ["AT", "BE", "CY", "DE", "EE", "ES", "FI", "FR", "GR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"];
+  let saved = null;
+  try { saved = localStorage.getItem(CUR_KEY); } catch (e) {}
+  const q = (new URLSearchParams(location.search).get("cur") || "").toUpperCase();
+  const region = (navigator.languages || [navigator.language || ""]).map((l) => (String(l).split("-")[1] || "").toUpperCase()).find(Boolean) || "";
+  const pick = [q, saved, REGION_CUR[region] || (EURO.includes(region) ? "EUR" : "")].find((c) => c && CURRENCIES.some((x) => x.code === c));
+  if (pick) state.cur = pick;
+}
+// 空港へ向かうルート上のエリア
+const ROUTES = {
+  NRT: { name: t("成田空港", "Narita Airport"), areas: ["nippori", "ueno-okachimachi", "asakusa", "ningyocho-kayabacho", "tokyo-station", "ginza-yurakucho", "shinbashi", "shinagawa"],
+         note: t("京成スカイライナー（日暮里・京成上野）、または都営浅草線・京成線の直通（品川〜新橋〜東銀座〜日本橋〜人形町〜浅草）",
+                 "Keisei Skyliner (Nippori / Keisei Ueno), or the Toei Asakusa Line – Keisei Line through service (Shinagawa – Shimbashi – Higashi-ginza – Nihombashi – Ningyocho – Asakusa)") },
+  HND: { name: t("羽田空港", "Haneda Airport"), areas: ["shinagawa", "shinbashi", "ginza-yurakucho", "tokyo-station", "ningyocho-kayabacho", "asakusa"],
+         note: t("京急線・都営浅草線の直通（浅草〜人形町〜日本橋〜東銀座〜新橋〜品川）",
+                 "Keikyu Line – Toei Asakusa Line through service (Asakusa – Ningyocho – Nihombashi – Higashi-ginza – Shimbashi – Shinagawa)") }
+};
+
+// ===== 小さな関数 =====
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const bucket = (fee) => fee == null ? NO_DATA : (BUCKETS.find((b) => fee < b.max) || BUCKETS[4]);
+const fmtHours = (h) => !h ? t("休み・未確認", "Closed / unknown") : (Array.isArray(h[0]) ? h : [h]).map(([a, b]) => `${a}${t("〜", "–")}${b}`).join(t("、", ", "));
+const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+function starsHtml(v, label) {
+  if (v == null || isNaN(v)) return "";
+  return `<span class="stars" aria-label="${t("Google口コミ", "Google rating")} ${v.toFixed(1)}"><span class="s" aria-hidden="true">★</span><b>${v.toFixed(1)}</b>${label ? `<small>${t("Google口コミ", "Google rating")}</small>` : ""}</span>`;
+}
+// 東京の現在日時（見ている人の時間帯に関係なく東京時間で判定）
+function tokyoNow() {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tokyo", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "2-digit", minute: "2-digit", weekday: "short", hour12: false }).formatToParts(new Date()).map((x) => [x.type, x.value]));
+  const date = `${p.year}-${p.month}-${p.day}`;
+  const key = HOLIDAYS.has(date) ? "holiday" : p.weekday.toLowerCase().slice(0, 3);
+  return { date, key, min: (Number(p.hour) % 24) * 60 + Number(p.minute) };
+}
+// 営業状況：open / closed / unknown
+function openStatus(s) {
+  const h = s.hours;
+  if (!h || ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].every((k) => !h[k])) return "unknown";
+  const now = tokyoNow();
+  let today = h[now.key];
+  if (now.key === "holiday" && !today) today = h.holiday === undefined ? h.sun : null;
+  if (!today) return "closed";
+  const ranges = Array.isArray(today[0]) ? today : [today];
+  return ranges.some(([a, b]) => now.min >= toMin(a) && now.min < toMin(b)) ? "open" : "closed";
+}
+const statusHtml = (st) => st === "open" ? `<span class="status status-open">${t("営業中", "Open now")}</span>`
+  : st === "closed" ? `<span class="status status-closed">${t("営業時間外", "Closed now")}</span>` : `<span class="status status-unknown">${t("営業時間未確認", "Hours unknown")}</span>`;
+function distM(a, b) {
+  const R = 6371000, r = Math.PI / 180;
+  const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
+  const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(x));
+}
+const fmtDist = (m) => m < 1000
+  ? (EN ? `${Math.round(m / 10) * 10} m · about ${Math.max(1, Math.round(m / 80))} min walk` : `${Math.round(m / 10) * 10}m・徒歩約${Math.max(1, Math.round(m / 80))}分`)
+  : `${(m / 1000).toFixed(1)}km`;
+
+async function main() {
+  const [stores, rates, chains, areas] = await Promise.all(
+    ["/stores.json", "/rates.json", "/chains.json", "/areas.json"].map((f) => fetch(f).then((r) => r.json())));
+  const chainById = Object.fromEntries(chains.map((c) => [c.id, c]));
+  const areaById = Object.fromEntries(areas.map((a) => [a.id, a]));
+  // 古い形式の rates.json（金額入り）にも対応
+  let oldFormat = false;
+  for (const r of rates) if (!r.fees && r.rates) {
+    oldFormat = true; r.fees = {};
+    for (const [k, x] of Object.entries(r.rates)) if (x?.mid != null)
+      r.fees[k] = { buy: x.buy == null ? null : (x.buy - x.mid) / x.mid * 100, sell: x.sell == null ? null : (x.mid - x.sell) / x.mid * 100 };
+  }
+  const latest = {};
+  for (const r of rates) if (!latest[r.store_id] || (r.checked_at || "") > (latest[r.store_id].checked_at || "")) latest[r.store_id] = r;
+  const open = stores.filter((s) => s.status === "open");
+  const hasLoc = (s) => s.location?.lat != null && s.location?.lng != null;
+  const feeOf = (s, cur = state.cur, dir = state.dir) => latest[s.id]?.fees?.[cur]?.[dir] ?? null;
+  const chainName = (s) => s.chain_id ? nm(chainById[s.chain_id]?.name) : "";
+  const exitEn = (x) => /exit|gate|station/i.test(x) ? x : `Exit ${x}`;
+  const stationText = (s) => (s.nearest || []).map((n) => EN
+    ? `${n.station_en || n.station} Sta.${(n.exit_en || n.exit) ? " (" + exitEn(n.exit_en || n.exit) + ")" : ""}${n.walk_min ? ", " + n.walk_min + " min walk" : ""}`
+    : `${n.station}駅${n.exit ? " " + n.exit + "出口" : ""}${n.walk_min ? " 徒歩" + n.walk_min + "分" : ""}`).join(SEP);
+  const gmapUrl = (s) => s.google_maps_url || (hasLoc(s) ? `https://www.google.com/maps/search/?api=1&query=${s.location.lat},${s.location.lng}` : null);
+  const pageUrl = (s) => `${BASE}/store/${encodeURIComponent(s.id)}/`;
+  const dirJa = () => state.dir === "buy" ? t("円→外貨", "yen → foreign") : t("外貨→円", "foreign → yen");
+  // 英語版で「外貨→円」を選んでいるときは、外貨を円に替えられないお店（外貨売却が×）を出さない
+  const canUse = (s) => !(EN && state.dir === "sell" && s.services?.sell_foreign === false);
+  const visible = (s) => canUse(s) && (!state.area || s.area_id === state.area) && (!state.route || ROUTES[state.route].areas.includes(s.area_id)) && (!state.openOnly || openStatus(s) === "open");
+  document.querySelectorAll("#dir button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === state.dir));
+  const meDist = (s) => state.me && hasLoc(s) ? distM(state.me, s.location) : null;
+
+  // 掲載店舗数などはデータから自動で表示
+  const newest = rates.map((r) => r.checked_at).filter(Boolean).sort().pop();
+  // 店舗の多いエリアを3つ挙げて、サブコピーを作る（データから自動）
+  const areaCount = {};
+  open.forEach((s) => (areaCount[s.area_id] = (areaCount[s.area_id] || 0) + 1));
+  const topAreas = Object.entries(areaCount).sort((a, b) => b[1] - a[1]).slice(0, 3)
+    .map(([id]) => nm(areaById[id]?.name).split(/・| \/ /)[0]).filter(Boolean);
+  document.getElementById("hero-sub").textContent = EN
+    ? `Compare ${open.filter(canUse).length} currency exchange shops in ${topAreas.join(", ")} and across Tokyo on one map, and find the best place to change your money into yen.`
+    : `${topAreas.join("・")}など、東京の両替所${open.length}店舗を地図で比較して、いちばんお得に行ける両替所を提案します。`;
+  // データが古い形式のときだけ注意を出す（ふだんは何も表示しない）
+  document.getElementById("data-meta").textContent = oldFormat ? "※rates.json が古い形式です。py excel_to_json.py を実行し直してください。" : "";
+
+  // ===== 地図 =====
+  const map = L.map("map", { maxBounds: TOKYO_BOUNDS.pad(0.05), maxBoundsViscosity: 1, minZoom: 11, maxZoom: 19, scrollWheelZoom: false })
+    .fitBounds(TOKYO_BOUNDS);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
+  map.on("focus", () => map.scrollWheelZoom.enable());
+  map.on("blur", () => map.scrollWheelZoom.disable());
+  const layer = L.layerGroup().addTo(map);
+  // 線と点は札より下の層に描く（線が札の文字を横切らないように）
+  map.createPane("leads").style.zIndex = 590;
+  const leadLayer = L.layerGroup().addTo(map);
+  let tagPos = {};  // 店ごとの札の位置（吹き出しを札に合わせるため）
+  const markers = {};
+  let meMarker = null;
+
+  const legend = L.control({ position: "bottomleft" });
+  legend.onAdd = () => {
+    const d = L.DomUtil.create("div", "legend");
+    d.innerHTML = `<details${NARROW.matches ? "" : " open"}><summary><b>${t("手数料率の目安", "Markup vs. mid-market rate")}</b></summary>` +
+      [...BUCKETS, NO_DATA].map((b) => `<i style="background:${b.color}"></i>${b.leg || b.label}`).join("<br>") + "</details>";
+    L.DomEvent.disableClickPropagation(d);
+    return d;
+  };
+  legend.addTo(map);
+
+  function popupHtml(s) {
+    const b = bucket(feeOf(s)), d = meDist(s);
+    // スマホでは地図からはみ出さないよう短くする（住所や口コミは下の「店舗の詳細」で見られる）
+    if (NARROW.matches) return `<div class="mini"><b>${esc(nm(s.name))}</b>
+      ${stationText(s) ? `<span class="st">${esc(stationText(s).split(SEP)[0])}</span>` : ""}
+      <span class="row"><span class="badge" style="background:${b.color}">${b.label}</span>${statusHtml(openStatus(s))}</span>
+      <a href="#panel">${t("詳しく見る ↓", "Details ↓")}</a></div>`;
+    return `<div class="mini"><b>${esc(nm(s.name))}</b>
+      ${txt(s.address) ? `<span class="addr">${esc(txt(s.address))}</span>` : ""}
+      ${stationText(s) ? `<span class="st">${esc(stationText(s))}</span>` : ""}
+      ${d != null ? `<span class="st">${t("現在地から", "From you:")} ${fmtDist(d)}</span>` : ""}
+      <span class="row"><span class="badge" style="background:${b.color}">${b.label}</span>${statusHtml(openStatus(s))}</span>
+      ${s.google_rating ? `<span class="row">${starsHtml(s.google_rating)}</span>` : ""}
+      ${NARROW.matches ? `<a href="#panel">${t("詳しく見る", "Details")}</a>` : `<a href="${pageUrl(s)}">${t("店舗のページを開く", "Open shop page")}</a>`}</div>`;
+  }
+
+  // 画面上で重なり合う店のかたまりを見つける
+  function nearGroups(items, radius) {
+    const groups = [];
+    for (const it of [...items].sort((a, b) => a.b.idx - b.b.idx)) {
+      it.p = map.latLngToLayerPoint([it.s.location.lat, it.s.location.lng]);
+      const g = groups.find((g) => g.items.some((o) => Math.hypot(o.p.x - it.p.x, o.p.y - it.p.y) < radius));
+      if (g) g.items.push(it); else groups.push({ items: [it] });
+    }
+    return groups;
+  }
+  const pinHtml = (color, sel) => `<span class="pin${sel ? " is-selected" : ""}"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 29.2C11 29.2 1.2 17.6 1.2 11a9.8 9.8 0 0 1 19.6 0c0 6.6-9.8 18.2-9.8 18.2z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="11" cy="11" r="3.6" fill="#fff"/></svg></span>`;
+
+  function addStoreMarker(s, b, sel, latlng, html, icon) {
+    const m = L.marker(latlng, { icon, title: nm(s.name), keyboard: true, riseOnHover: true,
+      zIndexOffset: (sel ? 3000 : 0) + (9 - b.idx) * 100 });  // お得なお店ほど手前に
+    m.on("click", () => select(s.id, { fromMap: true }));
+    markers[s.id] = m;
+    layer.addLayer(m);
+  }
+
+  function renderMarkers() {
+    layer.clearLayers(); leadLayer.clearLayers(); tagPos = {};
+    const asTag = map.getZoom() >= TAG_ZOOM;
+    const items = open.filter((s) => hasLoc(s) && visible(s)).map((s) => ({ s, b: bucket(feeOf(s)), sel: state.selected === s.id }));
+    if (!asTag) {
+      // 引いた表示：小さなピン（選んだ店だけ値札）
+      for (const { s, b, sel } of items) {
+        const ll = [s.location.lat, s.location.lng];
+        if (sel) addStoreMarker(s, b, true, ll, `<span class="tag is-selected" style="background:${b.color}">${b.short}</span>`, L.divIcon({ className: "", iconSize: null, html: `<span class="tag is-selected" style="background:${b.color}">${b.short}</span>` }));
+        else addStoreMarker(s, b, false, ll, "", L.divIcon({ className: "", iconSize: [22, 30], iconAnchor: [11, 30], html: pinHtml(b.color, false) }));
+      }
+      return;
+    }
+    const someSel = items.some((it) => it.sel);
+    // かたまりどうし（広げた札の輪）が重なるなら、1つの輪にまとめ直す
+    // 輪の大きさ（スマホでは横幅に収まるように縦長にする）
+    const maxRx = map.getSize().x / 2 - 46;
+    const ring = (n) => { const rx0 = 64 + n * 7, rx = Math.min(rx0, maxRx); return { rx, ry: 36 + n * 6 + (rx0 - rx) * 0.7 }; };
+    const extent = (g) => {
+      const n = g.items.length, cx = g.items.reduce((a, it) => a + it.p.x, 0) / n, cy = g.items.reduce((a, it) => a + it.p.y, 0) / n;
+      if (n === 1) return { x1: cx - 40, x2: cx + 40, y1: cy - 36, y2: cy };
+      const { rx, ry } = ring(n);
+      return { x1: cx - rx - 40, x2: cx + rx + 40, y1: cy - ry - 14, y2: cy + ry + 14 };
+    };
+    let groups = nearGroups(items, 44);
+    for (let merged = true; merged;) {
+      merged = false;
+      outer: for (let a = 0; a < groups.length; a++) for (let c = a + 1; c < groups.length; c++) {
+        const A = extent(groups[a]), B = extent(groups[c]);
+        if (A.x1 < B.x2 && A.x2 > B.x1 && A.y1 < B.y2 && A.y2 > B.y1) {
+          groups[a].items.push(...groups[c].items); groups.splice(c, 1); merged = true; break outer;
+        }
+      }
+    }
+    for (const g of groups) {
+      const n = g.items.length;
+      if (n === 1) {
+        // 重ならない店：これまでどおり位置の真上に札
+        const { s, b, sel } = g.items[0];
+        const html = `<span class="tag${sel ? " is-selected" : ""}" style="background:${b.color}">${b.short}</span>`;
+        addStoreMarker(s, b, sel, [s.location.lat, s.location.lng], html, L.divIcon({ className: "", iconSize: null, html }));
+        continue;
+      }
+      // 重なる店：かたまりの中心から放射状に札を置く（真上から時計回り）
+      const cx = g.items.reduce((a, it) => a + it.p.x, 0) / n, cy = g.items.reduce((a, it) => a + it.p.y, 0) / n;
+      const { rx, ry } = ring(n);
+      // 店の向きに近い方向の枠を割り当てて、線が交差しにくくする
+      const ang = (it) => (it.p.x === cx && it.p.y === cy) ? 0 : (Math.atan2(it.p.y - cy, it.p.x - cx) + Math.PI / 2 + Math.PI * 2) % (Math.PI * 2);
+      const order = [...g.items].sort((a, b) => ang(a) - ang(b) || a.b.idx - b.b.idx);
+      const slots = order.map((_, k) => { const t = -Math.PI / 2 + (2 * Math.PI * k) / n; return L.point(cx + rx * Math.cos(t), cy + ry * Math.sin(t)); });
+      // 線の合計が一番短くなる回し方を選ぶ（線どうしが交差しにくくなる）
+      let shift = 0, bestLen = Infinity;
+      for (let r = 0; r < n; r++) {
+        const len = order.reduce((a, it, k) => a + it.p.distanceTo(slots[(k + r) % n]), 0);
+        if (len < bestLen) { bestLen = len; shift = r; }
+      }
+      order.forEach((it, k) => {
+        const tp = slots[(k + shift) % n];
+        const tl = map.layerPointToLatLng(tp), real = [it.s.location.lat, it.s.location.lng];
+        tagPos[it.s.id] = tl;
+        const strong = it.sel, faint = someSel && !it.sel;
+        leadLayer.addLayer(L.polyline([real, tl], { pane: "leads", interactive: false, color: "#171717",
+          weight: strong ? 3 : 1.5, opacity: strong ? 1 : faint ? 0.25 : 0.6 }));
+        const html = `<span class="tag spread${it.sel ? " is-selected" : ""}" style="background:${it.b.color}">${it.b.short}</span>`;
+        addStoreMarker(it.s, it.b, it.sel, tl, html, L.divIcon({ className: "", iconSize: null, html }));
+      });
+      // 本当の位置：白縁の黒い点（同じビルの店は1つの点にまとまる）
+      for (const it of g.items) leadLayer.addLayer(L.circleMarker([it.s.location.lat, it.s.location.lng], { pane: "leads", interactive: false,
+        radius: it.sel ? 6 : 4.5, color: "#fff", weight: 2, fillColor: "#171717", fillOpacity: someSel && !it.sel ? 0.4 : 1 }));
+    }
+  }
+  let lastTag = null;
+  map.on("zoomend", () => { lastTag = map.getZoom() >= TAG_ZOOM; renderMarkers(); });  // 拡大・縮小のたびにまとめ直す
+
+  // ===== 右パネル =====
+  const head = document.getElementById("panel-head"), body = document.getElementById("panel-body");
+  function renderList() {
+    if (state.selected) return;
+    if (state.view === "line" && !state.area && !state.route) { renderAreaOverview(); return; }
+    const bounds = map.getBounds();
+    const byMap = state.view === "map";
+    let rows = open.filter((s) => visible(s) && (!byMap || !hasLoc(s) || bounds.contains([s.location.lat, s.location.lng])))
+      .map((s) => ({ s, fee: feeOf(s), d: meDist(s) }));
+    rows.sort(state.sort === "near" && state.me ? (a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) : (a, b) => (a.fee ?? Infinity) - (b.fee ?? Infinity));
+    const title = state.area ? (EN ? "Exchange shops in " + nm(areaById[state.area]?.name) : nm(areaById[state.area]?.name) + "の両替所")
+      : state.route ? (EN ? "Exchange shops on the way to " + ROUTES[state.route].name : ROUTES[state.route].name + "へ向かうルート上の両替所")
+      : t("地図に表示中の両替所", "Exchange shops on the map");
+    head.innerHTML = `<h2>${esc(title)}</h2>
+      <span class="sub num">${EN ? `${rows.length} shop${rows.length === 1 ? "" : "s"}${state.openOnly ? " (open now)" : ""} · ${esc(curName(CUR[state.cur]))} (${dirJa()})`
+        : `${rows.length}件${state.openOnly ? "（いま営業中）" : ""}・${esc(CUR[state.cur].ja)}（${dirJa()}）`}</span>
+      ${state.route && !state.area ? `<span class="sub">${esc(ROUTES[state.route].note)}</span>` : ""}
+      <div class="sortbar" role="group" aria-label="${t("並び順", "Sort")}">
+        <button type="button" data-sort="fee" aria-pressed="${state.sort === "fee"}">${t("手数料が安い順", "Lowest markup")}</button>
+        <button type="button" data-sort="near" aria-pressed="${state.sort === "near"}" ${state.me ? "" : `disabled title='${t("「現在地の近くを探す」を押すと使えます", "Tap “Find shops near me” to use this")}'`}>${t("近い順", "Nearest")}</button>
+      </div>`;
+    body.innerHTML = rows.length ? `<ul class="store-list">${rows.map(({ s, fee, d }) => {
+      const b = bucket(fee);
+      return `<li><button type="button" data-id="${esc(s.id)}">
+        <span class="bar" style="background:${b.color}"></span>
+        <span><span class="name">${esc(nm(s.name))}</span>
+          <span class="line2">${statusHtml(openStatus(s))}${esc(stationText(s).split(SEP)[0] || chainName(s))}</span>
+          ${s.google_rating ? `<span class="line2">${starsHtml(s.google_rating)}</span>` : ""}</span>
+        <span class="fee num" style="color:${b === NO_DATA ? "var(--sub)" : "var(--text)"}">${b.label}${d != null ? `<span class="dist">${fmtDist(d).split("・")[0]}</span>` : ""}</span>
+      </button></li>`;
+    }).join("")}</ul>` : `<p class="empty">${state.openOnly
+      ? t("この範囲で、いま営業中の両替所はありません。「いま営業中のお店だけ」を外すか、地図を動かしてください。", "No shops in this area are open right now. Turn off “Open now only” or move the map.")
+      : t("この範囲には両替所がありません。地図を動かすか、エリアを選び直してください。", "There are no exchange shops in this area. Move the map or choose another area.")}</p>`;
+  }
+  head.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-sort]");
+    if (b && !b.disabled) { state.sort = b.dataset.sort; renderList(); }
+  });
+  body.addEventListener("click", (e) => {
+    const ap = e.target.closest("[data-area-pick]");
+    if (ap) { setArea(ap.dataset.areaPick, state.view === "map"); return; }
+    const b = e.target.closest("[data-id]");
+    if (b) select(b.dataset.id, { pan: state.view === "map", fromMap: state.view === "line" });
+    if (e.target.closest(".detail-back")) select(null);
+    const sm = e.target.closest("[data-showmap]");
+    if (sm) { setView("map"); setTimeout(() => select(sm.dataset.showmap, { pan: true }), 60); }
+    const t = e.target.closest(".thumbs button");
+    if (t) {
+      const img = body.querySelector(".detail-photo"); img.src = t.dataset.src; img.alt = t.dataset.alt;
+      body.querySelectorAll(".thumbs button").forEach((x) => x.setAttribute("aria-current", x === t));
+    }
+  });
+
+  function renderDetail(s) {
+    const rec = latest[s.id], b = bucket(feeOf(s)), photos = s.photos || [], chain = s.chain_id ? chainById[s.chain_id] : null;
+    const d = meDist(s), sv = s.services || {}, svc = [];
+    if (sv.credit_card === true) svc.push(t("クレジットカード可", "Credit cards accepted"));
+    if (sv.small_bills === true) svc.push(t("小額紙幣あり", "Small bills available"));
+    if (sv.english_staff === true) svc.push(t("英語対応", "English spoken"));
+    if (sv.reservation === true) svc.push(t("予約可", "Reservations possible"));
+    const COLS = EN ? ["sell", "buy"] : ["buy", "sell"];  // 英語版は「外貨→円」を先に
+    const COL_LABEL = { buy: t("円→外貨", "Yen → foreign"), sell: t("外貨→円", "Foreign → yen") };
+    const feeRows = CURRENCIES.map((c) => {
+      const f = rec?.fees?.[c.code]; if (!f) return "";
+      return `<tr class="${c.code === state.cur ? "is-current" : ""}"><td>${flagImg(c)}${esc(curName(c))}</td>` +
+        COLS.map((k) => { const x = bucket(f[k] ?? null); return `<td><span class="badge" style="background:${x.color}">${x.label}</span></td>`; }).join("") + "</tr>";
+    }).join("");
+    const week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "holiday"].map((k) => `${DAY_JA[k]}${t("　", ": ")}${esc(fmtHours(s.hours?.[k]))}`).join("<br>");
+    const g = gmapUrl(s);
+    const alt = (p) => EN ? (p.alt_en || "") : (p.alt || "");
+    head.innerHTML = `<h2>${t("店舗の詳細", "Shop details")}</h2><span class="sub">${esc(nm(areaById[s.area_id]?.name))}</span>`;
+    body.innerHTML = `<div class="detail">
+      <button class="detail-back" type="button">${t("← 一覧に戻る", "← Back to list")}</button>
+      ${photos.length ? `<img class="detail-photo" src="${esc(photoSrc(photos[0].file))}" alt="${esc(alt(photos[0]))}">
+        ${photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" data-src="${esc(photoSrc(p.file))}" data-alt="${esc(alt(p))}" aria-current="${i === 0}"><img src="${esc(photoSrc(p.file))}" alt=""></button>`).join("")}</div>` : ""}` : ""}
+      <div class="detail-main">
+        <h3>${esc(nm(s.name))}</h3>
+        ${chain ? `<div class="chain">${esc(nm(chain.name))}</div>` : ""}
+        <div class="where">
+          ${txt(s.address) ? `<div class="addr">${esc(txt(s.address))}</div>` : ""}
+          ${stationText(s) ? `<div class="station">${esc(stationText(s))}</div>` : ""}
+          ${d != null ? `<div class="station">${t("現在地から", "From you:")} ${fmtDist(d)}</div>` : ""}
+        </div>
+        <div class="fee-block">
+          <span class="fee-chip" style="background:${b.color}">${b.label}</span>
+          <span class="what">${EN ? `Markup for ${esc(curName(CUR[state.cur]))} (${dirJa()})` : `${esc(CUR[state.cur].ja)}・${dirJa()}の手数料率の目安`}</span>
+        </div>
+        <dl class="dl">
+          <dt>${t("営業", "Hours")}</dt><dd>${statusHtml(openStatus(s))}${t("今日", "Today")} ${esc(fmtHours(s.hours?.[tokyoNow().key]))}</dd>
+          ${s.google_rating ? `<dt>${t("口コミ", "Rating")}</dt><dd>${starsHtml(s.google_rating, true)}${s.verified_at ? `<br><small style="color:var(--sub)">${EN ? "As of " + esc(fmtDate(s.verified_at)) : esc(fmtDate(s.verified_at)) + "時点"}</small>` : ""}</dd>` : ""}
+          ${svc.length ? `<dt>${t("サービス", "Services")}</dt><dd>${svc.join(t("、", ", "))}</dd>` : ""}
+          ${txt(s.hours?.closed_note) ? `<dt>${t("休業日", "Closed")}</dt><dd>${esc(txt(s.hours.closed_note))}</dd>` : ""}
+        </dl>
+        ${feeRows ? `<table class="fee-table"><caption>${t("通貨ごとの手数料率の目安", "Markup by currency")}</caption>
+          <thead><tr><th>${t("通貨", "Currency")}</th>${COLS.map((k) => `<th>${COL_LABEL[k]}</th>`).join("")}</tr></thead><tbody>${feeRows}</tbody></table>`
+          : `<p class="note">${t("手数料率はまだ確認できていません。", "We haven't checked this shop's rates yet.")}${chain?.rate_disclosure === "phone" ? t("このお店はレートを公開していないので、電話で確認してください。", " This shop doesn't publish its rates, so please call to check.") : ""}</p>`}
+        ${txt(s.comment) ? `<p class="note">${esc(txt(s.comment))}</p>` : ""}
+        <details class="note"><summary>${t("曜日ごとの営業時間", "Opening hours by day")}</summary>${week}</details>
+        <p class="note">${t("手数料率の確認日：", "Last checked: ")}${!rec ? t("未確認", "not checked yet") : rec.checked_at ? esc(fmtDate(rec.checked_at)) : t("確認日未入力", "date not recorded")}</p>
+        <div class="links">
+          ${g ? `<a class="btn btn-primary" href="${esc(g)}" target="_blank" rel="noopener">${t("Googleマップで道順を見る", "Directions on Google Maps")}</a>` : ""}
+          ${state.view === "line" && hasLoc(s) ? `<button type="button" class="btn" data-showmap="${esc(s.id)}">${t("地図で場所を見る", "Show on map")}</button>` : ""}
+          <a class="btn" href="${pageUrl(s)}">${t("店舗のページ", "Shop page")}</a>
+          ${s.official_url ? `<a class="btn" href="${esc(s.official_url)}" target="_blank" rel="noopener">${t("公式サイト", "Official website")}</a>` : ""}
+          ${s.blog_url ? `<a class="btn" href="${esc(s.blog_url)}" target="_blank" rel="noopener">${t("比較記事", "Blog article (Japanese)")}</a>` : ""}
+        </div>
+      </div></div>`;
+    body.scrollTop = 0;
+  }
+
+  function select(id, opt = {}) {
+    state.selected = id;
+    const s = id ? open.find((x) => x.id === id) : null;
+    // 先に地図を動かしてから札を置く（札の位置は倍率で変わるため）
+    if (s && hasLoc(s) && state.view === "map" && (opt.pan || !map.getBounds().contains([s.location.lat, s.location.lng])))
+      map.setView([s.location.lat, s.location.lng], Math.max(map.getZoom(), 16), { animate: false });
+    renderMarkers();
+    if (!id) { map.closePopup(); renderList(); return; }
+    if (!s) return;
+    renderDetail(s);
+    if (hasLoc(s) && state.view === "map") {
+      // 吹き出しは札の上に出す（広げた札ならその札の位置）
+      const at = tagPos[s.id] || L.latLng(s.location.lat, s.location.lng);
+      L.popup({ offset: [0, tagPos[s.id] ? -14 : -30], closeButton: true, autoPan: true, maxWidth: Math.min(300, map.getSize().x - 140), minWidth: Math.min(220, map.getSize().x - 140), autoPanPaddingTopLeft: [NARROW.matches ? 56 : 10, 12], autoPanPaddingBottomRight: [10, 12] }).setLatLng(at).setContent(popupHtml(s)).openOn(map);
+    }
+    if (NARROW.matches && !opt.fromMap) document.getElementById("map").scrollIntoView({ block: "start" });
+  }
+
+  // ===== 通貨の選択（国旗つき） =====
+  const curBtn = document.getElementById("cur-btn"), curList = document.getElementById("cur-list");
+  let activeIdx = 0;
+  const drawCurBtn = () => { curBtn.innerHTML = `${flagImg(CUR[state.cur])}<span>${esc(curName(CUR[state.cur]))}</span>`; };
+  curList.innerHTML = CURRENCIES.map((c, i) => `<li role="option" id="opt-${c.code}" data-v="${c.code}" aria-selected="${c.code === state.cur}">${flagImg(c)}${esc(curName(c))}</li>`).join("");
+  const opts = [...curList.children];
+  const markActive = () => { opts.forEach((o, i) => o.classList.toggle("is-active", i === activeIdx)); curList.setAttribute("aria-activedescendant", opts[activeIdx].id); };
+  const openList = () => { curList.hidden = false; curBtn.setAttribute("aria-expanded", "true"); activeIdx = CURRENCIES.findIndex((c) => c.code === state.cur); markActive(); curList.focus(); };
+  const closeList = (focusBtn = true) => { curList.hidden = true; curBtn.setAttribute("aria-expanded", "false"); if (focusBtn) curBtn.focus(); };
+  const chooseCur = (code) => {
+    state.cur = code; opts.forEach((o) => o.setAttribute("aria-selected", o.dataset.v === code));
+    if (EN) try { localStorage.setItem(CUR_KEY, code); } catch (e) {}
+    drawCurBtn(); closeList(); refresh();
+  };
+  curBtn.addEventListener("click", () => curList.hidden ? openList() : closeList());
+  curList.addEventListener("click", (e) => { const li = e.target.closest("li"); if (li) chooseCur(li.dataset.v); });
+  curList.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowDown") { activeIdx = Math.min(opts.length - 1, activeIdx + 1); markActive(); e.preventDefault(); }
+    else if (e.key === "ArrowUp") { activeIdx = Math.max(0, activeIdx - 1); markActive(); e.preventDefault(); }
+    else if (e.key === "Enter" || e.key === " ") { chooseCur(opts[activeIdx].dataset.v); e.preventDefault(); }
+    else if (e.key === "Escape" || e.key === "Tab") closeList(e.key === "Escape");
+  });
+  document.addEventListener("click", (e) => { if (!curList.hidden && !e.target.closest("#cur-list, #cur-btn")) closeList(false); });
+  drawCurBtn();
+
+  // ===== エリア =====
+  const counts = {};
+  open.filter((s) => !(EN && s.services?.sell_foreign === false)).forEach((s) => (counts[s.area_id] = (counts[s.area_id] || 0) + 1));
+  const usedAreas = areas.filter((a) => counts[a.id]).sort((a, b) => counts[b.id] - counts[a.id]);  // 店舗数が多い順
+  const areaBox = document.getElementById("area-buttons");
+  const areaBounds = (a) => {
+    const pts = open.filter((s) => s.area_id === a.id && hasLoc(s)).map((s) => [s.location.lat, s.location.lng]);
+    return pts.length ? L.latLngBounds(pts) : a.map?.lat != null ? L.latLng(a.map.lat, a.map.lng).toBounds(800) : null;
+  };
+  const renderAreaButtons = () => {
+    areaBox.innerHTML = `<button type="button" data-area="" aria-pressed="${!state.area}">${t("すべて", "All")}</button>` +
+      usedAreas.map((a) => `<button type="button" data-area="${esc(a.id)}" aria-pressed="${state.area === a.id}">${esc(nm(a.name))}<span class="count num">${counts[a.id]}</span></button>`).join("");
+  };
+  function setArea(id, fly = true) {
+    state.area = id || null; state.selected = null;
+    map.closePopup();  // 前の店の吹き出しを閉じてから移動する
+    if (state.area) state.route = null;
+    renderAreaButtons(); renderMarkers(); renderLine();
+    const bnds = state.area ? areaBounds(areaById[state.area]) : null;
+    if (fly && state.view === "map") {
+      if (bnds) map.flyToBounds(bnds, { padding: [50, 50], maxZoom: 17, duration: 0.6 }); else fitAll();
+    }
+    renderList();
+  }
+  areaBox.addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) setArea(b.dataset.area); });
+
+  // ===== 方向・営業中 =====
+  document.getElementById("dir").addEventListener("click", (e) => {
+    const b = e.target.closest("button"); if (!b) return;
+    state.dir = b.dataset.v;
+    document.querySelectorAll("#dir button").forEach((x) => x.setAttribute("aria-pressed", x === b));
+    refresh();
+  });
+  document.getElementById("open-only").addEventListener("change", (e) => { state.openOnly = e.target.checked; state.selected = null; refresh(); });
+
+  // ===== 現在地の近くを探す =====
+  const locBtn = document.getElementById("locate");
+  locBtn.addEventListener("click", () => {
+    if (!navigator.geolocation) { alert(t("この端末では現在地を取得できません。", "Your device can't share its location.")); return; }
+    locBtn.setAttribute("aria-busy", "true");
+    navigator.geolocation.getCurrentPosition((pos) => {
+      locBtn.removeAttribute("aria-busy");
+      state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+      if (!TOKYO_BOUNDS.pad(0.05).contains([state.me.lat, state.me.lng])) {
+        alert(t("現在地が東京の中心部の外にあるため、地図は東京の範囲で表示します。距離は現在地からの直線距離です。",
+          "You seem to be outside central Tokyo, so the map stays on Tokyo. Distances are straight-line distances from your location."));
+      }
+      if (meMarker) meMarker.remove();
+      meMarker = L.marker([state.me.lat, state.me.lng], { icon: L.divIcon({ className: "", iconSize: null, html: `<span class="me" title="${t("現在地", "You are here")}"></span>` }), zIndexOffset: 5000, interactive: false }).addTo(map);
+      state.sort = "near"; state.area = null; state.selected = null; renderAreaButtons(); map.closePopup();
+      const near = open.filter(hasLoc).map((s) => ({ s, d: meDist(s) })).sort((a, b) => a.d - b.d).slice(0, 5);
+      const bb = L.latLngBounds([[state.me.lat, state.me.lng], ...near.map(({ s }) => [s.location.lat, s.location.lng])]);
+      if (TOKYO_BOUNDS.pad(0.05).contains([state.me.lat, state.me.lng])) map.fitBounds(bb, { padding: [50, 50], maxZoom: 17 }); else fitAll();
+      document.querySelector(".explorer").scrollIntoView({ block: "start" });
+      refresh();
+    }, (err) => {
+      locBtn.removeAttribute("aria-busy");
+      alert(err.code === 1 ? t("現在地の利用が許可されていません。ブラウザの設定で位置情報を許可してください。", "Location access is blocked. Please allow location in your browser settings.")
+        : t("現在地を取得できませんでした。電波の良い場所でもう一度お試しください。", "Couldn't get your location. Please try again somewhere with a better signal."));
+    }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
+  });
+
+  // ===== ページ下の一覧・リンク集（店舗ページ・エリアページへ） =====
+  function renderAllTable() {
+    document.getElementById("list-caption").textContent = EN
+      ? `Sorted by markup for ${curName(CUR[state.cur])} (${dirJa()}), lowest first. Tap a shop name to open its page.`
+      : `${CUR[state.cur].ja}（${dirJa()}）の手数料率の目安が低い順です。店舗名から各店舗のページを開けます。`;
+    const rows = open.filter(visible).map((s) => ({ s, fee: feeOf(s) })).sort((a, b) => (a.fee ?? Infinity) - (b.fee ?? Infinity));
+    document.getElementById("all-rows").innerHTML = rows.map(({ s, fee }) => {
+      const b = bucket(fee), rec = latest[s.id];
+      return `<tr><td><a href="${pageUrl(s)}">${esc(nm(s.name))}</a><span class="chain">${esc(chainName(s))}</span></td>
+        <td>${esc(nm(areaById[s.area_id]?.name))}<span class="chain">${esc(stationText(s).split(SEP)[0])}</span></td>
+        <td><span class="badge" style="background:${b.color}">${b.label}</span></td>
+        <td>${starsHtml(s.google_rating) || "—"}</td>
+        <td class="num">${rec?.checked_at ? esc(fmtDate(rec.checked_at)) : "—"}</td></tr>`;
+    }).join("");
+  }
+  document.getElementById("area-grid").innerHTML = usedAreas.map((a) =>
+    `<a href="${BASE}/area/${encodeURIComponent(a.id)}/"><strong>${EN ? esc(nm(a.name)) : esc(a.name.ja) + "の両替所"}</strong><span class="num">${counts[a.id]}${t("店舗", " shops")}</span></a>`).join("");
+  const chainCounts = {};
+  open.filter((s) => !(EN && s.services?.sell_foreign === false)).forEach((s) => s.chain_id && (chainCounts[s.chain_id] = (chainCounts[s.chain_id] || 0) + 1));
+  document.getElementById("chain-grid").innerHTML = chains.filter((c) => chainCounts[c.id]).sort((a, b) => chainCounts[b.id] - chainCounts[a.id]).map((c) =>
+    `<a href="${BASE}/chain/${encodeURIComponent(c.id)}/"><strong>${esc(nm(c.name))}</strong><span class="num">${chainCounts[c.id]}${t("店舗", chainCounts[c.id] === 1 ? " shop" : " shops")}</span></a>`).join("");
+
+
+  // ===================== 路線図（山手線＋空港アクセス） =====================
+  const LINE_W = 1100, LINE_H = 760, CX = 430, CY = 380, RX = 230, RY = 270, OFF = 26;
+  const onLoop = (deg, off = 0) => { const r = deg * Math.PI / 180; return [CX + (RX + off) * Math.sin(r), CY - (RY + off) * Math.cos(r)]; };
+  const lerp = (a, b, t) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+  // 山手線上のエリア（deg＝輪の上の角度。真上が0度・時計回り。新宿270度と東京駅90度は同じ高さ＝中央線が水平）
+  const LOOP_DEG = { "ikebukuro": 320, "nippori": 0, "ueno-okachimachi": 40, "akihabara": 66, "tokyo-station": 90,
+                     "ginza-yurakucho": 116, "shinbashi": 142, "shinagawa": 180, "shibuya": 220, "harajuku": 244, "shinjuku": 270 };
+  // 名札の大きさ（L＝新宿・新橋、M＝上野・渋谷・銀座、それ以外は標準）
+  const TAG_SIZE = { L: { fs: 25, h: 58, r: 23, pad: 34, stroke: 3 }, M: { fs: 21, h: 49, r: 20, pad: 30, stroke: 2.8 }, S: { fs: 18, h: 42, r: 17, pad: 28, stroke: 2.5 } };
+  const TIER = { "shinjuku": "L", "shinbashi": "L", "ueno-okachimachi": "M", "shibuya": "M", "ginza-yurakucho": "M" };
+  const NRT = [LINE_W - 110, 70];
+  function linePositions() {
+    const P = {};
+    for (const [id, d] of Object.entries(LOOP_DEG)) P[id] = onLoop(d);
+    const nihonbashi = onLoop(90, OFF), pinkEnd = [NRT[0], NRT[1] + 24];
+    P["ningyocho-kayabacho"] = lerp(nihonbashi, pinkEnd, 0.36);   // 日本橋→成田の直線の上
+    P["asakusa"] = lerp(nihonbashi, pinkEnd, 0.70);
+    return { P, nihonbashi, pinkEnd };
+  }
+  const LIST_ORDER = ["ikebukuro", "shinjuku", "harajuku", "shibuya", "shinagawa", "shinbashi", "ginza-yurakucho", "tokyo-station",
+                      "ningyocho-kayabacho", "akihabara", "ueno-okachimachi", "asakusa", "nippori"];
+  const BRANCH = new Set(["ningyocho-kayabacho", "asakusa"]);
+  const airportsOf = (id) => ["NRT", "HND"].filter((k) => ROUTES[k].areas.includes(id));
+  // エリアの店舗数と一番お得な手数料率（通貨・方向・営業中の絞り込みを反映）
+  function areaStat(id) {
+    const list = open.filter((s) => s.area_id === id && canUse(s) && (!state.openOnly || openStatus(s) === "open"));
+    const fees = list.map((s) => feeOf(s)).filter((f) => f != null);
+    return { count: list.length, best: fees.length ? Math.min(...fees) : null };
+  }
+  const textW = (t, size) => [...t].reduce((w, ch) => w + (/[ -~]/.test(ch) ? size * 0.6 : size * 1.02), 0);
+  const ptsStr = (a) => a.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
+
+  // 路線図の凡例（店舗数の四角の色＝そのエリアで一番お得な店の手数料率）
+  function legendSvg() {
+    const x = LINE_W - 286, y = LINE_H - 262, items = [...BUCKETS, NO_DATA];
+    const color = (c) => getComputedStyle(document.documentElement).getPropertyValue(c.replace(/var\((.*)\)/, "$1")).trim() || c;
+    return `<g aria-hidden="true">
+      <rect x="${x}" y="${y}" width="262" height="${58 + items.length * 28}" rx="8" fill="#fff" stroke="#BDBDBD" stroke-width="1"/>
+      <text x="${x + 14}" y="${y + 24}" font-size="14" font-weight="900" fill="#171717">${t("手数料率の目安", "Markup vs. mid-market")}</text>
+      <text x="${x + 14}" y="${y + 40}" font-size="11" fill="#666">${t("色＝エリアで一番お得な店　数字＝店舗数", "Color = best shop in area · Number = shops")}</text>
+      ${items.map((b, i) => `<rect x="${x + 14}" y="${y + 52 + i * 28}" width="18" height="18" rx="3" fill="${color(b.color)}"/>
+        <text x="${x + 42}" y="${y + 66 + i * 28}" font-size="14" font-weight="700" fill="#171717">${b.label}</text>`).join("")}
+    </g>`;
+  }
+
+  function renderLine() {
+    const lg = document.getElementById("line-legend");
+    if (lg) lg.innerHTML = `<b>${t("手数料率の目安（四角の色＝エリアで一番お得な店）", "Markup vs. mid-market rate (square color = best shop in the area)")}</b>` +
+      [...BUCKETS, NO_DATA].map((b) => `<span><i style="background:${b.color}"></i>${b.label}</span>`).join("");
+    const box = document.getElementById("line-svg-box");
+    if (!box) return;
+    const route = state.route ? ROUTES[state.route].areas : null;
+    const { P, nihonbashi, pinkEnd } = linePositions();
+    const hnd = [P.shinagawa[0], LINE_H - 50];
+    // ピンク：羽田→品川→新橋→銀座→東京・日本橋（輪の外側を直線で）、日本橋→人形町→浅草→成田（一直線）
+    const pinkA = [hnd, onLoop(180, OFF), onLoop(142, OFF), onLoop(116, OFF), nihonbashi];
+    // 青：京成上野→日暮里→成田
+    const nip = onLoop(0, OFF);
+    const blue = [onLoop(40, OFF), onLoop(20, OFF), nip, [nip[0], NRT[1] - 24], [NRT[0] - 70, NRT[1] - 24]];
+    const op = (on) => on ? 1 : .25;
+
+    let tags = "";
+    for (const [id, [x, y]] of Object.entries(P)) {
+      const a = areaById[id];
+      if (!a || !counts[id]) continue;
+      const st = areaStat(id), b = bucket(st.best), z = TAG_SIZE[TIER[id] || "S"];
+      const name = EN ? nm(a.name) : a.name.ja.replace("・", "／");
+      const w = Math.round(textW(name, z.fs) + z.pad), total = w + z.r * 2 - 6;
+      const lx = x - total / 2, ly = y - z.h / 2, bx = lx + w + z.r - 6;
+      const sel = state.area === id, dim = route && !route.includes(id);
+      const air = airportsOf(id).map((k) => k === "NRT" ? t("成田", "Narita") : t("羽田", "Haneda")).join(t("・", " / "));
+      tags += `<g class="area${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}" data-area="${esc(id)}" role="button" tabindex="0"
+          aria-label="${EN ? `${esc(nm(a.name))}: ${st.count} shops, best ${b.label}${air ? ", on the way to " + air + " Airport" : ""}`
+            : `${esc(a.name.ja)} ${st.count}店舗、一番お得 ${b.label}${air ? "、" + air + "空港へのルート上" : ""}`}">
+        <rect class="box" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="${z.h}" rx="4" fill="#fff" stroke="#171717" stroke-width="${TIER[id] === "L" ? 3.5 : 2}"/>
+        <text class="nm" x="${(lx + z.pad / 2).toFixed(1)}" y="${(y + z.fs * 0.36).toFixed(1)}" font-size="${z.fs}" font-weight="${TIER[id] ? 900 : 700}" fill="#171717">${esc(name)}</text>
+        <rect x="${(bx - z.r).toFixed(1)}" y="${(y - z.r).toFixed(1)}" width="${z.r * 2}" height="${z.r * 2}" rx="3" fill="${b.color}" stroke="#fff" stroke-width="2"/>
+        <text x="${bx.toFixed(1)}" y="${(y + z.r * 0.38).toFixed(1)}" font-size="${Math.round(z.r * 1.05)}" font-weight="900" fill="#fff" text-anchor="middle">${st.count}</text>
+        <title>${EN ? `${esc(nm(a.name))}: ${st.count} shops (best ${b.label})` : `${esc(a.name.ja)}：${st.count}店舗（一番お得 ${b.label}）`}</title>
+      </g>`;
+    }
+    const apt = (k, [x, y], label) => `<g class="airport${state.route === k ? " is-sel" : ""}" data-route="${k}" role="button" tabindex="0" aria-label="${EN ? "See exchange shops on the way to " + label : label + "へ向かうルート上の両替所を見る"}">
+        <rect x="${x - 80}" y="${y - 24}" width="160" height="48" rx="4" fill="#183B56"/>
+        <text x="${x}" y="${y + 7}" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">✈ ${label}</text></g>`;
+    box.innerHTML = `<svg class="line-svg" viewBox="0 0 ${LINE_W} ${LINE_H}" role="img" aria-label="${t("山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。", "Route map of the JR Yamanote Line and airport access. Tap an area to list its exchange shops.")}">
+      <polyline points="${ptsStr(pinkA)}" fill="none" stroke="#E85298" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
+      <polyline points="${ptsStr([nihonbashi, pinkEnd])}" fill="none" stroke="#E85298" stroke-width="14" stroke-linecap="round"/>
+      <polyline points="${ptsStr(blue)}" fill="none" stroke="#123C7C" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" opacity="${op(state.route !== "HND")}"/>
+      <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#80C241" stroke-width="20"/>
+      <line x1="${P.shinjuku[0].toFixed(1)}" y1="${CY}" x2="${P["tokyo-station"][0].toFixed(1)}" y2="${CY}" stroke="#F15A22" stroke-width="14" stroke-linecap="round" opacity="${op(!route)}"/>
+      <text x="${CX}" y="${CY - 18}" font-size="15" fill="#B9440F" font-weight="700" text-anchor="middle">${t("JR中央線", "JR Chuo Line")}</text>
+      <text x="${CX}" y="${CY - RY + 52}" font-size="15" fill="#4C7F25" font-weight="700" text-anchor="middle">${t("JR山手線", "JR Yamanote Line")}</text>
+      <text x="${nip[0] + 18}" y="${NRT[1] - 36}" font-size="15" fill="#123C7C" font-weight="700">${t("京成スカイライナー", "Keisei Skyliner")}</text>
+      <text x="${((nihonbashi[0] + pinkEnd[0]) / 2 + 40).toFixed(1)}" y="${((nihonbashi[1] + pinkEnd[1]) / 2 + 78).toFixed(1)}" font-size="15" fill="#B8326F" font-weight="700">${t("都営浅草線・京成線", "Toei Asakusa / Keisei Line")}</text>
+      <text x="${hnd[0] - 96}" y="${hnd[1] + 6}" font-size="15" fill="#B8326F" font-weight="700" text-anchor="end">${t("京急線", "Keikyu Line")}</text>
+      ${tags}
+      ${legendSvg()}
+      ${apt("NRT", NRT, t("成田空港", "Narita"))}
+      ${apt("HND", hnd, t("羽田空港", "Haneda"))}
+    </svg>`;
+
+    // スマホ用：縦の路線図
+    const ul = document.getElementById("line-list");
+    ul.innerHTML = LIST_ORDER.filter((id) => counts[id] && areaById[id]).map((id) => {
+      const st = areaStat(id), b = bucket(st.best), a = areaById[id];
+      const dim = route && !route.includes(id);
+      const air = airportsOf(id).map((k) => `<span class="air">✈ ${k === "NRT" ? t("成田", "Narita") : t("羽田", "Haneda")}</span>`).join("");
+      return `<li class="${BRANCH.has(id) ? "branch " : ""}${dim ? "is-dim " : ""}${state.area === id ? "is-sel" : ""}">
+        <button type="button" data-area="${esc(id)}">
+          <span class="rail"><span class="node" style="background:${b.color}"></span></span>
+          <span><span class="nm">${esc(nm(a.name))}</span><span class="sub2">${air}${BRANCH.has(id) ? t("都営浅草線", "Toei Asakusa Line") : ""}</span></span>
+          <span class="right num">${st.count}${t("店舗", " shops")}<br><span class="badge" style="background:${b.color}">${b.label}</span></span>
+        </button></li>`;
+    }).join("");
+    document.querySelectorAll(".route-btn").forEach((x) => x.setAttribute("aria-pressed", state.route === x.dataset.route));
+  }
+
+  // 路線図表示で何も選んでいないとき：エリアごとの一番お得な手数料率
+  function renderAreaOverview() {
+    const rows = usedAreas.map((a) => ({ a, st: areaStat(a.id) })).sort((x, y) => (x.st.best ?? Infinity) - (y.st.best ?? Infinity));
+    head.innerHTML = EN ? `<h2>Choose an area</h2><span class="sub">Lowest markup in each area for ${esc(curName(CUR[state.cur]))} (${dirJa()})${state.openOnly ? " (open now)" : ""}</span>`
+      : `<h2>エリアから選ぶ</h2><span class="sub">${esc(CUR[state.cur].ja)}（${dirJa()}）で一番お得な店舗の手数料率${state.openOnly ? "（いま営業中）" : ""}</span>`;
+    body.innerHTML = `<ul class="area-over">${rows.map(({ a, st }) => {
+      const b = bucket(st.best);
+      const air = airportsOf(a.id).map((k) => k === "NRT" ? t("✈成田", "✈Narita") : t("✈羽田", "✈Haneda")).join(" ");
+      return `<li><button type="button" data-area-pick="${esc(a.id)}"><span><span class="nm">${esc(nm(a.name))}</span><br><span class="sub2 num">${st.count}${t("店舗", " shops")}${air ? t("　", "  ") + air : ""}</span></span>
+        <span class="badge" style="background:${b.color}">${b.label}</span></button></li>`;
+    }).join("")}</ul>`;
+  }
+
+  function pickArea(id) {
+    state.selected = null;
+    setArea(state.area === id ? null : id, false);
+    if (NARROW.matches) document.getElementById("panel").scrollIntoView({ block: "start" });
+  }
+  function pickRoute(k) {
+    state.route = state.route === k ? null : k;
+    map.closePopup();
+    state.area = null; state.selected = null;
+    renderAreaButtons(); refresh();
+  }
+  const lineView = document.getElementById("line-view");
+  lineView.addEventListener("click", (e) => {
+    const r = e.target.closest("[data-route]");
+    if (r) { pickRoute(r.dataset.route); return; }
+    const a = e.target.closest("[data-area]");
+    if (a) pickArea(a.dataset.area);
+  });
+  lineView.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const r = e.target.closest("g[data-route]"), a = e.target.closest("g[data-area]");
+    if (r) { e.preventDefault(); pickRoute(r.dataset.route); }
+    else if (a) { e.preventDefault(); pickArea(a.dataset.area); }
+  });
+
+  // ===== 路線図の拡大・縮小（スマホ） =====
+  const lbox = document.getElementById("line-svg-box");
+  let lineScale = 1;
+  const lzMin = () => Math.min(1, (lbox.clientWidth || 360) / 780);  // 一番引くと横幅ぴったり
+  const LZ_MAX = 2.6;
+  function setLineScale(next, cx, cy) {
+    next = Math.max(lzMin(), Math.min(LZ_MAX, next));
+    if (cx == null) { cx = lbox.clientWidth / 2; cy = lbox.clientHeight / 2; }
+    const r = next / lineScale, sx = lbox.scrollLeft + cx, sy = lbox.scrollTop + cy;
+    lineScale = next;
+    lbox.style.setProperty("--lz", next.toFixed(3));
+    lbox.scrollLeft = sx * r - cx; lbox.scrollTop = sy * r - cy;  // 指の位置を中心に拡大
+    document.querySelector('[data-lz="in"]').disabled = next >= LZ_MAX - 0.01;
+    document.querySelector('[data-lz="out"]').disabled = next <= lzMin() + 0.01;
+  }
+  document.querySelector(".line-zoom").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lz]"); if (b) setLineScale(lineScale * (b.dataset.lz === "in" ? 1.35 : 1 / 1.35));
+  });
+  let pinch = null;
+  const touchInfo = (t, rect) => ({ d: Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY),
+    x: (t[0].clientX + t[1].clientX) / 2 - rect.left, y: (t[0].clientY + t[1].clientY) / 2 - rect.top });
+  lbox.addEventListener("touchstart", (e) => {
+    if (e.touches.length === 2) { const i = touchInfo(e.touches, lbox.getBoundingClientRect()); pinch = { d0: i.d, s0: lineScale }; }
+  }, { passive: true });
+  lbox.addEventListener("touchmove", (e) => {
+    if (!pinch || e.touches.length !== 2) return;
+    e.preventDefault();  // ページ全体の拡大ではなく、路線図だけを拡大する
+    const i = touchInfo(e.touches, lbox.getBoundingClientRect());
+    setLineScale(pinch.s0 * i.d / pinch.d0, i.x, i.y);
+  }, { passive: false });
+  lbox.addEventListener("touchend", (e) => { if (e.touches.length < 2) pinch = null; });
+
+  // ===== 地図／路線図の切り替え =====
+  const tabMap = document.getElementById("tab-map"), tabLine = document.getElementById("tab-line");
+  function setView(v, push = true) {
+    state.view = v;
+    tabMap.setAttribute("aria-selected", v === "map"); tabLine.setAttribute("aria-selected", v === "line");
+    document.getElementById("map").hidden = v !== "map";
+    lineView.hidden = v !== "line";
+    document.querySelector(".map-hint").hidden = v !== "map";
+    if (v === "map") {
+      state.route = null;
+      setTimeout(() => {
+        map.invalidateSize();
+        const bnds = state.area ? areaBounds(areaById[state.area]) : null;
+        if (bnds) map.fitBounds(bnds, { padding: [50, 50], maxZoom: 17 });
+      }, 30);
+    }
+    if (push) history.replaceState(null, "", v === "line" ? "#line" : location.pathname + location.search);
+    if (v === "line" && NARROW.matches) setTimeout(() => { setLineScale(lineScale); if (lineScale === 1) lbox.scrollLeft = 70; }, 50);
+    refresh();
+  }
+  tabMap.addEventListener("click", () => setView("map"));
+  tabLine.addEventListener("click", () => setView("line"));
+  [tabMap, tabLine].forEach((t) => t.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === "ArrowLeft") { const o = t === tabMap ? tabLine : tabMap; o.focus(); o.click(); }
+  }));
+
+  function refresh() {
+    renderMarkers();
+    renderLine();
+    if (state.selected) renderDetail(open.find((x) => x.id === state.selected)); else renderList();
+    renderAllTable();
+  }
+  map.on("moveend", renderList);
+  setInterval(() => { if (state.openOnly || !state.selected) refresh(); }, 5 * 60 * 1000);  // 営業中の表示を5分ごとに更新
+
+  // 座標補正用（URLに ?edit を付けたときだけ）
+  const params = new URLSearchParams(location.search);
+  if (params.has("edit")) {
+    map.on("click", (e) => {
+      const t = `${e.latlng.lat.toFixed(6)}, ${e.latlng.lng.toFixed(6)}`;
+      navigator.clipboard?.writeText(t).catch(() => {});
+      L.popup().setLatLng(e.latlng).setContent(`<div class="mini"><b>この位置の座標</b><span class="num">${t}</span><span class="st">コピーしました（緯度, 経度）</span></div>`).openOn(map);
+    });
+  }
+
+  function fitAll() {
+    map.invalidateSize();
+    const pts = open.filter((s) => hasLoc(s) && visible(s)).map((s) => [s.location.lat, s.location.lng]);
+    if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 15 });
+  }
+  renderAreaButtons();
+  fitAll();
+  setTimeout(fitAll, 300);
+  lastTag = map.getZoom() >= TAG_ZOOM;
+  if (location.hash === "#line") setView("line", false); else refresh();
+  // 店舗ページ・エリアページからのリンク（/?store=◯◯、/?area=◯◯）
+  if (params.get("area") && areaById[params.get("area")]) setTimeout(() => setArea(params.get("area")), 350);
+  if (params.get("store")) setTimeout(() => select(params.get("store"), { pan: true }), 400);
+}
+
+main().catch((err) => {
+  document.getElementById("panel-body").innerHTML =
+    `<p class="empty">${EN ? "Couldn't load the data. Please reload the page." : "データを読み込めませんでした。ファイルを直接開かず、簡易サーバー（py -m http.server 8000）を起動して http://localhost:8000 を開いてください。"}<br>${esc(err.message)}</p>`;
+});
+</script>
+</body>
+</html>

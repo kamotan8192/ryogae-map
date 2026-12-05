@@ -9,7 +9,7 @@
     "area_id": "ginza-yurakucho",
     "address": {
       "ja": "東京都中央区銀座3-2-13江戸常ビル1階",
-      "en": ""
+      "en": "Edotsune Bldg. 1F, 3-2-13 Ginza, Chuo-ku, Tokyo"
     },
     "location": {
       "lat": 35.673019,
@@ -19,12 +19,16 @@
       {
         "station": "銀座",
         "exit": "C8",
-        "walk_min": 1
+        "walk_min": 1,
+        "station_en": "Ginza",
+        "exit_en": "C8"
       },
       {
         "station": "有楽町",
         "exit": null,
-        "walk_min": 5
+        "walk_min": 5,
+        "station_en": "Yurakucho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -80,13 +84,14 @@
     "photos": [
       {
         "file": "images/stores/dollar-ranger-ginza3-1.webp",
-        "alt": "ドルレンジャー 銀座三丁目店の外観"
+        "alt": "ドルレンジャー 銀座三丁目店の外観",
+        "alt_en": "Exterior of Dollar Ranger Ginza 3-chome"
       }
     ],
     "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
     "comment": {
       "ja": "外貨購入なら銀座エリアで最もレートが良い。外貨購入は最小購入単位があるので注意。整理券を取って窓口に向かう。",
-      "en": ""
+      "en": "The best rates in the Ginza area for buying foreign currency with yen. Note that there is a minimum purchase amount. Take a numbered ticket, then go to the counter when called."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -101,7 +106,7 @@
     "area_id": "ginza-yurakucho",
     "address": {
       "ja": "東京都中央区銀座8-5-18",
-      "en": ""
+      "en": "8-5-18 Ginza, Chuo-ku, Tokyo"
     },
     "location": {
       "lat": 35.668451,
@@ -110,13 +115,17 @@
     "nearest": [
       {
         "station": "新橋",
-        "exit": 3,
-        "walk_min": null
+        "exit": "3",
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "3"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -172,13 +181,14 @@
     "photos": [
       {
         "file": "images/stores/ginza-exchange-1.webp",
-        "alt": "銀座エクスチェンジが入る建物の外観 店舗は1階"
+        "alt": "銀座エクスチェンジが入る建物の外観 店舗は1階",
+        "alt_en": "The building housing Ginza Exchange. The shop is on the ground floor."
       }
     ],
     "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
     "comment": {
       "ja": "外貨売却ならエリア最良。外国人観光客向けのサービスあり。インドルピーも扱う。店舗は1階。",
-      "en": ""
+      "en": "The best rates in the area for changing foreign currency into yen. Offers services for overseas visitors and also handles Indian rupees. The shop is on the ground floor."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -193,7 +203,7 @@
     "area_id": "ginza-yurakucho",
     "address": {
       "ja": "https://maps.app.goo.gl/dCxG71Wc7kw1VwPh8",
-      "en": ""
+      "en": "Ginko Bldg. 1F, 6-12-17 Ginza, Chuo-ku, Tokyo 104-0061"
     },
     "location": {
       "lat": 35.669484,
@@ -203,12 +213,16 @@
       {
         "station": "銀座",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ginza",
+        "exit_en": ""
       },
       {
         "station": "東銀座",
         "exit": "A1",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Higashi-ginza",
+        "exit_en": "A1"
       }
     ],
     "hours": {
@@ -265,7 +279,7 @@
     "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
     "comment": {
       "ja": "外国語対応。レートは店頭で表示されていないので問い合わせ。",
-      "en": ""
+      "en": "Staff speak foreign languages. Rates are not posted in the shop, so ask at the counter."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -275,12 +289,12 @@
     "chain_id": "global-exchange",
     "name": {
       "ja": "グローバルエクスチェンジ銀座コロナ支店",
-      "en": "Global Exchange Ginza corona"
+      "en": "Global Exchange Ginza Corona"
     },
     "area_id": "ginza-yurakucho",
     "address": {
       "ja": "https://maps.app.goo.gl/Btax22XYGJeMMddB9",
-      "en": ""
+      "en": "Corona Bldg. 1F, 3-8-18 Ginza, Chuo-ku, Tokyo"
     },
     "location": {
       "lat": 35.672122,
@@ -290,12 +304,16 @@
       {
         "station": "銀座",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ginza",
+        "exit_en": ""
       },
       {
         "station": "銀座一丁目",
-        "exit": 11,
-        "walk_min": null
+        "exit": "11",
+        "walk_min": null,
+        "station_en": "Ginza-itchome",
+        "exit_en": "11"
       }
     ],
     "hours": {
@@ -352,7 +370,7 @@
     "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
     "comment": {
       "ja": "外国語対応。レートは店頭で表示されていないので問い合わせ。",
-      "en": ""
+      "en": "Staff speak foreign languages. Rates are not posted in the shop, so ask at the counter."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -367,7 +385,7 @@
     "area_id": "shibuya",
     "address": {
       "ja": "東京都渋谷区宇田川町26-3",
-      "en": ""
+      "en": "26-3 Udagawacho, Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.659925,
@@ -377,7 +395,9 @@
       {
         "station": "渋谷",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shibuya",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -430,11 +450,17 @@
     "google_rating": 3.9,
     "google_maps_url": "https://maps.app.goo.gl/UMiDCCPpeLEPn26E7",
     "official_url": "https://yokohamaticket.co.jp/tenpo/chizu-shibuya.htm",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/yokohama-ticket-service-shibuya-1.webp",
+        "alt": "ヨコハマチケットサービスの渋谷店の外観。看板が派手で、1階にもあるため、訪れやすい店舗と言えます。",
+        "alt_en": "Exterior of Yokohama Ticket Service Shibuya. The bright sign and ground-floor location make it easy to find."
+      }
+    ],
     "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
     "comment": {
-      "ja": "撮影禁止。京王井の頭線の渋谷駅やマークシティから近い。各店舗独自のレート（他店の条件は適用不可）。",
-      "en": ""
+      "ja": "京王井の頭線の渋谷駅やマークシティから近い。各店舗独自のレート。店舗は1階にあり、大きな看板があるため、比較的訪れやすい店舗なのではないでしょうか。",
+      "en": "Close to the Keio Inokashira Line platform of Shibuya Station and Shibuya Mark City. Each branch sets its own rates. The shop is on the ground floor with a big sign, so it's easy to find."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -449,7 +475,7 @@
     "area_id": "shibuya",
     "address": {
       "ja": "東京都渋谷区道玄坂2-2-1渋谷地下街5-1",
-      "en": ""
+      "en": "Shibuya Chikagai 5-1, 2-2-1 Dogenzaka, Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.659578,
@@ -459,7 +485,9 @@
       {
         "station": "渋谷",
         "exit": "地下A6",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shibuya",
+        "exit_en": "Exit A6 (underground)"
       }
     ],
     "hours": {
@@ -545,7 +573,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": "unknown"
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -564,7 +592,7 @@
     "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
     "comment": {
       "ja": "レート最強のアクセスチケットの渋谷店。",
-      "en": ""
+      "en": "The Shibuya branch of Access Ticket, known for some of the best rates in Tokyo. Located in the underground shopping arcade."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -574,12 +602,12 @@
     "chain_id": null,
     "name": {
       "ja": "サンチケット渋谷駅前店",
-      "en": "Sun Ticket Shibya"
+      "en": "Sun Ticket Shibuya"
     },
     "area_id": "shibuya",
     "address": {
       "ja": "渋谷区道玄坂2-6-2",
-      "en": ""
+      "en": "2-6-2 Dogenzaka, Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.659077,
@@ -589,7 +617,9 @@
       {
         "station": "渋谷",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shibuya",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -627,7 +657,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": "unknown"
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -646,7 +676,7 @@
     "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
     "comment": {
       "ja": "撮影禁止。手荷物預かりも実施。",
-      "en": ""
+      "en": "No photography allowed. Luggage storage is also available."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -661,7 +691,7 @@
     "area_id": "shibuya",
     "address": {
       "ja": "東京都渋谷区宇田川町13-8 スペイン坂通り",
-      "en": ""
+      "en": "13-8 Udagawacho (Spain-zaka Street), Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.661255,
@@ -671,7 +701,9 @@
       {
         "station": "渋谷",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shibuya",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -728,7 +760,7 @@
     "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
     "comment": {
       "ja": "外貨売却のレートが非常に良い。",
-      "en": ""
+      "en": "Excellent rates for changing foreign currency into yen."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -743,7 +775,7 @@
     "area_id": "shibuya",
     "address": {
       "ja": "宇田川町16-15",
-      "en": ""
+      "en": "16-15 Udagawacho, Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.661555,
@@ -753,7 +785,9 @@
       {
         "station": "渋谷",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shibuya",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -791,7 +825,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": "unknown"
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -810,7 +844,7 @@
     "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
     "comment": {
       "ja": "夜遅くまで営業しているのが強み。",
-      "en": ""
+      "en": "Its big advantage is staying open late into the evening."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -825,7 +859,7 @@
     "area_id": "shibuya",
     "address": {
       "ja": "東京都渋谷区宇田川町26-7-1F",
-      "en": ""
+      "en": "26-7 Udagawacho 1F, Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.660139196624,
@@ -835,7 +869,9 @@
       {
         "station": "渋谷",
         "exit": "A3b",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shibuya",
+        "exit_en": "A3b"
       }
     ],
     "hours": {
@@ -873,7 +909,7 @@
       ],
       "closed_note": {
         "ja": "不明。土日の営業日も不明。",
-        "en": "unknown"
+        "en": "Unknown (weekend hours also unconfirmed)"
       }
     },
     "currencies": [],
@@ -892,7 +928,7 @@
     "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
     "comment": {
       "ja": "外国人観光客向け。",
-      "en": ""
+      "en": "Geared toward overseas visitors."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -907,7 +943,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "東京都台東区上野6-4-19",
-      "en": ""
+      "en": "6-4-19 Ueno, Taito-ku, Tokyo"
     },
     "location": {
       "lat": 35.708138,
@@ -917,12 +953,16 @@
       {
         "station": "上野",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno",
+        "exit_en": ""
       },
       {
         "station": "御徒町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Okachimachi",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -936,7 +976,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "営業日、定休日共に不明。",
-        "en": ""
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -955,7 +995,7 @@
     "blog_url": null,
     "comment": {
       "ja": "外国人観光客向け。",
-      "en": ""
+      "en": "Geared toward overseas visitors."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -970,7 +1010,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "https://maps.app.goo.gl/Y9kgKjArtvaKbwDr9",
-      "en": ""
+      "en": "Ameyoko Plaza Shop A50, 6-10-7 Ueno, Taito-ku, Tokyo 110-0005"
     },
     "location": {
       "lat": 35.709635,
@@ -980,12 +1020,16 @@
       {
         "station": "上野",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno",
+        "exit_en": ""
       },
       {
         "station": "御徒町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Okachimachi",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1042,7 +1086,7 @@
     "blog_url": null,
     "comment": {
       "ja": "英語対応が基本。外国人観光客向け。",
-      "en": ""
+      "en": "English is spoken as standard. Geared toward overseas visitors."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -1057,7 +1101,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "〒110-0005 東京都台東区上野６丁目３−７ ＵＰＳ三浦ビル 5F",
-      "en": ""
+      "en": "UPS Miura Bldg. 5F, 6-3-7 Ueno, Taito-ku, Tokyo 110-0005"
     },
     "location": {
       "lat": 35.708589,
@@ -1067,12 +1111,16 @@
       {
         "station": "御徒町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Okachimachi",
+        "exit_en": ""
       },
       {
         "station": "上野広小路",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno-hirokoji",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1129,7 +1177,7 @@
     "blog_url": null,
     "comment": {
       "ja": "外貨購入、外貨売却共にレートが良い。",
-      "en": ""
+      "en": "Good rates both for buying foreign currency and for changing it into yen."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -1144,7 +1192,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "〒110-0005 東京都台東区上野４丁目６−１３ 徳大寺 開運商店街第2号店舗",
-      "en": ""
+      "en": "Tokudaiji Kaiun Shotengai Shop No. 2, 4-6-13 Ueno, Taito-ku, Tokyo 110-0005"
     },
     "location": {
       "lat": 35.708504,
@@ -1154,12 +1202,16 @@
       {
         "station": "上野",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno",
+        "exit_en": ""
       },
       {
         "station": "御徒町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Okachimachi",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1197,7 +1249,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": "unknown"
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -1216,7 +1268,7 @@
     "blog_url": null,
     "comment": {
       "ja": "外貨購入のレートが良い。スプレッド以外の手数料が発生する場合あり。外貨売却のレートは悪い。",
-      "en": ""
+      "en": "Good rates for buying foreign currency with yen, but poor rates for changing foreign currency into yen. Fees other than the rate spread may apply."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -1231,7 +1283,7 @@
     "area_id": "nippori",
     "address": {
       "ja": "〒116-0013 東京都荒川区西日暮里２丁目１８−７",
-      "en": ""
+      "en": "2-18-7 Nishi-nippori, Arakawa-ku, Tokyo 116-0013"
     },
     "location": {
       "lat": 35.728968,
@@ -1241,7 +1293,9 @@
       {
         "station": "日暮里",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Nippori",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1279,7 +1333,7 @@
       ],
       "closed_note": {
         "ja": "無人店舗",
-        "en": ""
+        "en": "Unstaffed store (open 24 hours)"
       }
     },
     "currencies": [],
@@ -1297,17 +1351,19 @@
     "photos": [
       {
         "file": "images/stores/access-ticket-nippori-1.webp",
-        "alt": "アクセスチケット日暮里店 無人店舗で自販機で外貨を購入する。"
+        "alt": "アクセスチケット日暮里店 無人店舗で自販機で外貨を購入する。",
+        "alt_en": "Access Ticket Nippori, an unstaffed shop where you buy foreign currency from a vending machine."
       },
       {
         "file": "images/stores/access-ticket-nippori-2.webp",
-        "alt": "アクセスチケット日暮里店の取り扱い外貨の一覧 2026年9月に撮影。"
+        "alt": "アクセスチケット日暮里店の取り扱い外貨の一覧 2026年9月に撮影。",
+        "alt_en": "List of currencies handled at Access Ticket Nippori (photo taken September 2026)."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "アクセスチケットの無人店舗。大通り沿いの1階、マクドナルドの下。外貨は、アメリカドル、ユーロ、韓国ウォン、中国元のみが対応。また、高額紙幣のみ購入可能なので注意が必要。成田空港の玄関口ということもあって、京成の株主優待券が人気。",
-      "en": ""
+      "en": "An unstaffed Access Ticket shop on the ground floor along the main road, below McDonald's. Foreign currency is sold from a vending machine: US dollars, euros, Korean won and Chinese yuan only, and only in large-denomination notes. This machine sells foreign currency and does not buy it, so you cannot change foreign cash into yen here. As Nippori is the gateway to Narita Airport, Keisei shareholder discount tickets are popular."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -1322,7 +1378,7 @@
     "area_id": "asakusa",
     "address": {
       "ja": "〒111-0032 東京都台東区浅草１丁目３５−３５番地８ 岡ビル ２F",
-      "en": ""
+      "en": "Oka Bldg. 2F, 1-35-8 Asakusa, Taito-ku, Tokyo 111-0032"
     },
     "location": {
       "lat": 35.712629,
@@ -1332,7 +1388,9 @@
       {
         "station": "浅草",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Asakusa",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1364,7 +1422,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "日曜日・祝日",
-        "en": "Sunday, Public holiday"
+        "en": "Closed Sun & holidays"
       }
     },
     "currencies": [],
@@ -1382,21 +1440,24 @@
     "photos": [
       {
         "file": "images/stores/shinwa-exchange-asakusa-1.webp",
-        "alt": "浅草雷門から東に200mほど進んだ場所にある新和エクスチェンジ浅草店。店舗は2階にあるので階段を使って上がっていきます。"
+        "alt": "浅草雷門から東に200mほど進んだ場所にある新和エクスチェンジ浅草店。店舗は2階にあるので階段を使って上がっていきます。",
+        "alt_en": "Shinwa Exchange Asakusa, about 200 m east of Kaminarimon Gate. The shop is on the 2nd floor, up the stairs."
       },
       {
         "file": "images/stores/shinwa-exchange-asakusa-2.webp",
-        "alt": "シャッターが閉まりかかっていることもありますが、安全な店舗です。"
+        "alt": "シャッターが閉まりかかっていることもありますが、安全な店舗です。",
+        "alt_en": "The shutter is sometimes half-closed, but the shop is safe."
       },
       {
         "file": "images/stores/shinwa-exchange-asakusa-3.webp",
-        "alt": "レートはQRコードを読み込んで確認できます。手数料も安く、おすすめな店舗です。"
+        "alt": "レートはQRコードを読み込んで確認できます。手数料も安く、おすすめな店舗です。",
+        "alt_en": "Scan the QR code to check the rates. Low fees — a recommended shop."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "外貨購入・外貨売却のレートが非常に良い店舗です。営業日は変更の可能性があるため注意が必要です。実際に筆者が訪れた際にも臨時でお休みの場合がありました。レートは浅草地区では非常によく、大きな通りに面しておりアクセスが良いのも特徴です。",
-      "en": ""
+      "en": "Excellent rates both for buying foreign currency and for changing it into yen — among the best in Asakusa. Opening days may change: when we visited, it was unexpectedly closed. It faces a main street and is easy to reach."
     },
     "status": "open",
     "verified_at": "2026-12-03"
@@ -1411,7 +1472,7 @@
     "area_id": "asakusa",
     "address": {
       "ja": "〒111-0033\n東京都台東区花川戸1丁目3-3",
-      "en": ""
+      "en": "1-3-3 Hanakawado, Taito-ku, Tokyo 111-0033"
     },
     "location": {
       "lat": 35.711881,
@@ -1421,7 +1482,9 @@
       {
         "station": "浅草",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Asakusa",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1459,7 +1522,7 @@
       ],
       "closed_note": {
         "ja": "営業日、定休日共に不明。",
-        "en": ""
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -1478,7 +1541,7 @@
     "blog_url": null,
     "comment": {
       "ja": "営業しているか不明。",
-      "en": ""
+      "en": "It is unclear whether this shop is currently open."
     },
     "status": "unknown",
     "verified_at": "2026-11-27"
@@ -1493,7 +1556,7 @@
     "area_id": "tokyo-station",
     "address": {
       "ja": "東京都千代田区丸の内1-4-5 三菱UFJ信託銀行本店ビル1階",
-      "en": ""
+      "en": "Mitsubishi UFJ Trust and Banking Head Office Bldg. 1F, 1-4-5 Marunouchi, Chiyoda-ku, Tokyo"
     },
     "location": {
       "lat": 35.68386,
@@ -1503,7 +1566,9 @@
       {
         "station": "東京",
         "exit": "丸の内北口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Tokyo",
+        "exit_en": "Marunouchi North Exit"
       }
     ],
     "hours": {
@@ -1551,7 +1616,7 @@
     "blog_url": null,
     "comment": {
       "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": ""
+      "en": "Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -1566,7 +1631,7 @@
     "area_id": "ginza-yurakucho",
     "address": {
       "ja": "東京都中央区銀座3-6-1 松屋銀座8階",
-      "en": ""
+      "en": "Matsuya Ginza 8F, 3-6-1 Ginza, Chuo-ku, Tokyo"
     },
     "location": {
       "lat": 35.672121,
@@ -1576,12 +1641,16 @@
       {
         "station": "銀座",
         "exit": "A12",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ginza",
+        "exit_en": "A12"
       },
       {
         "station": "銀座一丁目",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ginza-itchome",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1638,7 +1707,7 @@
     "blog_url": null,
     "comment": {
       "ja": "土日祝は外貨の購入・売却とも1人100万円相当額未満まで。閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": ""
+      "en": "On weekends and holidays, exchanges are limited to less than the equivalent of 1 million yen per person, whether buying or selling. Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -1653,7 +1722,7 @@
     "area_id": "ginza-yurakucho",
     "address": {
       "ja": "東京都千代田区有楽町2-10-1 東京交通会館2階",
-      "en": ""
+      "en": "Tokyo Kotsu Kaikan 2F, 2-10-1 Yurakucho, Chiyoda-ku, Tokyo"
     },
     "location": {
       "lat": 35.674981,
@@ -1663,12 +1732,16 @@
       {
         "station": "有楽町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Yurakucho",
+        "exit_en": ""
       },
       {
         "station": "銀座",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ginza",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1716,7 +1789,7 @@
     "blog_url": null,
     "comment": {
       "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": ""
+      "en": "Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -1731,7 +1804,7 @@
     "area_id": "shibuya",
     "address": {
       "ja": "東京都渋谷区道玄坂2-3-2 第1大外ビル7階",
-      "en": ""
+      "en": "Daiichi Ohsoto Bldg. 7F, 2-3-2 Dogenzaka, Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.659155,
@@ -1741,7 +1814,9 @@
       {
         "station": "渋谷",
         "exit": "A5",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shibuya",
+        "exit_en": "A5"
       }
     ],
     "hours": {
@@ -1789,7 +1864,7 @@
     "blog_url": null,
     "comment": {
       "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": ""
+      "en": "Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -1804,7 +1879,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区西新宿1-8-1 新宿ビルディング地下2階",
-      "en": ""
+      "en": "Shinjuku Building B2F, 1-8-1 Nishi-shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.690856,
@@ -1814,12 +1889,16 @@
       {
         "station": "新宿",
         "exit": "西口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": "West Exit"
       },
       {
         "station": "都庁前",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Tochomae",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -1867,7 +1946,7 @@
     "blog_url": null,
     "comment": {
       "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": ""
+      "en": "Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -1882,7 +1961,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "東京都台東区上野6-15-1 上野マルイ6階",
-      "en": ""
+      "en": "Ueno Marui 6F, 6-15-1 Ueno, Taito-ku, Tokyo"
     },
     "location": {
       "lat": 35.711083,
@@ -1892,7 +1971,9 @@
       {
         "station": "上野",
         "exit": "5a",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno",
+        "exit_en": "5a"
       }
     ],
     "hours": {
@@ -1949,7 +2030,7 @@
     "blog_url": null,
     "comment": {
       "ja": "土日祝は外貨の購入・売却とも1人100万円相当額未満まで。閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": ""
+      "en": "On weekends and holidays, exchanges are limited to less than the equivalent of 1 million yen per person, whether buying or selling. Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -1964,7 +2045,7 @@
     "area_id": "ginza-yurakucho",
     "address": {
       "ja": "東京都港区新橋1-16-4 りそな銀行内1階ATMコーナー横",
-      "en": ""
+      "en": "Inside Resona Bank 1F (next to the ATM corner), 1-16-4 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.668106,
@@ -1973,13 +2054,17 @@
     "nearest": [
       {
         "station": "新橋",
-        "exit": 7,
-        "walk_min": null
+        "exit": "7",
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "7"
       },
       {
         "station": "内幸町",
         "exit": "A2",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": "A2"
       }
     ],
     "hours": {
@@ -2026,13 +2111,14 @@
     "photos": [
       {
         "file": "images/stores/travelex-shimbashi-1.webp",
-        "alt": "トラベレックス新橋店は、りそな銀行1階の中にテナントがあります。専用の窓口があるため安心して両替できます。"
+        "alt": "トラベレックス新橋店は、りそな銀行1階の中にテナントがあります。専用の窓口があるため安心して両替できます。",
+        "alt_en": "Travelex Shimbashi is a counter inside Resona Bank on the 1st floor. It has its own dedicated window."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "りそな銀行内。りそなグループのキャッシュカード提示で割引レート。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。レートの表示が、外貨購入の方向のみで、外貨売却のレートは示されないので注意が必要。",
-      "en": ""
+      "en": "Inside Resona Bank. Discounted rates when you show a Resona Group cash card. LINE friends get a discount on the counter rate (not valid when paying by credit card). Only rates for buying foreign currency are posted; rates for changing foreign currency into yen are not shown."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2047,7 +2133,7 @@
     "area_id": "asakusa",
     "address": {
       "ja": "東京都台東区雷門2-18-9 浅草文化観光センター1階",
-      "en": ""
+      "en": "Asakusa Culture Tourist Information Center 1F, 2-18-9 Kaminarimon, Taito-ku, Tokyo"
     },
     "location": {
       "lat": 35.710653,
@@ -2057,7 +2143,9 @@
       {
         "station": "浅草",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Asakusa",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -2113,21 +2201,24 @@
     "photos": [
       {
         "file": "images/stores/travelex-asakusa-1.webp",
-        "alt": "トラベレックス浅草店は浅草文化観光センターの1階にあります。お店は店舗の奥まったところにあるので注意が必要です。"
+        "alt": "トラベレックス浅草店は浅草文化観光センターの1階にあります。お店は店舗の奥まったところにあるので注意が必要です。",
+        "alt_en": "Travelex Asakusa is on the 1st floor of the Asakusa Culture Tourist Information Center, tucked away at the back."
       },
       {
         "file": "images/stores/travelex-asakusa-2.webp",
-        "alt": "こちらの大通りではない方の入り口の方が便利です。"
+        "alt": "こちらの大通りではない方の入り口の方が便利です。",
+        "alt_en": "The side entrance (not the one on the main street) is more convenient."
       },
       {
         "file": "images/stores/travelex-asakusa-3.webp",
-        "alt": "トラベレックス浅草店が入る浅草文化観光センターの外装。"
+        "alt": "トラベレックス浅草店が入る浅草文化観光センターの外装。",
+        "alt_en": "Exterior of the Asakusa Culture Tourist Information Center, which houses Travelex Asakusa."
       }
     ],
     "blog_url": null,
     "comment": {
-      "ja": "浅草文化観光センター内の1階にあり、雷門など浅草の主要観光地から最もアクセスの良い両替所です。浅草の他の店舗と比較すると、レートが非常に悪いのでおすすめできません。美南アランドや中東の紙幣を扱っているのは強みです。なお、店舗の撮影は禁止でした。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）があります。",
-      "en": ""
+      "ja": "浅草文化観光センター内の1階にあり、雷門など浅草の主要観光地から最もアクセスの良い両替所です。浅草の他の店舗と比較すると、レートが非常に悪いのでおすすめできません。南アランドや中東の紙幣を扱っているのは強みです。なお、店舗の撮影は禁止でした。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）があります。",
+      "en": "On the ground floor of the Asakusa Culture Tourist Information Center — the most convenient exchange counter for Kaminarimon and Asakusa's main sights. However, its rates are much worse than other shops in Asakusa, so we don't recommend it. A plus is that it handles South African rand and Middle Eastern currencies. Photography in the shop was not allowed. LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2142,7 +2233,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "東京都台東区上野公園1-60 京成上野駅構内",
-      "en": ""
+      "en": "Inside Keisei Ueno Station, 1-60 Uenokoen, Taito-ku, Tokyo"
     },
     "location": {
       "lat": 35.71112,
@@ -2152,12 +2243,16 @@
       {
         "station": "京成上野",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Keisei Ueno",
+        "exit_en": ""
       },
       {
         "station": "上野",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -2214,7 +2309,7 @@
     "blog_url": null,
     "comment": {
       "ja": "京成上野駅構内。朝7時から営業。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": ""
+      "en": "Inside Keisei Ueno Station. Opens at 7 a.m. LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2229,7 +2324,7 @@
     "area_id": "akihabara",
     "address": {
       "ja": "東京都千代田区神田花岡町1-1 ヨドバシAkiba1階",
-      "en": ""
+      "en": "Yodobashi Akiba 1F, 1-1 Kanda Hanaokacho, Chiyoda-ku, Tokyo"
     },
     "location": {
       "lat": 35.699078,
@@ -2239,7 +2334,9 @@
       {
         "station": "秋葉原",
         "exit": "A3",
-        "walk_min": 1
+        "walk_min": 1,
+        "station_en": "Akihabara",
+        "exit_en": "A3"
       }
     ],
     "hours": {
@@ -2296,7 +2393,7 @@
     "blog_url": null,
     "comment": {
       "ja": "りそなグループのキャッシュカード提示で割引レート。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": ""
+      "en": "Discounted rates when you show a Resona Group cash card. LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2311,7 +2408,7 @@
     "area_id": "tokyo-station",
     "address": {
       "ja": "東京都千代田区丸の内1-9-1 JR東京駅丸の内北口 JR EAST Travel Service Center内",
-      "en": ""
+      "en": "JR EAST Travel Service Center, JR Tokyo Station Marunouchi North Exit, 1-9-1 Marunouchi, Chiyoda-ku, Tokyo"
     },
     "location": {
       "lat": 35.682402,
@@ -2321,7 +2418,9 @@
       {
         "station": "東京",
         "exit": "丸の内北口",
-        "walk_min": 1
+        "walk_min": 1,
+        "station_en": "Tokyo",
+        "exit_en": "Marunouchi North Exit"
       }
     ],
     "hours": {
@@ -2378,7 +2477,7 @@
     "blog_url": null,
     "comment": {
       "ja": "LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": ""
+      "en": "LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2393,7 +2492,7 @@
     "area_id": "tokyo-station",
     "address": {
       "ja": "東京都中央区八重洲2-1 八重洲地下街中4号",
-      "en": ""
+      "en": "Yaesu Underground Mall (Yaechika) Naka 4-go, 2-1 Yaesu, Chuo-ku, Tokyo"
     },
     "location": {
       "lat": 35.679728,
@@ -2403,7 +2502,9 @@
       {
         "station": "東京",
         "exit": "八重洲中央口",
-        "walk_min": 2
+        "walk_min": 2,
+        "station_en": "Tokyo",
+        "exit_en": "Yaesu Central Exit"
       }
     ],
     "hours": {
@@ -2460,7 +2561,7 @@
     "blog_url": null,
     "comment": {
       "ja": "八重洲地下街（ヤエチカ）内。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": ""
+      "en": "In the Yaesu Underground Mall (Yaechika). LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2475,7 +2576,7 @@
     "area_id": "ikebukuro",
     "address": {
       "ja": "東京都豊島区西池袋1-21-3 リビック大野ビル1階",
-      "en": ""
+      "en": "Rivic Ohno Bldg. 1F, 1-21-3 Nishi-ikebukuro, Toshima-ku, Tokyo"
     },
     "location": {
       "lat": 35.731681,
@@ -2485,7 +2586,9 @@
       {
         "station": "池袋",
         "exit": "西口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ikebukuro",
+        "exit_en": "West Exit"
       }
     ],
     "hours": {
@@ -2542,7 +2645,7 @@
     "blog_url": null,
     "comment": {
       "ja": "LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": ""
+      "en": "LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2557,7 +2660,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区西新宿1-1-4 京王線新宿駅西口改札横",
-      "en": ""
+      "en": "Next to the Keio Line West Gate, Shinjuku Station, 1-1-4 Nishi-shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.690591,
@@ -2567,7 +2670,9 @@
       {
         "station": "新宿",
         "exit": "京王線西口改札",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": "Keio Line West Gate"
       }
     ],
     "hours": {
@@ -2624,7 +2729,7 @@
     "blog_url": null,
     "comment": {
       "ja": "LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": ""
+      "en": "LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2639,7 +2744,7 @@
     "area_id": "shibuya",
     "address": {
       "ja": "東京都渋谷区道玄坂1-12-3 渋谷マークシティ イースト2階",
-      "en": ""
+      "en": "Shibuya Mark City East 2F, 1-12-3 Dogenzaka, Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.658641,
@@ -2649,7 +2754,9 @@
       {
         "station": "渋谷",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shibuya",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -2702,11 +2809,17 @@
     "google_rating": 4.6,
     "google_maps_url": "https://maps.app.goo.gl/KmmpHAxnYXcu5cjh9",
     "official_url": "https://www.travelex.co.jp/stores/shibuya-mark-city/6075",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/travelex-shibuya-1.webp",
+        "alt": "トラベレックス渋谷店の外観。場所柄外国人観光客の利用が多いです。京王井の頭線渋谷駅のあるマークシティの中に入っています。",
+        "alt_en": "Exterior of Travelex Shibuya, inside Mark City where the Keio Inokashira Line's Shibuya Station is. Many overseas visitors use it."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "平日・土曜は21時まで営業。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": ""
+      "ja": "京王井の頭線の渋谷駅から歩いて1分ほどの場所にあります。場所柄外国人観光客の利用が多いですが、渋谷の多店舗と比較すると、レートが尋常でないほど悪いのが特徴です。平日・土曜は21時まで営業。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": "About a 1-minute walk from the Keio Inokashira Line platform at Shibuya Station. Popular with overseas visitors because of its location, but its rates are far worse than other shops in Shibuya. Open until 9 p.m. on weekdays and Saturdays. LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2721,7 +2834,7 @@
     "area_id": "ikebukuro",
     "address": {
       "ja": "東京都豊島区南池袋1-28-2 JR池袋駅構内",
-      "en": ""
+      "en": "Inside JR Ikebukuro Station, 1-28-2 Minami-ikebukuro, Toshima-ku, Tokyo"
     },
     "location": {
       "lat": 35.729963,
@@ -2731,7 +2844,9 @@
       {
         "station": "池袋",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ikebukuro",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -2788,7 +2903,7 @@
     "blog_url": null,
     "comment": {
       "ja": "トラベレックスが業務委託を受けて運営。クレジットカード不可。",
-      "en": ""
+      "en": "Operated by Travelex on behalf of VIEW CARD. Credit cards not accepted."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2803,7 +2918,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都渋谷区千駄ヶ谷5-24-55 JR新宿駅新南改札横 JR EAST Travel Service Center内",
-      "en": ""
+      "en": "JR EAST Travel Service Center, next to the New South Gate of JR Shinjuku Station, 5-24-55 Sendagaya, Shibuya-ku, Tokyo"
     },
     "location": {
       "lat": 35.688289,
@@ -2813,7 +2928,9 @@
       {
         "station": "新宿",
         "exit": "新南改札",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": "New South Gate"
       }
     ],
     "hours": {
@@ -2870,7 +2987,7 @@
     "blog_url": null,
     "comment": {
       "ja": "トラベレックスが業務委託を受けて運営。クレジットカード不可。",
-      "en": ""
+      "en": "Operated by Travelex on behalf of VIEW CARD. Credit cards not accepted."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2885,7 +3002,7 @@
     "area_id": "shinagawa",
     "address": {
       "ja": "東京都港区高輪3-26-27 JR東日本品川駅構内",
-      "en": ""
+      "en": "Inside JR East Shinagawa Station, 3-26-27 Takanawa, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.628982,
@@ -2895,7 +3012,9 @@
       {
         "station": "品川",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinagawa",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -2952,7 +3071,7 @@
     "blog_url": null,
     "comment": {
       "ja": "トラベレックスが業務委託を受けて運営。クレジットカード不可。",
-      "en": ""
+      "en": "Operated by Travelex on behalf of VIEW CARD. Credit cards not accepted."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2967,7 +3086,7 @@
     "area_id": "ginza-yurakucho",
     "address": {
       "ja": "〒104-0061 東京都中央区銀座4-3-7 銀座 スバルビル 4F",
-      "en": ""
+      "en": "Ginza Subaru Bldg. 4F, 4-3-7 Ginza, Chuo-ku, Tokyo 104-0061"
     },
     "location": {
       "lat": 35.672106,
@@ -2977,12 +3096,16 @@
       {
         "station": "銀座",
         "exit": "B3",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ginza",
+        "exit_en": "B3"
       },
       {
         "station": "有楽町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Yurakucho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3039,7 +3162,7 @@
     "blog_url": null,
     "comment": {
       "ja": "外貨購入のレートが良い。",
-      "en": ""
+      "en": "Good rates for buying foreign currency with yen."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3054,7 +3177,7 @@
     "area_id": "harajuku",
     "address": {
       "ja": "〒150-0001 東京都渋谷区神宮前１丁目１４−２４ 原宿第5寿和ビル 5F",
-      "en": ""
+      "en": "Harajuku Daigo Juwa Bldg. 5F, 1-14-24 Jingumae, Shibuya-ku, Tokyo 150-0001"
     },
     "location": {
       "lat": 35.669812,
@@ -3064,12 +3187,16 @@
       {
         "station": "原宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Harajuku",
+        "exit_en": ""
       },
       {
         "station": "明治神宮前",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Meiji-jingumae",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3126,7 +3253,7 @@
     "blog_url": null,
     "comment": {
       "ja": "外貨購入のレートが良い。",
-      "en": ""
+      "en": "Good rates for buying foreign currency with yen."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3141,7 +3268,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区西新宿1-2-12",
-      "en": ""
+      "en": "1-2-12 Nishi-shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.693272,
@@ -3151,12 +3278,16 @@
       {
         "station": "新宿西口",
         "exit": "D3",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku-nishiguchi",
+        "exit_en": "D3"
       },
       {
         "station": "新宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3191,7 +3322,7 @@
       ],
       "closed_note": {
         "ja": "日曜日は臨時休業",
-        "en": ""
+        "en": "Sometimes closed on Sundays"
       }
     },
     "currencies": [],
@@ -3210,7 +3341,7 @@
     "blog_url": null,
     "comment": {
       "ja": "事前予約可能。外貨購入の場合、最低購入単位あり。",
-      "en": ""
+      "en": "Advance reservations are possible. There is a minimum purchase amount when buying foreign currency."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3225,7 +3356,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区新宿3-24-8",
-      "en": ""
+      "en": "3-24-8 Shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.692943,
@@ -3235,12 +3366,16 @@
       {
         "station": "新宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": ""
       },
       {
         "station": "新宿三丁目",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku-sanchome",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3326,7 +3461,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": "unknown"
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -3360,7 +3495,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区西新宿1-2-13",
-      "en": ""
+      "en": "1-2-13 Nishi-shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.693298,
@@ -3370,12 +3505,16 @@
       {
         "station": "新宿西口",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku-nishiguchi",
+        "exit_en": ""
       },
       {
         "station": "新宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3413,7 +3552,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": "unknown"
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -3447,7 +3586,7 @@
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2-16-1 ニュー新橋ビル133号室",
-      "en": ""
+      "en": "New Shimbashi Bldg. Room 133, 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.66625,
@@ -3457,12 +3596,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3500,7 +3643,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": "unknown"
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -3518,21 +3661,24 @@
     "photos": [
       {
         "file": "images/stores/access-ticket-shinbashi-1.webp",
-        "alt": "ニュー新橋ビル入ってすぐにあるアクセスチケット。多くの人でにぎわっています。"
+        "alt": "ニュー新橋ビル入ってすぐにあるアクセスチケット。多くの人でにぎわっています。",
+        "alt_en": "Access Ticket, right inside the New Shimbashi Building entrance. Always busy."
       },
       {
         "file": "images/stores/access-ticket-shinbashi-2.webp",
-        "alt": "店の左には自動販売機もある (外貨の取り扱いはしていない)"
+        "alt": "店の左には自動販売機もある (外貨の取り扱いはしていない)",
+        "alt_en": "The vending machine to the left of the shop does not handle foreign currency."
       },
       {
         "file": "images/stores/access-ticket-shinbashi-3.webp",
-        "alt": "アクセスチケット新橋店が入るニュー新橋ビル"
+        "alt": "アクセスチケット新橋店が入るニュー新橋ビル",
+        "alt_en": "New Shimbashi Building, home to Access Ticket Shimbashi."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "日本最大級の金券ショップ「アクセスチケット」の新橋店です。ビルの入り口すぐのところに店舗があるので、非常に活気があります。外貨購入のレートが非常によく、筆者は何度もお世話になっています。12:00~13:00や17:00~18:00は混雑するので、待ち時間が発生する場合があります。外貨は売り切れになることがあるので、歩いて1分ほどのアクセスチケットニュー新橋ビル店も併せて利用すると良いでしょう。紙幣のきれいさや、額面は指定できないのには注意です。「買取」と「購入」の2つの窓口があるのも特徴的です。外貨を購入する場合は「購入」、外貨を日本円に変える場合は、「買取( We Buy)」の列に並びます。",
-      "en": ""
+      "en": "The Shimbashi branch of Access Ticket, one of Japan's largest discount ticket shop chains. It's right at the building entrance and always busy. Excellent rates for buying foreign currency — we've used it many times. Expect waits at 12:00–13:00 and 17:00–18:00. Currencies sometimes sell out, so try the Access Ticket New Shimbashi branch a 1-minute walk away as well. You can't choose note condition or denominations. There are two counters: queue at 購入 (purchase) to buy foreign currency, and at 買取 (We Buy) to change foreign currency into yen."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3547,7 +3693,7 @@
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2-16-1 ニュー新橋ビル131-5号室",
-      "en": ""
+      "en": "New Shimbashi Bldg. Room 131-5, 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.666412,
@@ -3557,12 +3703,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3591,7 +3741,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "土日",
-        "en": ""
+        "en": "Closed Sat & Sun"
       }
     },
     "currencies": [],
@@ -3609,13 +3759,14 @@
     "photos": [
       {
         "file": "images/stores/access-ticket-new-shinbashi-1.webp",
-        "alt": "ニュー新橋ビル内にはアクセスチケットが2店舗。こちらの店舗は奥まったところにあるので規模は小さめで比較的穏やか。"
+        "alt": "ニュー新橋ビル内にはアクセスチケットが2店舗。こちらの店舗は奥まったところにあるので規模は小さめで比較的穏やか。",
+        "alt_en": "One of two Access Ticket shops in the New Shimbashi Building. Tucked further inside, it's smaller and calmer."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "ニュー新橋ビルにはいるアクセスチケットの2つめの店舗です。土日がお休みになるので、歩いて1分ほどのアクセスチケット新橋店も併せて利用すると良いでしょう。外貨購入のレートが非常によく、筆者は何度もお世話になっています。",
-      "en": ""
+      "en": "The second Access Ticket shop in the New Shimbashi Building. It's closed on weekends, so use the Access Ticket Shimbashi branch a 1-minute walk away too. Excellent rates for buying foreign currency — we've used it many times."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3630,7 +3781,7 @@
     "area_id": "akihabara",
     "address": {
       "ja": "〒101-0021 東京都千代田区外神田1-15-8",
-      "en": ""
+      "en": "1-15-8 Sotokanda, Chiyoda-ku, Tokyo 101-0021"
     },
     "location": {
       "lat": 35.698089,
@@ -3640,12 +3791,16 @@
       {
         "station": "秋葉原",
         "exit": "電気街口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Akihabara",
+        "exit_en": "Electric Town Exit"
       },
       {
         "station": "岩本町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Iwamotocho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3683,7 +3838,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": "unknown"
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -3717,7 +3872,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "〒160-0023 東京都\n新宿区西新宿1丁目2-11",
-      "en": ""
+      "en": "1-2-11 Nishi-shinjuku, Shinjuku-ku, Tokyo 160-0023"
     },
     "location": {
       "lat": 35.693121,
@@ -3727,12 +3882,16 @@
       {
         "station": "新宿西口",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku-nishiguchi",
+        "exit_en": ""
       },
       {
         "station": "新宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3767,7 +3926,7 @@
       ],
       "closed_note": {
         "ja": "日曜日",
-        "en": "Sunday"
+        "en": "Closed Sundays"
       }
     },
     "currencies": [],
@@ -3786,7 +3945,7 @@
     "blog_url": null,
     "comment": {
       "ja": "かわいい外観で親しみやすいのが特徴で、外国人観光客にも多く利用されています。サービスの質は高く、手数料を多く取られたり、急激にレートが変わったりすることが少なく、安心して利用できる店舗です。外貨の交換量の相談などにも乗ってくれ、接客も良かったです。",
-      "en": ""
+      "en": "Its cute storefront makes it approachable, and it's popular with overseas visitors. Service is high quality: hidden fees and sudden rate changes are rare, so you can exchange with confidence. Staff will also advise you on how much to exchange, and they were friendly."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3801,7 +3960,7 @@
     "area_id": "ningyocho-kayabacho",
     "address": {
       "ja": "東京都中央区日本橋人形町2-1-4 水天宮ミサワビル1F",
-      "en": ""
+      "en": "Suitengu Misawa Bldg. 1F, 2-1-4 Nihonbashi Ningyocho, Chuo-ku, Tokyo"
     },
     "location": {
       "lat": 35.684355,
@@ -3811,12 +3970,16 @@
       {
         "station": "人形町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ningyocho",
+        "exit_en": ""
       },
       {
         "station": "水天宮前",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Suitengumae",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3845,7 +4008,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "土日祝日",
-        "en": ""
+        "en": "Closed Sat, Sun & holidays"
       }
     },
     "currencies": [],
@@ -3879,7 +4042,7 @@
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2-16-1ニュー新橋ビル1F（130）",
-      "en": ""
+      "en": "New Shimbashi Bldg. 1F (No. 130), 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.666243,
@@ -3889,12 +4052,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -3926,7 +4093,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "日曜日・祝日",
-        "en": ""
+        "en": "Closed Sun & holidays"
       }
     },
     "currencies": [],
@@ -3944,17 +4111,19 @@
     "photos": [
       {
         "file": "images/stores/marutoku-ticket-shinbashi-1.webp",
-        "alt": "壁が緑色なのが特徴の「マルトクチケット」"
+        "alt": "壁が緑色なのが特徴の「マルトクチケット」",
+        "alt_en": "Marutoku Ticket, recognizable by its green walls."
       },
       {
         "file": "images/stores/marutoku-ticket-shinbashi-2.webp",
-        "alt": "緑と赤、白のロゴが目印"
+        "alt": "緑と赤、白のロゴが目印",
+        "alt_en": "Look for the green, red and white logo."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "緑色に丸いアイコンが特徴的な店舗です。都内に3店舗ある「マルトクチケット」の本店です。外貨を売却するレートが多店舗よりも良く、特に中国元や台湾ドルのレートの良さは抜群です。窓口の数が少ないので混雑には注意が必要。比較的静かで落ち着いている店舗。",
-      "en": ""
+      "en": "Look for the green shop with the round logo — the main branch of Marutoku Ticket, which has three shops in Tokyo. Its rates for changing foreign currency into yen beat other shops, especially for Chinese yuan and Taiwan dollars. There are only a few counters, so watch out for crowds. Relatively quiet and calm."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3969,7 +4138,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区西新宿1-2-10",
-      "en": ""
+      "en": "1-2-10 Nishi-shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.69296,
@@ -3979,12 +4148,16 @@
       {
         "station": "新宿西口",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku-nishiguchi",
+        "exit_en": ""
       },
       {
         "station": "新宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4051,12 +4224,12 @@
     "chain_id": "kounan-ticket",
     "name": {
       "ja": "甲南チケットニュー新橋ビル店",
-      "en": "Kounan Ticket New Shinbashi Builing"
+      "en": "Kounan Ticket New Shinbashi Building"
     },
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2丁目16番1号 ニュー新橋ビル146号室",
-      "en": ""
+      "en": "New Shimbashi Bldg. Room 146, 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.666282,
@@ -4066,12 +4239,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4103,7 +4280,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "日曜日・祝日",
-        "en": ""
+        "en": "Closed Sun & holidays"
       }
     },
     "currencies": [],
@@ -4121,17 +4298,19 @@
     "photos": [
       {
         "file": "images/stores/kounan-ticket-new-shinbashi-building-1.webp",
-        "alt": "黄色い文字が特徴的な甲南チケット。混雑時には窓口を増やして対応してくださります。"
+        "alt": "黄色い文字が特徴的な甲南チケット。混雑時には窓口を増やして対応してくださります。",
+        "alt_en": "Kounan Ticket, with its distinctive yellow lettering. More counters open when it's busy."
       },
       {
         "file": "images/stores/kounan-ticket-new-shinbashi-building-2.webp",
-        "alt": "窓口の横にある自動販売機。外貨の取り扱いはない。"
+        "alt": "窓口の横にある自動販売機。外貨の取り扱いはない。",
+        "alt_en": "The vending machine next to the counter does not handle foreign currency."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "甲南チケットは関西を中心に展開する金券ショップです。黄色い看板に黒い文字が特徴的。混雑時には窓口を増やして対応してくださるのでありがたいです。通貨が売り切れの場合は、両替レート表に「Sold Out」と明記してくれるので、一目でわかります。筆者は甲南チケットの窓口の横にある自動販売機をよく利用しています。",
-      "en": ""
+      "en": "Kounan Ticket is a discount ticket shop chain based mainly in the Kansai region, recognizable by its yellow sign with black letters. More counters open when it's busy. When a currency is out of stock, the rate board clearly shows 'Sold Out', so you can tell at a glance. We often use the vending machine next to the counter."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -4146,7 +4325,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区西新宿1-2-13",
-      "en": ""
+      "en": "1-2-13 Nishi-shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.693353,
@@ -4156,12 +4335,16 @@
       {
         "station": "新宿西口",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku-nishiguchi",
+        "exit_en": ""
       },
       {
         "station": "新宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4218,7 +4401,7 @@
     "blog_url": null,
     "comment": {
       "ja": "外貨購入・売却専用の窓口あり。",
-      "en": ""
+      "en": "Has a dedicated counter for buying and selling foreign currency."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -4233,7 +4416,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "〒１１０-０００５ 東京都台東区上野４−１−１０",
-      "en": ""
+      "en": "4-1-10 Ueno, Taito-ku, Tokyo 110-0005"
     },
     "location": {
       "lat": 35.708193,
@@ -4243,12 +4426,16 @@
       {
         "station": "御徒町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Okachimachi",
+        "exit_en": ""
       },
       {
         "station": "上野",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4286,7 +4473,7 @@
       ],
       "closed_note": {
         "ja": "年末年始",
-        "en": ""
+        "en": "Closed during New Year holidays"
       }
     },
     "currencies": [],
@@ -4320,7 +4507,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "東京都台東区上野３−２８−９",
-      "en": ""
+      "en": "3-28-9 Ueno, Taito-ku, Tokyo"
     },
     "location": {
       "lat": 35.7077353977616,
@@ -4330,12 +4517,16 @@
       {
         "station": "御徒町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Okachimachi",
+        "exit_en": ""
       },
       {
         "station": "上野",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4373,7 +4564,7 @@
       ],
       "closed_note": {
         "ja": "年末年始",
-        "en": ""
+        "en": "Closed during New Year holidays"
       }
     },
     "currencies": [],
@@ -4392,7 +4583,7 @@
     "blog_url": null,
     "comment": {
       "ja": "閉鎖されている可能性あり。",
-      "en": ""
+      "en": "This shop may have closed."
     },
     "status": "unknown",
     "verified_at": "2026-11-29"
@@ -4407,7 +4598,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区西新宿１−２−１３",
-      "en": ""
+      "en": "1-2-13 Nishi-shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.693302,
@@ -4417,12 +4608,16 @@
       {
         "station": "新宿西口",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku-nishiguchi",
+        "exit_en": ""
       },
       {
         "station": "新宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4460,7 +4655,7 @@
       ],
       "closed_note": {
         "ja": "年末年始",
-        "en": ""
+        "en": "Closed during New Year holidays"
       }
     },
     "currencies": [],
@@ -4494,7 +4689,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区西新宿7-1-2",
-      "en": ""
+      "en": "7-1-2 Nishi-shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.693874,
@@ -4504,12 +4699,16 @@
       {
         "station": "新宿西口",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku-nishiguchi",
+        "exit_en": ""
       },
       {
         "station": "西武新宿",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Seibu-Shinjuku",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4547,7 +4746,7 @@
       ],
       "closed_note": {
         "ja": "年末年始",
-        "en": ""
+        "en": "Closed during New Year holidays"
       }
     },
     "currencies": [],
@@ -4566,7 +4765,7 @@
     "blog_url": null,
     "comment": {
       "ja": "日本円から外貨購入のレートが非常に良い。",
-      "en": ""
+      "en": "Excellent rates for buying foreign currency with yen."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -4576,12 +4775,12 @@
     "chain_id": "dollar-ranger",
     "name": {
       "ja": "ドルレンジャー トフロム八重洲店",
-      "en": "Dollar Ranger Tofuromu Yaesu"
+      "en": "Dollar Ranger TOFROM YAESU"
     },
     "area_id": "tokyo-station",
     "address": {
       "ja": "東京都中央区八重洲一丁目9番1号 / 6番1号",
-      "en": ""
+      "en": "TOFROM YAESU, 1-9-1 / 1-6-1 Yaesu, Chuo-ku, Tokyo"
     },
     "location": {
       "lat": 35.681074,
@@ -4591,12 +4790,16 @@
       {
         "station": "東京",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Tokyo",
+        "exit_en": ""
       },
       {
         "station": "日本橋",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Nihombashi",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4655,7 +4858,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "土曜祝日",
-        "en": ""
+        "en": "Closed Sat & holidays"
       }
     },
     "currencies": [],
@@ -4689,7 +4892,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区新宿4-2-9",
-      "en": ""
+      "en": "4-2-9 Shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.689364,
@@ -4699,7 +4902,9 @@
       {
         "station": "新宿",
         "exit": "南口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": "South Exit"
       }
     ],
     "hours": {
@@ -4756,7 +4961,7 @@
     "blog_url": null,
     "comment": {
       "ja": "各店舗独自のレート（他店の条件は適用不可）。本店。近隣（新宿・西新宿・代々木周辺）は無料デリバリーあり。外貨両替の取扱いは要確認。",
-      "en": ""
+      "en": "Each branch sets its own rates (other branches' offers don't apply). This is the main store. Free delivery nearby (Shinjuku, Nishi-shinjuku, Yoyogi). Whether it currently handles currency exchange needs to be confirmed."
     },
     "status": "unknown",
     "verified_at": "2026-11-29"
@@ -4771,7 +4976,7 @@
     "area_id": "shinjuku",
     "address": {
       "ja": "東京都新宿区新宿3-36-12",
-      "en": ""
+      "en": "3-36-12 Shinjuku, Shinjuku-ku, Tokyo"
     },
     "location": {
       "lat": 35.690646,
@@ -4781,7 +4986,9 @@
       {
         "station": "新宿",
         "exit": "東口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shinjuku",
+        "exit_en": "East Exit"
       }
     ],
     "hours": {
@@ -4838,7 +5045,7 @@
     "blog_url": null,
     "comment": {
       "ja": "各店舗独自のレート（他店の条件は適用不可）。外貨両替の取扱いは要確認。",
-      "en": ""
+      "en": "Each branch sets its own rates (other branches' offers don't apply). Whether it currently handles currency exchange needs to be confirmed."
     },
     "status": "unknown",
     "verified_at": "2026-11-29"
@@ -4853,7 +5060,7 @@
     "area_id": "ueno-okachimachi",
     "address": {
       "ja": "東京都台東区上野4-9-5 早田ビル",
-      "en": ""
+      "en": "Hayata Bldg., 4-9-5 Ueno, Taito-ku, Tokyo"
     },
     "location": {
       "lat": 35.710006,
@@ -4863,7 +5070,9 @@
       {
         "station": "上野",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ueno",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -4920,7 +5129,7 @@
     "blog_url": null,
     "comment": {
       "ja": "各店舗独自のレート（他店の条件は適用不可）。近隣（上野・東上野・池之端・湯島周辺）は無料デリバリーあり。",
-      "en": ""
+      "en": "Each branch sets its own rates (other branches' offers don't apply). Free delivery nearby (Ueno, Higashi-ueno, Ikenohata, Yushima)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -4935,7 +5144,7 @@
     "area_id": "ikebukuro",
     "address": {
       "ja": "東京都豊島区東池袋1-39-5",
-      "en": ""
+      "en": "1-39-5 Higashi-ikebukuro, Toshima-ku, Tokyo"
     },
     "location": {
       "lat": 35.732193,
@@ -4945,7 +5154,9 @@
       {
         "station": "池袋",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Ikebukuro",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -5002,7 +5213,7 @@
     "blog_url": null,
     "comment": {
       "ja": "各店舗独自のレート（他店の条件は適用不可）。外貨両替の取扱いは要確認。",
-      "en": ""
+      "en": "Each branch sets its own rates (other branches' offers don't apply). Whether it currently handles currency exchange needs to be confirmed."
     },
     "status": "unknown",
     "verified_at": "2026-11-29"
@@ -5017,7 +5228,7 @@
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2丁目16番1号",
-      "en": ""
+      "en": "New Shimbashi Bldg. 1F, 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.666109,
@@ -5027,12 +5238,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -5070,7 +5285,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": ""
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -5088,17 +5303,19 @@
     "photos": [
       {
         "file": "images/stores/ticket-cabin-new-shinbashi-building-1.webp",
-        "alt": "チケットキャビンは奥に長い店舗です。外貨のレートはお店の奥に表示されています。"
+        "alt": "チケットキャビンは奥に長い店舗です。外貨のレートはお店の奥に表示されています。",
+        "alt_en": "TICKET CABIN is a long, narrow shop. Exchange rates are posted at the back."
       },
       {
         "file": "images/stores/ticket-cabin-new-shinbashi-building-2.webp",
-        "alt": "チケットキャビンの入るニュー新橋ビルの外観 店舗は1階"
+        "alt": "チケットキャビンの入るニュー新橋ビルの外観 店舗は1階",
+        "alt_en": "New Shimbashi Building, which houses TICKET CABIN. The shop is on the ground floor."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "奥行きが長いお店で、外貨レートは通路の奥の方に表示されています。チケットキャビンの3号店の方が在庫が良いので、筆者は3号店をメインに利用しています。",
-      "en": ""
+      "en": "A long, narrow shop; the exchange rates are posted toward the back. TICKET CABIN's No. 3 shop usually has better stock, so we mainly use that one."
     },
     "status": "open",
     "verified_at": "2026-12-01"
@@ -5113,7 +5330,7 @@
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2丁目16番1号 ニュー新橋ビル1F 144号",
-      "en": ""
+      "en": "New Shimbashi Bldg. 1F No. 144, 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.666282,
@@ -5123,12 +5340,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -5166,7 +5387,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": ""
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -5184,17 +5405,19 @@
     "photos": [
       {
         "file": "images/stores/ticket-cabin-new-shinbashi-building-3-1.webp",
-        "alt": "レートがお店のディスプレイに大きく表示されており、安心感があります。ディスプレイの左側に窓口があります。"
+        "alt": "レートがお店のディスプレイに大きく表示されており、安心感があります。ディスプレイの左側に窓口があります。",
+        "alt_en": "Rates are shown large on the shop's display, which is reassuring. The counter is to the left of the display."
       },
       {
         "file": "images/stores/ticket-cabin-new-shinbashi-building-3-2.webp",
-        "alt": "紙幣の残高が一目でわかるので安心です。"
+        "alt": "紙幣の残高が一目でわかるので安心です。",
+        "alt_en": "You can see at a glance which notes are in stock."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "スイスフランなどマイナー通貨を多く扱っています。また、どの通貨に在庫があるかを一目でわかるようにウィンドウに展示をしているのも素晴らしいです。「特価」と銘打って、実際のレートよりもお得に特定の紙幣を購入できることもあります。(100ドル札)店員さんの対応も丁寧で、マイナー通貨(タイバーツ、スイスフランなど)で筆者はお世話になりました。",
-      "en": ""
+      "en": "Handles many less common currencies such as Swiss francs and Thai baht. The window display shows which notes are in stock at a glance — a great touch. Sometimes specific notes (e.g. US$100 bills) are sold at special prices better than the usual rate. Staff are polite and helpful."
     },
     "status": "open",
     "verified_at": "2026-12-01"
@@ -5209,7 +5432,7 @@
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2-16-1ニュー新橋ビル137号室",
-      "en": ""
+      "en": "New Shimbashi Bldg. Room 137, 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.666282,
@@ -5219,12 +5442,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -5256,7 +5483,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "日曜日・祝日",
-        "en": "Sunday Pulich holiday"
+        "en": "Closed Sun & holidays"
       }
     },
     "currencies": [],
@@ -5274,17 +5501,19 @@
     "photos": [
       {
         "file": "images/stores/shimbashi-ticket-1.webp",
-        "alt": "新橋チケットの店舗の様子です。JRの新橋駅の駅名標をモチーフにしたかわいいデザインです。"
+        "alt": "新橋チケットの店舗の様子です。JRの新橋駅の駅名標をモチーフにしたかわいいデザインです。",
+        "alt_en": "Shimbashi Ticket's cute storefront, designed after the JR Shimbashi Station name board."
       },
       {
         "file": "images/stores/shimbashi-ticket-2.webp",
-        "alt": "新橋チケットが入るニュー新橋ビル 店舗は1階"
+        "alt": "新橋チケットが入るニュー新橋ビル 店舗は1階",
+        "alt_en": "New Shimbashi Building, which houses Shimbashi Ticket. The shop is on the ground floor."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "JR新橋駅の駅名版がモチーフの看板のお店です。外貨の買い取りのレートが非常によく、海外帰りの日本人や訪日外国人におすすめの店舗です。また、外貨買い取りの自動販売機もあり、混雑を避けられるのもメリットです。窓口も2~3個ほどあるので、満足度が高い店舗です。筆者も、外貨買い取りの自動販売機を利用しています。",
-      "en": ""
+      "en": "Its sign is modeled on the JR Shimbashi Station name board. Excellent rates for changing foreign currency into yen — recommended for overseas visitors and for anyone with leftover foreign cash. A vending machine that buys foreign currency lets you skip the queue. With 2–3 counters, it's a very satisfying shop; we use the vending machine ourselves."
     },
     "status": "open",
     "verified_at": "2026-12-01"
@@ -5294,12 +5523,12 @@
     "chain_id": null,
     "name": {
       "ja": "チケット販売・買取センター",
-      "en": "Ticket Hanbai＆Kaitori Center"
+      "en": "Ticket Hanbai & Kaitori Center"
     },
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2丁目16番1号",
-      "en": ""
+      "en": "New Shimbashi Bldg. 1F, 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.666267,
@@ -5309,12 +5538,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -5352,7 +5585,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": ""
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -5370,17 +5603,19 @@
     "photos": [
       {
         "file": "images/stores/ticket-hanbai-kaitori-1.webp",
-        "alt": "チケット販売買い取りセンターの外観。緑色の看板の店舗。規模は他店と比較すると小さめだが賑わっている。"
+        "alt": "チケット販売買い取りセンターの外観。緑色の看板の店舗。規模は他店と比較すると小さめだが賑わっている。",
+        "alt_en": "Exterior of Ticket Hanbai & Kaitori Center, with a green sign. Smaller than other shops but busy."
       },
       {
         "file": "images/stores/ticket-hanbai-kaitori-2.webp",
-        "alt": "チケット販売買い取りセンターが入るニュー新橋ビルの外観 店舗は1階"
+        "alt": "チケット販売買い取りセンターが入るニュー新橋ビルの外観 店舗は1階",
+        "alt_en": "New Shimbashi Building, which houses Ticket Hanbai & Kaitori Center. The shop is on the ground floor."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "男性の店員さんの対応に評判のある店です。(公式HPは見つかりませんでした。)取り扱い通貨は、ドル、ユーロ、人民元、韓国ウォンのみな点に注意してください。また、高額紙幣は取り扱いません。(100ドル札や50ドル札など。）逆に言えば、1ドル紙幣や5ドル紙幣を多く保有していらっしゃいます。筆者はジンバブエ旅行に行く際に、1ドル紙幣が30枚ほど必要だったので、こちらの店舗を利用させていただきました。確かに店員さんの対応がよく、安心できました。",
-      "en": ""
+      "en": "Known for its friendly male staff member. (We couldn't find an official website.) Handles only US dollars, euros, Chinese yuan and Korean won, and no large notes such as US$100 or US$50 bills. On the other hand, it stocks plenty of US$1 and US$5 bills — we came here when we needed about thirty US$1 bills for a trip to Zimbabwe. The service was indeed friendly and reassuring."
     },
     "status": "open",
     "verified_at": "2026-12-01"
@@ -5395,7 +5630,7 @@
     "area_id": "shinbashi",
     "address": {
       "ja": "東京都港区新橋2丁目16番1号",
-      "en": ""
+      "en": "New Shimbashi Bldg. 1F, 2-16-1 Shimbashi, Minato-ku, Tokyo"
     },
     "location": {
       "lat": 35.666412,
@@ -5405,12 +5640,16 @@
       {
         "station": "新橋",
         "exit": "烏森口",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Shimbashi",
+        "exit_en": "Karasumori Exit"
       },
       {
         "station": "内幸町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Uchisaiwaicho",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -5442,7 +5681,7 @@
       "holiday": null,
       "closed_note": {
         "ja": "日曜日・祝日",
-        "en": "Sunday Pulich holiday"
+        "en": "Closed Sun & holidays"
       }
     },
     "currencies": [],
@@ -5460,13 +5699,14 @@
     "photos": [
       {
         "file": "images/stores/ticket-no-sakuraya-1.webp",
-        "alt": "チケットのさくらやが入るニュー新橋ビルの外観で、店舗は1階にあります。お店は撮影禁止でした。"
+        "alt": "チケットのさくらやが入るニュー新橋ビルの外観で、店舗は1階にあります。お店は撮影禁止でした。",
+        "alt_en": "New Shimbashi Building, which houses Ticket no Sakuraya on the ground floor. Photography inside the shop was not allowed."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "写真撮影禁止な店舗です。ドル、ユーロは、100ドル札用、50ユーロ札用の優遇レートがあり、こちらは手数料率が0％前後とお得なレートになっています。ほかの通貨のレートは他店と比較するとやや劣りますが、売り切れることも少なく、急いで両替したい歳に重宝しています。店員さんの対応も良く、グーグルの口コミも近隣店と比較して高めです。",
-      "en": ""
+      "en": "No photography allowed. For US dollars and euros there are special rates for US$100 and €50 notes, with fees of around 0%. Rates for other currencies are slightly worse than nearby shops, but currencies rarely sell out, so it's handy when you're in a hurry. Staff are friendly, and its Google rating is higher than nearby shops."
     },
     "status": "open",
     "verified_at": "2026-12-01"
@@ -5481,7 +5721,7 @@
     "area_id": "asakusa",
     "address": {
       "ja": "https://www.globalbank.jp/access.php",
-      "en": ""
+      "en": "Sushiya-dori, 1-12-10 Asakusa, Taito-ku, Tokyo 111-0032"
     },
     "location": {
       "lat": 35.711821,
@@ -5491,12 +5731,16 @@
       {
         "station": "浅草",
         "exit": "つくばエクスプレス",
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Asakusa",
+        "exit_en": "Tsukuba Express station"
       },
       {
         "station": "田原町",
         "exit": null,
-        "walk_min": null
+        "walk_min": null,
+        "station_en": "Tawaramachi",
+        "exit_en": ""
       }
     ],
     "hours": {
@@ -5534,7 +5778,7 @@
       ],
       "closed_note": {
         "ja": "不明",
-        "en": ""
+        "en": "Unknown"
       }
     },
     "currencies": [],
@@ -5552,21 +5796,24 @@
     "photos": [
       {
         "file": "images/stores/global-bank-1.webp",
-        "alt": "商店街の角にあり、わかりやすい立地の店舗です。つくばエクスプレスの浅草駅から近く、雷門や仲見世通りからもすぐにアクセスできます。"
+        "alt": "商店街の角にあり、わかりやすい立地の店舗です。つくばエクスプレスの浅草駅から近く、雷門や仲見世通りからもすぐにアクセスできます。",
+        "alt_en": "On a corner of a shopping street — easy to find. Close to Tsukuba Express Asakusa Station and a short walk from Kaminarimon and Nakamise."
       },
       {
         "file": "images/stores/global-bank-2.webp",
-        "alt": "レートが大きく表示されており、安心して両替ができます。"
+        "alt": "レートが大きく表示されており、安心して両替ができます。",
+        "alt_en": "Rates are shown in large print, so you can exchange with confidence."
       },
       {
         "file": "images/stores/global-bank-3.webp",
-        "alt": "雷門から少し離れているため、比較的落ち着いています。"
+        "alt": "雷門から少し離れているため、比較的落ち着いています。",
+        "alt_en": "A little away from Kaminarimon, so it's relatively calm."
       }
     ],
     "blog_url": null,
     "comment": {
       "ja": "つくばエクスプレスの浅草駅側にある店舗で、雷門から徒歩5分ほどの場所にあります。商店街の角の1階に位置しており、大きなレートが書かれたディスプレイが特徴です。小額紙幣の対応や、外国人観光客への対応が好評で、Google口コミの水準も高いのが魅力の一つです。レートが明記されているので、安心して両替ができます。",
-      "en": ""
+      "en": "Near the Tsukuba Express Asakusa Station, about a 5-minute walk from Kaminarimon Gate. It's on the ground floor at a corner of a shopping street, with a large rate display. Popular for handling small-denomination notes and for its service to overseas visitors, with high Google ratings. Rates are clearly posted, so you can exchange with confidence."
     },
     "status": "open",
     "verified_at": "2026-12-03"

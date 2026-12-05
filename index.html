@@ -6,6 +6,9 @@
 <title>東京外貨両替所マップ｜近くの両替所・手数料が安い両替所を地図で探す</title>
 <meta name="description" content="東京の外貨両替所53店舗を地図と路線図で探せます。実際の為替レートとの差（手数料率）で米ドル・ユーロなど8通貨を比較し、現在地から近い店舗、いま営業中の店舗、成田・羽田空港へのルート上の店舗も見つかります。">
 <link rel="canonical" href="https://exchange-map.tokyotech-express.com/">
+<link rel="alternate" hreflang="ja" href="https://exchange-map.tokyotech-express.com/">
+<link rel="alternate" hreflang="en" href="https://exchange-map.tokyotech-express.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://exchange-map.tokyotech-express.com/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="東京外貨両替所マップ｜東京の外貨両替所、レートの良いお店はどこにある？">
 <meta property="og:description" content="都内の外貨両替所を、実際の為替レートとの差（手数料率）で色分けした地図。現在地から近い店舗や、空港へのルート上の店舗も探せます。">
@@ -53,6 +56,7 @@ button{font-family:inherit;color:inherit}
 .site-nav{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;font-weight:400}
 .site-nav a{color:var(--sub);text-decoration:none}
 .site-nav a:hover{color:var(--ink);text-decoration:underline}
+.site-nav a.lang{color:var(--brand);font-weight:700}
 
 /* ファーストビュー：左にコピー、右に写真（画面の右端まで） */
 .hero{position:relative;isolation:isolate;padding:56px 0 40px;min-height:520px;display:flex;align-items:center}
@@ -386,6 +390,7 @@ html{overflow-x:clip}
       <a href="#chains-list">チェーン</a>
       <a href="#about-fee">手数料率とは</a>
       <a href="#operator">運営者情報</a>
+      <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
     </nav>
   </div>
 </header>
@@ -525,27 +530,41 @@ html{overflow-x:clip}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
+// ===== 言語（<html lang="en"> のページは英語で表示。英語版 /en/index.html は excel_to_json.py が自動で作る） =====
+const EN = document.documentElement.lang === "en";
+const t = (ja, en) => EN ? en : ja;                 // 日本語版と英語版の文言
+const BASE = EN ? "/en" : "";                        // 店舗ページ・エリアページへのリンク先
+const nm = (o) => o ? (EN ? (o.en || o.ja || "") : (o.ja || "")) : "";  // 店名・エリア名（英語が空なら日本語）
+const txt = (o) => o ? (EN ? (o.en || "") : (o.ja || "")) : "";         // 住所・コメントなど（英語が空なら出さない）
+const SEP = t("／", " / ");
+const fmtDate = (iso) => !iso ? "" : EN
+  ? new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
+  : iso.slice(0, 10).replaceAll("-", "/");
+const photoSrc = (f) => /^https?:/.test(f) ? f : "/" + String(f).replace(/^\//, "");
+
 // ===== 設定 =====
 const CURRENCIES = [  // 人民元は選択肢に出さない
-  { code: "USD", ja: "米ドル", flag: "us" }, { code: "EUR", ja: "ユーロ", flag: "eu" },
-  { code: "GBP", ja: "英ポンド", flag: "gb" }, { code: "KRW", ja: "韓国ウォン", flag: "kr" },
-  { code: "TWD", ja: "台湾ドル", flag: "tw" }, { code: "SGD", ja: "シンガポールドル", flag: "sg" },
-  { code: "AUD", ja: "豪ドル", flag: "au" }, { code: "NZD", ja: "NZドル", flag: "nz" }
+  { code: "USD", ja: "米ドル", en: "US dollar", flag: "us" }, { code: "EUR", ja: "ユーロ", en: "Euro", flag: "eu" },
+  { code: "GBP", ja: "英ポンド", en: "British pound", flag: "gb" }, { code: "KRW", ja: "韓国ウォン", en: "Korean won", flag: "kr" },
+  { code: "TWD", ja: "台湾ドル", en: "Taiwan dollar", flag: "tw" }, { code: "SGD", ja: "シンガポールドル", en: "Singapore dollar", flag: "sg" },
+  { code: "AUD", ja: "豪ドル", en: "Australian dollar", flag: "au" }, { code: "NZD", ja: "NZドル", en: "New Zealand dollar", flag: "nz" }
 ];
+const curName = (c) => EN ? c.en : c.ja;
 const CUR = Object.fromEntries(CURRENCIES.map((c) => [c.code, c]));
 const flagImg = (c) => `<img class="flag" src="https://flagcdn.com/24x18/${c.flag}.png" srcset="https://flagcdn.com/48x36/${c.flag}.png 2x" width="24" height="18" alt="" loading="lazy">`;
 const BUCKETS = [
-  { max: 0,        label: "0%未満",   short: "0%未満", color: "var(--f0)" },
-  { max: 1.5,      label: "0〜1.5%",  short: "〜1.5%", color: "var(--f1)" },
-  { max: 3,        label: "1.5〜3%",  short: "〜3%",   color: "var(--f2)" },
-  { max: 4.5,      label: "3〜4.5%",  short: "〜4.5%", color: "var(--f3)" },
-  { max: Infinity, label: "4.5%以上", short: "4.5%〜", color: "var(--f4)" }
+  { max: 0,        label: t("0%未満", "Below 0%"), short: t("0%未満", "<0%"),   leg: t("0%未満", "Below 0% (better than market)"), color: "var(--f0)" },
+  { max: 1.5,      label: t("0〜1.5%", "0–1.5%"),  short: t("〜1.5%", "≤1.5%"), color: "var(--f1)" },
+  { max: 3,        label: t("1.5〜3%", "1.5–3%"),  short: t("〜3%", "≤3%"),     color: "var(--f2)" },
+  { max: 4.5,      label: t("3〜4.5%", "3–4.5%"),  short: t("〜4.5%", "≤4.5%"), color: "var(--f3)" },
+  { max: Infinity, label: t("4.5%以上", "4.5%+"), short: t("4.5%〜", "4.5%+"), color: "var(--f4)" }
 ];
 BUCKETS.forEach((b, i) => (b.idx = i));
-const NO_DATA = { label: "未確認", short: "未確認", color: "var(--none)", idx: 9 };
+const NO_DATA = { label: t("未確認", "Not checked"), short: t("未確認", "N/A"), color: "var(--none)", idx: 9 };
 const TOKYO_BOUNDS = L.latLngBounds([35.56, 139.60], [35.80, 139.90]);
 const TAG_ZOOM = 14;  // これより引いた表示では、値札の代わりに小さな点で表示する
-const DAY_JA = { mon: "月", tue: "火", wed: "水", thu: "木", fri: "金", sat: "土", sun: "日", holiday: "祝" };
+const DAY_JA = EN ? { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun", holiday: "Holidays" }
+  : { mon: "月", tue: "火", wed: "水", thu: "木", fri: "金", sat: "土", sun: "日", holiday: "祝" };
 // 祝日（営業中の判定に使う。毎年追加する）
 const HOLIDAYS = new Set([
   "2026-01-01","2026-01-12","2026-02-11","2026-02-23","2026-03-20","2026-04-29","2026-05-03","2026-05-04","2026-05-05","2026-05-06",
@@ -554,23 +573,38 @@ const HOLIDAYS = new Set([
   "2027-07-19","2027-08-11","2027-09-20","2027-09-23","2027-10-11","2027-11-03","2027-11-23"
 ]);
 const NARROW = window.matchMedia("(max-width: 960px)");
-const state = { dir: "buy", cur: "USD", area: null, selected: null, openOnly: false, sort: "fee", me: null, view: "map", route: null };
+// 英語版は、訪日客向けに「外貨→円」を最初に表示する
+const state = { dir: EN ? "sell" : "buy", cur: "USD", area: null, selected: null, openOnly: false, sort: "fee", me: null, view: "map", route: null };
+// 英語版の最初の通貨：URLの ?cur=GBP → 前回選んだ通貨 → ブラウザの地域設定（英国ならポンドなど）→ 米ドル
+const CUR_KEY = "ryogae-map-cur";
+if (EN) {
+  const REGION_CUR = { GB: "GBP", AU: "AUD", NZ: "NZD", SG: "SGD", KR: "KRW", TW: "TWD", US: "USD" };
+  const EURO = ["AT", "BE", "CY", "DE", "EE", "ES", "FI", "FR", "GR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"];
+  let saved = null;
+  try { saved = localStorage.getItem(CUR_KEY); } catch (e) {}
+  const q = (new URLSearchParams(location.search).get("cur") || "").toUpperCase();
+  const region = (navigator.languages || [navigator.language || ""]).map((l) => (String(l).split("-")[1] || "").toUpperCase()).find(Boolean) || "";
+  const pick = [q, saved, REGION_CUR[region] || (EURO.includes(region) ? "EUR" : "")].find((c) => c && CURRENCIES.some((x) => x.code === c));
+  if (pick) state.cur = pick;
+}
 // 空港へ向かうルート上のエリア
 const ROUTES = {
-  NRT: { name: "成田空港", areas: ["nippori", "ueno-okachimachi", "asakusa", "ningyocho-kayabacho", "tokyo-station", "ginza-yurakucho", "shinbashi", "shinagawa"],
-         note: "京成スカイライナー（日暮里・京成上野）、または都営浅草線・京成線の直通（品川〜新橋〜東銀座〜日本橋〜人形町〜浅草）" },
-  HND: { name: "羽田空港", areas: ["shinagawa", "shinbashi", "ginza-yurakucho", "tokyo-station", "ningyocho-kayabacho", "asakusa"],
-         note: "京急線・都営浅草線の直通（浅草〜人形町〜日本橋〜東銀座〜新橋〜品川）" }
+  NRT: { name: t("成田空港", "Narita Airport"), areas: ["nippori", "ueno-okachimachi", "asakusa", "ningyocho-kayabacho", "tokyo-station", "ginza-yurakucho", "shinbashi", "shinagawa"],
+         note: t("京成スカイライナー（日暮里・京成上野）、または都営浅草線・京成線の直通（品川〜新橋〜東銀座〜日本橋〜人形町〜浅草）",
+                 "Keisei Skyliner (Nippori / Keisei Ueno), or the Toei Asakusa Line – Keisei Line through service (Shinagawa – Shimbashi – Higashi-ginza – Nihombashi – Ningyocho – Asakusa)") },
+  HND: { name: t("羽田空港", "Haneda Airport"), areas: ["shinagawa", "shinbashi", "ginza-yurakucho", "tokyo-station", "ningyocho-kayabacho", "asakusa"],
+         note: t("京急線・都営浅草線の直通（浅草〜人形町〜日本橋〜東銀座〜新橋〜品川）",
+                 "Keikyu Line – Toei Asakusa Line through service (Asakusa – Ningyocho – Nihombashi – Higashi-ginza – Shimbashi – Shinagawa)") }
 };
 
 // ===== 小さな関数 =====
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const bucket = (fee) => fee == null ? NO_DATA : (BUCKETS.find((b) => fee < b.max) || BUCKETS[4]);
-const fmtHours = (h) => !h ? "休み・未確認" : (Array.isArray(h[0]) ? h : [h]).map(([a, b]) => `${a}〜${b}`).join("、");
+const fmtHours = (h) => !h ? t("休み・未確認", "Closed / unknown") : (Array.isArray(h[0]) ? h : [h]).map(([a, b]) => `${a}${t("〜", "–")}${b}`).join(t("、", ", "));
 const toMin = (t) => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
 function starsHtml(v, label) {
   if (v == null || isNaN(v)) return "";
-  return `<span class="stars" aria-label="Google口コミ ${v.toFixed(1)}"><span class="s" aria-hidden="true">★</span><b>${v.toFixed(1)}</b>${label ? "<small>Google口コミ</small>" : ""}</span>`;
+  return `<span class="stars" aria-label="${t("Google口コミ", "Google rating")} ${v.toFixed(1)}"><span class="s" aria-hidden="true">★</span><b>${v.toFixed(1)}</b>${label ? `<small>${t("Google口コミ", "Google rating")}</small>` : ""}</span>`;
 }
 // 東京の現在日時（見ている人の時間帯に関係なく東京時間で判定）
 function tokyoNow() {
@@ -591,19 +625,21 @@ function openStatus(s) {
   const ranges = Array.isArray(today[0]) ? today : [today];
   return ranges.some(([a, b]) => now.min >= toMin(a) && now.min < toMin(b)) ? "open" : "closed";
 }
-const statusHtml = (st) => st === "open" ? `<span class="status status-open">営業中</span>`
-  : st === "closed" ? `<span class="status status-closed">営業時間外</span>` : `<span class="status status-unknown">営業時間未確認</span>`;
+const statusHtml = (st) => st === "open" ? `<span class="status status-open">${t("営業中", "Open now")}</span>`
+  : st === "closed" ? `<span class="status status-closed">${t("営業時間外", "Closed now")}</span>` : `<span class="status status-unknown">${t("営業時間未確認", "Hours unknown")}</span>`;
 function distM(a, b) {
   const R = 6371000, r = Math.PI / 180;
   const dLat = (b.lat - a.lat) * r, dLng = (b.lng - a.lng) * r;
   const x = Math.sin(dLat / 2) ** 2 + Math.cos(a.lat * r) * Math.cos(b.lat * r) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(x));
 }
-const fmtDist = (m) => m < 1000 ? `${Math.round(m / 10) * 10}m・徒歩約${Math.max(1, Math.round(m / 80))}分` : `${(m / 1000).toFixed(1)}km`;
+const fmtDist = (m) => m < 1000
+  ? (EN ? `${Math.round(m / 10) * 10} m · about ${Math.max(1, Math.round(m / 80))} min walk` : `${Math.round(m / 10) * 10}m・徒歩約${Math.max(1, Math.round(m / 80))}分`)
+  : `${(m / 1000).toFixed(1)}km`;
 
 async function main() {
   const [stores, rates, chains, areas] = await Promise.all(
-    ["stores.json", "rates.json", "chains.json", "areas.json"].map((f) => fetch(f).then((r) => r.json())));
+    ["/stores.json", "/rates.json", "/chains.json", "/areas.json"].map((f) => fetch(f).then((r) => r.json())));
   const chainById = Object.fromEntries(chains.map((c) => [c.id, c]));
   const areaById = Object.fromEntries(areas.map((a) => [a.id, a]));
   // 古い形式の rates.json（金額入り）にも対応
@@ -618,12 +654,18 @@ async function main() {
   const open = stores.filter((s) => s.status === "open");
   const hasLoc = (s) => s.location?.lat != null && s.location?.lng != null;
   const feeOf = (s, cur = state.cur, dir = state.dir) => latest[s.id]?.fees?.[cur]?.[dir] ?? null;
-  const chainName = (s) => s.chain_id ? chainById[s.chain_id]?.name?.ja || "" : "";
-  const stationText = (s) => (s.nearest || []).map((n) => `${n.station}駅${n.exit ? " " + n.exit + "出口" : ""}${n.walk_min ? " 徒歩" + n.walk_min + "分" : ""}`).join("／");
+  const chainName = (s) => s.chain_id ? nm(chainById[s.chain_id]?.name) : "";
+  const exitEn = (x) => /exit|gate|station/i.test(x) ? x : `Exit ${x}`;
+  const stationText = (s) => (s.nearest || []).map((n) => EN
+    ? `${n.station_en || n.station} Sta.${(n.exit_en || n.exit) ? " (" + exitEn(n.exit_en || n.exit) + ")" : ""}${n.walk_min ? ", " + n.walk_min + " min walk" : ""}`
+    : `${n.station}駅${n.exit ? " " + n.exit + "出口" : ""}${n.walk_min ? " 徒歩" + n.walk_min + "分" : ""}`).join(SEP);
   const gmapUrl = (s) => s.google_maps_url || (hasLoc(s) ? `https://www.google.com/maps/search/?api=1&query=${s.location.lat},${s.location.lng}` : null);
-  const pageUrl = (s) => `/store/${encodeURIComponent(s.id)}/`;
-  const dirJa = () => state.dir === "buy" ? "円→外貨" : "外貨→円";
-  const visible = (s) => (!state.area || s.area_id === state.area) && (!state.route || ROUTES[state.route].areas.includes(s.area_id)) && (!state.openOnly || openStatus(s) === "open");
+  const pageUrl = (s) => `${BASE}/store/${encodeURIComponent(s.id)}/`;
+  const dirJa = () => state.dir === "buy" ? t("円→外貨", "yen → foreign") : t("外貨→円", "foreign → yen");
+  // 英語版で「外貨→円」を選んでいるときは、外貨を円に替えられないお店（外貨売却が×）を出さない
+  const canUse = (s) => !(EN && state.dir === "sell" && s.services?.sell_foreign === false);
+  const visible = (s) => canUse(s) && (!state.area || s.area_id === state.area) && (!state.route || ROUTES[state.route].areas.includes(s.area_id)) && (!state.openOnly || openStatus(s) === "open");
+  document.querySelectorAll("#dir button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === state.dir));
   const meDist = (s) => state.me && hasLoc(s) ? distM(state.me, s.location) : null;
 
   // 掲載店舗数などはデータから自動で表示
@@ -632,9 +674,10 @@ async function main() {
   const areaCount = {};
   open.forEach((s) => (areaCount[s.area_id] = (areaCount[s.area_id] || 0) + 1));
   const topAreas = Object.entries(areaCount).sort((a, b) => b[1] - a[1]).slice(0, 3)
-    .map(([id]) => (areaById[id]?.name.ja || "").split("・")[0]).filter(Boolean);
-  document.getElementById("hero-sub").textContent =
-    `${topAreas.join("・")}など、東京の両替所${open.length}店舗を地図で比較して、いちばんお得に行ける両替所を提案します。`;
+    .map(([id]) => nm(areaById[id]?.name).split(/・| \/ /)[0]).filter(Boolean);
+  document.getElementById("hero-sub").textContent = EN
+    ? `Compare ${open.filter(canUse).length} currency exchange shops in ${topAreas.join(", ")} and across Tokyo on one map, and find the best place to change your money into yen.`
+    : `${topAreas.join("・")}など、東京の両替所${open.length}店舗を地図で比較して、いちばんお得に行ける両替所を提案します。`;
   // データが古い形式のときだけ注意を出す（ふだんは何も表示しない）
   document.getElementById("data-meta").textContent = oldFormat ? "※rates.json が古い形式です。py excel_to_json.py を実行し直してください。" : "";
 
@@ -656,8 +699,8 @@ async function main() {
   const legend = L.control({ position: "bottomleft" });
   legend.onAdd = () => {
     const d = L.DomUtil.create("div", "legend");
-    d.innerHTML = `<details${NARROW.matches ? "" : " open"}><summary><b>手数料率の目安</b></summary>` +
-      [...BUCKETS, NO_DATA].map((b) => `<i style="background:${b.color}"></i>${b.label}`).join("<br>") + "</details>";
+    d.innerHTML = `<details${NARROW.matches ? "" : " open"}><summary><b>${t("手数料率の目安", "Markup vs. mid-market rate")}</b></summary>` +
+      [...BUCKETS, NO_DATA].map((b) => `<i style="background:${b.color}"></i>${b.leg || b.label}`).join("<br>") + "</details>";
     L.DomEvent.disableClickPropagation(d);
     return d;
   };
@@ -666,17 +709,17 @@ async function main() {
   function popupHtml(s) {
     const b = bucket(feeOf(s)), d = meDist(s);
     // スマホでは地図からはみ出さないよう短くする（住所や口コミは下の「店舗の詳細」で見られる）
-    if (NARROW.matches) return `<div class="mini"><b>${esc(s.name.ja)}</b>
-      ${stationText(s) ? `<span class="st">${esc(stationText(s).split("／")[0])}</span>` : ""}
+    if (NARROW.matches) return `<div class="mini"><b>${esc(nm(s.name))}</b>
+      ${stationText(s) ? `<span class="st">${esc(stationText(s).split(SEP)[0])}</span>` : ""}
       <span class="row"><span class="badge" style="background:${b.color}">${b.label}</span>${statusHtml(openStatus(s))}</span>
-      <a href="#panel">詳しく見る ↓</a></div>`;
-    return `<div class="mini"><b>${esc(s.name.ja)}</b>
-      ${s.address?.ja ? `<span class="addr">${esc(s.address.ja)}</span>` : ""}
+      <a href="#panel">${t("詳しく見る ↓", "Details ↓")}</a></div>`;
+    return `<div class="mini"><b>${esc(nm(s.name))}</b>
+      ${txt(s.address) ? `<span class="addr">${esc(txt(s.address))}</span>` : ""}
       ${stationText(s) ? `<span class="st">${esc(stationText(s))}</span>` : ""}
-      ${d != null ? `<span class="st">現在地から ${fmtDist(d)}</span>` : ""}
+      ${d != null ? `<span class="st">${t("現在地から", "From you:")} ${fmtDist(d)}</span>` : ""}
       <span class="row"><span class="badge" style="background:${b.color}">${b.label}</span>${statusHtml(openStatus(s))}</span>
       ${s.google_rating ? `<span class="row">${starsHtml(s.google_rating)}</span>` : ""}
-      ${NARROW.matches ? `<a href="#panel">詳しく見る</a>` : `<a href="${pageUrl(s)}">店舗のページを開く</a>`}</div>`;
+      ${NARROW.matches ? `<a href="#panel">${t("詳しく見る", "Details")}</a>` : `<a href="${pageUrl(s)}">${t("店舗のページを開く", "Open shop page")}</a>`}</div>`;
   }
 
   // 画面上で重なり合う店のかたまりを見つける
@@ -692,7 +735,7 @@ async function main() {
   const pinHtml = (color, sel) => `<span class="pin${sel ? " is-selected" : ""}"><svg width="22" height="30" viewBox="0 0 22 30" aria-hidden="true"><path d="M11 29.2C11 29.2 1.2 17.6 1.2 11a9.8 9.8 0 0 1 19.6 0c0 6.6-9.8 18.2-9.8 18.2z" fill="${color}" stroke="#fff" stroke-width="2"/><circle cx="11" cy="11" r="3.6" fill="#fff"/></svg></span>`;
 
   function addStoreMarker(s, b, sel, latlng, html, icon) {
-    const m = L.marker(latlng, { icon, title: s.name.ja, keyboard: true, riseOnHover: true,
+    const m = L.marker(latlng, { icon, title: nm(s.name), keyboard: true, riseOnHover: true,
       zIndexOffset: (sel ? 3000 : 0) + (9 - b.idx) * 100 });  // お得なお店ほど手前に
     m.on("click", () => select(s.id, { fromMap: true }));
     markers[s.id] = m;
@@ -783,25 +826,29 @@ async function main() {
     let rows = open.filter((s) => visible(s) && (!byMap || !hasLoc(s) || bounds.contains([s.location.lat, s.location.lng])))
       .map((s) => ({ s, fee: feeOf(s), d: meDist(s) }));
     rows.sort(state.sort === "near" && state.me ? (a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) : (a, b) => (a.fee ?? Infinity) - (b.fee ?? Infinity));
-    const title = state.area ? areaById[state.area]?.name.ja + "の両替所"
-      : state.route ? ROUTES[state.route].name + "へ向かうルート上の両替所" : "地図に表示中の両替所";
+    const title = state.area ? (EN ? "Exchange shops in " + nm(areaById[state.area]?.name) : nm(areaById[state.area]?.name) + "の両替所")
+      : state.route ? (EN ? "Exchange shops on the way to " + ROUTES[state.route].name : ROUTES[state.route].name + "へ向かうルート上の両替所")
+      : t("地図に表示中の両替所", "Exchange shops on the map");
     head.innerHTML = `<h2>${esc(title)}</h2>
-      <span class="sub num">${rows.length}件${state.openOnly ? "（いま営業中）" : ""}・${esc(CUR[state.cur].ja)}（${dirJa()}）</span>
+      <span class="sub num">${EN ? `${rows.length} shop${rows.length === 1 ? "" : "s"}${state.openOnly ? " (open now)" : ""} · ${esc(curName(CUR[state.cur]))} (${dirJa()})`
+        : `${rows.length}件${state.openOnly ? "（いま営業中）" : ""}・${esc(CUR[state.cur].ja)}（${dirJa()}）`}</span>
       ${state.route && !state.area ? `<span class="sub">${esc(ROUTES[state.route].note)}</span>` : ""}
-      <div class="sortbar" role="group" aria-label="並び順">
-        <button type="button" data-sort="fee" aria-pressed="${state.sort === "fee"}">手数料が安い順</button>
-        <button type="button" data-sort="near" aria-pressed="${state.sort === "near"}" ${state.me ? "" : "disabled title='「現在地の近くを探す」を押すと使えます'"}>近い順</button>
+      <div class="sortbar" role="group" aria-label="${t("並び順", "Sort")}">
+        <button type="button" data-sort="fee" aria-pressed="${state.sort === "fee"}">${t("手数料が安い順", "Lowest markup")}</button>
+        <button type="button" data-sort="near" aria-pressed="${state.sort === "near"}" ${state.me ? "" : `disabled title='${t("「現在地の近くを探す」を押すと使えます", "Tap “Find shops near me” to use this")}'`}>${t("近い順", "Nearest")}</button>
       </div>`;
     body.innerHTML = rows.length ? `<ul class="store-list">${rows.map(({ s, fee, d }) => {
       const b = bucket(fee);
       return `<li><button type="button" data-id="${esc(s.id)}">
         <span class="bar" style="background:${b.color}"></span>
-        <span><span class="name">${esc(s.name.ja)}</span>
-          <span class="line2">${statusHtml(openStatus(s))}${esc(stationText(s).split("／")[0] || chainName(s))}</span>
+        <span><span class="name">${esc(nm(s.name))}</span>
+          <span class="line2">${statusHtml(openStatus(s))}${esc(stationText(s).split(SEP)[0] || chainName(s))}</span>
           ${s.google_rating ? `<span class="line2">${starsHtml(s.google_rating)}</span>` : ""}</span>
         <span class="fee num" style="color:${b === NO_DATA ? "var(--sub)" : "var(--text)"}">${b.label}${d != null ? `<span class="dist">${fmtDist(d).split("・")[0]}</span>` : ""}</span>
       </button></li>`;
-    }).join("")}</ul>` : `<p class="empty">${state.openOnly ? "この範囲で、いま営業中の両替所はありません。「いま営業中のお店だけ」を外すか、地図を動かしてください。" : "この範囲には両替所がありません。地図を動かすか、エリアを選び直してください。"}</p>`;
+    }).join("")}</ul>` : `<p class="empty">${state.openOnly
+      ? t("この範囲で、いま営業中の両替所はありません。「いま営業中のお店だけ」を外すか、地図を動かしてください。", "No shops in this area are open right now. Turn off “Open now only” or move the map.")
+      : t("この範囲には両替所がありません。地図を動かすか、エリアを選び直してください。", "There are no exchange shops in this area. Move the map or choose another area.")}</p>`;
   }
   head.addEventListener("click", (e) => {
     const b = e.target.closest("[data-sort]");
@@ -825,54 +872,55 @@ async function main() {
   function renderDetail(s) {
     const rec = latest[s.id], b = bucket(feeOf(s)), photos = s.photos || [], chain = s.chain_id ? chainById[s.chain_id] : null;
     const d = meDist(s), sv = s.services || {}, svc = [];
-    if (sv.credit_card === true) svc.push("クレジットカード可");
-    if (sv.small_bills === true) svc.push("小額紙幣あり");
-    if (sv.english_staff === true) svc.push("英語対応");
-    if (sv.reservation === true) svc.push("予約可");
+    if (sv.credit_card === true) svc.push(t("クレジットカード可", "Credit cards accepted"));
+    if (sv.small_bills === true) svc.push(t("小額紙幣あり", "Small bills available"));
+    if (sv.english_staff === true) svc.push(t("英語対応", "English spoken"));
+    if (sv.reservation === true) svc.push(t("予約可", "Reservations possible"));
+    const COLS = EN ? ["sell", "buy"] : ["buy", "sell"];  // 英語版は「外貨→円」を先に
+    const COL_LABEL = { buy: t("円→外貨", "Yen → foreign"), sell: t("外貨→円", "Foreign → yen") };
     const feeRows = CURRENCIES.map((c) => {
       const f = rec?.fees?.[c.code]; if (!f) return "";
-      const fb = bucket(f.buy ?? null), fs = bucket(f.sell ?? null);
-      return `<tr class="${c.code === state.cur ? "is-current" : ""}"><td>${flagImg(c)}${esc(c.ja)}</td>
-        <td><span class="badge" style="background:${fb.color}">${fb.label}</span></td>
-        <td><span class="badge" style="background:${fs.color}">${fs.label}</span></td></tr>`;
+      return `<tr class="${c.code === state.cur ? "is-current" : ""}"><td>${flagImg(c)}${esc(curName(c))}</td>` +
+        COLS.map((k) => { const x = bucket(f[k] ?? null); return `<td><span class="badge" style="background:${x.color}">${x.label}</span></td>`; }).join("") + "</tr>";
     }).join("");
-    const week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "holiday"].map((k) => `${DAY_JA[k]}　${esc(fmtHours(s.hours?.[k]))}`).join("<br>");
+    const week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "holiday"].map((k) => `${DAY_JA[k]}${t("　", ": ")}${esc(fmtHours(s.hours?.[k]))}`).join("<br>");
     const g = gmapUrl(s);
-    head.innerHTML = `<h2>店舗の詳細</h2><span class="sub">${esc(areaById[s.area_id]?.name.ja || "")}</span>`;
+    const alt = (p) => EN ? (p.alt_en || "") : (p.alt || "");
+    head.innerHTML = `<h2>${t("店舗の詳細", "Shop details")}</h2><span class="sub">${esc(nm(areaById[s.area_id]?.name))}</span>`;
     body.innerHTML = `<div class="detail">
-      <button class="detail-back" type="button">← 一覧に戻る</button>
-      ${photos.length ? `<img class="detail-photo" src="${esc(photos[0].file)}" alt="${esc(photos[0].alt)}">
-        ${photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" data-src="${esc(p.file)}" data-alt="${esc(p.alt)}" aria-current="${i === 0}"><img src="${esc(p.file)}" alt=""></button>`).join("")}</div>` : ""}` : ""}
+      <button class="detail-back" type="button">${t("← 一覧に戻る", "← Back to list")}</button>
+      ${photos.length ? `<img class="detail-photo" src="${esc(photoSrc(photos[0].file))}" alt="${esc(alt(photos[0]))}">
+        ${photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" data-src="${esc(photoSrc(p.file))}" data-alt="${esc(alt(p))}" aria-current="${i === 0}"><img src="${esc(photoSrc(p.file))}" alt=""></button>`).join("")}</div>` : ""}` : ""}
       <div class="detail-main">
-        <h3>${esc(s.name.ja)}</h3>
-        ${chain ? `<div class="chain">${esc(chain.name.ja)}</div>` : ""}
+        <h3>${esc(nm(s.name))}</h3>
+        ${chain ? `<div class="chain">${esc(nm(chain.name))}</div>` : ""}
         <div class="where">
-          ${s.address?.ja ? `<div class="addr">${esc(s.address.ja)}</div>` : ""}
+          ${txt(s.address) ? `<div class="addr">${esc(txt(s.address))}</div>` : ""}
           ${stationText(s) ? `<div class="station">${esc(stationText(s))}</div>` : ""}
-          ${d != null ? `<div class="station">現在地から ${fmtDist(d)}</div>` : ""}
+          ${d != null ? `<div class="station">${t("現在地から", "From you:")} ${fmtDist(d)}</div>` : ""}
         </div>
         <div class="fee-block">
           <span class="fee-chip" style="background:${b.color}">${b.label}</span>
-          <span class="what">${esc(CUR[state.cur].ja)}・${dirJa()}の手数料率の目安</span>
+          <span class="what">${EN ? `Markup for ${esc(curName(CUR[state.cur]))} (${dirJa()})` : `${esc(CUR[state.cur].ja)}・${dirJa()}の手数料率の目安`}</span>
         </div>
         <dl class="dl">
-          <dt>営業</dt><dd>${statusHtml(openStatus(s))}今日 ${esc(fmtHours(s.hours?.[tokyoNow().key]))}</dd>
-          ${s.google_rating ? `<dt>口コミ</dt><dd>${starsHtml(s.google_rating, true)}${s.verified_at ? `<br><small style="color:var(--sub)">${esc(s.verified_at.replaceAll("-", "/"))}時点</small>` : ""}</dd>` : ""}
-          ${svc.length ? `<dt>サービス</dt><dd>${svc.join("、")}</dd>` : ""}
-          ${s.hours?.closed_note?.ja ? `<dt>休業日</dt><dd>${esc(s.hours.closed_note.ja)}</dd>` : ""}
+          <dt>${t("営業", "Hours")}</dt><dd>${statusHtml(openStatus(s))}${t("今日", "Today")} ${esc(fmtHours(s.hours?.[tokyoNow().key]))}</dd>
+          ${s.google_rating ? `<dt>${t("口コミ", "Rating")}</dt><dd>${starsHtml(s.google_rating, true)}${s.verified_at ? `<br><small style="color:var(--sub)">${EN ? "As of " + esc(fmtDate(s.verified_at)) : esc(fmtDate(s.verified_at)) + "時点"}</small>` : ""}</dd>` : ""}
+          ${svc.length ? `<dt>${t("サービス", "Services")}</dt><dd>${svc.join(t("、", ", "))}</dd>` : ""}
+          ${txt(s.hours?.closed_note) ? `<dt>${t("休業日", "Closed")}</dt><dd>${esc(txt(s.hours.closed_note))}</dd>` : ""}
         </dl>
-        ${feeRows ? `<table class="fee-table"><caption>通貨ごとの手数料率の目安</caption>
-          <thead><tr><th>通貨</th><th>円→外貨</th><th>外貨→円</th></tr></thead><tbody>${feeRows}</tbody></table>`
-          : `<p class="note">手数料率はまだ確認できていません。${chain?.rate_disclosure === "phone" ? "このお店はレートを公開していないので、電話で確認してください。" : ""}</p>`}
-        ${s.comment?.ja ? `<p class="note">${esc(s.comment.ja)}</p>` : ""}
-        <details class="note"><summary>曜日ごとの営業時間</summary>${week}</details>
-        <p class="note">手数料率の確認日：${!rec ? "未確認" : rec.checked_at ? esc(rec.checked_at.slice(0, 10).replaceAll("-", "/")) : "確認日未入力"}</p>
+        ${feeRows ? `<table class="fee-table"><caption>${t("通貨ごとの手数料率の目安", "Markup by currency")}</caption>
+          <thead><tr><th>${t("通貨", "Currency")}</th>${COLS.map((k) => `<th>${COL_LABEL[k]}</th>`).join("")}</tr></thead><tbody>${feeRows}</tbody></table>`
+          : `<p class="note">${t("手数料率はまだ確認できていません。", "We haven't checked this shop's rates yet.")}${chain?.rate_disclosure === "phone" ? t("このお店はレートを公開していないので、電話で確認してください。", " This shop doesn't publish its rates, so please call to check.") : ""}</p>`}
+        ${txt(s.comment) ? `<p class="note">${esc(txt(s.comment))}</p>` : ""}
+        <details class="note"><summary>${t("曜日ごとの営業時間", "Opening hours by day")}</summary>${week}</details>
+        <p class="note">${t("手数料率の確認日：", "Last checked: ")}${!rec ? t("未確認", "not checked yet") : rec.checked_at ? esc(fmtDate(rec.checked_at)) : t("確認日未入力", "date not recorded")}</p>
         <div class="links">
-          ${g ? `<a class="btn btn-primary" href="${esc(g)}" target="_blank" rel="noopener">Googleマップで道順を見る</a>` : ""}
-          ${state.view === "line" && hasLoc(s) ? `<button type="button" class="btn" data-showmap="${esc(s.id)}">地図で場所を見る</button>` : ""}
-          <a class="btn" href="${pageUrl(s)}">店舗のページ</a>
-          ${s.official_url ? `<a class="btn" href="${esc(s.official_url)}" target="_blank" rel="noopener">公式サイト</a>` : ""}
-          ${s.blog_url ? `<a class="btn" href="${esc(s.blog_url)}" target="_blank" rel="noopener">比較記事</a>` : ""}
+          ${g ? `<a class="btn btn-primary" href="${esc(g)}" target="_blank" rel="noopener">${t("Googleマップで道順を見る", "Directions on Google Maps")}</a>` : ""}
+          ${state.view === "line" && hasLoc(s) ? `<button type="button" class="btn" data-showmap="${esc(s.id)}">${t("地図で場所を見る", "Show on map")}</button>` : ""}
+          <a class="btn" href="${pageUrl(s)}">${t("店舗のページ", "Shop page")}</a>
+          ${s.official_url ? `<a class="btn" href="${esc(s.official_url)}" target="_blank" rel="noopener">${t("公式サイト", "Official website")}</a>` : ""}
+          ${s.blog_url ? `<a class="btn" href="${esc(s.blog_url)}" target="_blank" rel="noopener">${t("比較記事", "Blog article (Japanese)")}</a>` : ""}
         </div>
       </div></div>`;
     body.scrollTop = 0;
@@ -899,14 +947,15 @@ async function main() {
   // ===== 通貨の選択（国旗つき） =====
   const curBtn = document.getElementById("cur-btn"), curList = document.getElementById("cur-list");
   let activeIdx = 0;
-  const drawCurBtn = () => { curBtn.innerHTML = `${flagImg(CUR[state.cur])}<span>${esc(CUR[state.cur].ja)}</span>`; };
-  curList.innerHTML = CURRENCIES.map((c, i) => `<li role="option" id="opt-${c.code}" data-v="${c.code}" aria-selected="${c.code === state.cur}">${flagImg(c)}${esc(c.ja)}</li>`).join("");
+  const drawCurBtn = () => { curBtn.innerHTML = `${flagImg(CUR[state.cur])}<span>${esc(curName(CUR[state.cur]))}</span>`; };
+  curList.innerHTML = CURRENCIES.map((c, i) => `<li role="option" id="opt-${c.code}" data-v="${c.code}" aria-selected="${c.code === state.cur}">${flagImg(c)}${esc(curName(c))}</li>`).join("");
   const opts = [...curList.children];
   const markActive = () => { opts.forEach((o, i) => o.classList.toggle("is-active", i === activeIdx)); curList.setAttribute("aria-activedescendant", opts[activeIdx].id); };
   const openList = () => { curList.hidden = false; curBtn.setAttribute("aria-expanded", "true"); activeIdx = CURRENCIES.findIndex((c) => c.code === state.cur); markActive(); curList.focus(); };
   const closeList = (focusBtn = true) => { curList.hidden = true; curBtn.setAttribute("aria-expanded", "false"); if (focusBtn) curBtn.focus(); };
   const chooseCur = (code) => {
     state.cur = code; opts.forEach((o) => o.setAttribute("aria-selected", o.dataset.v === code));
+    if (EN) try { localStorage.setItem(CUR_KEY, code); } catch (e) {}
     drawCurBtn(); closeList(); refresh();
   };
   curBtn.addEventListener("click", () => curList.hidden ? openList() : closeList());
@@ -922,7 +971,7 @@ async function main() {
 
   // ===== エリア =====
   const counts = {};
-  open.forEach((s) => (counts[s.area_id] = (counts[s.area_id] || 0) + 1));
+  open.filter((s) => !(EN && s.services?.sell_foreign === false)).forEach((s) => (counts[s.area_id] = (counts[s.area_id] || 0) + 1));
   const usedAreas = areas.filter((a) => counts[a.id]).sort((a, b) => counts[b.id] - counts[a.id]);  // 店舗数が多い順
   const areaBox = document.getElementById("area-buttons");
   const areaBounds = (a) => {
@@ -930,8 +979,8 @@ async function main() {
     return pts.length ? L.latLngBounds(pts) : a.map?.lat != null ? L.latLng(a.map.lat, a.map.lng).toBounds(800) : null;
   };
   const renderAreaButtons = () => {
-    areaBox.innerHTML = `<button type="button" data-area="" aria-pressed="${!state.area}">すべて</button>` +
-      usedAreas.map((a) => `<button type="button" data-area="${esc(a.id)}" aria-pressed="${state.area === a.id}">${esc(a.name.ja)}<span class="count num">${counts[a.id]}</span></button>`).join("");
+    areaBox.innerHTML = `<button type="button" data-area="" aria-pressed="${!state.area}">${t("すべて", "All")}</button>` +
+      usedAreas.map((a) => `<button type="button" data-area="${esc(a.id)}" aria-pressed="${state.area === a.id}">${esc(nm(a.name))}<span class="count num">${counts[a.id]}</span></button>`).join("");
   };
   function setArea(id, fly = true) {
     state.area = id || null; state.selected = null;
@@ -958,16 +1007,17 @@ async function main() {
   // ===== 現在地の近くを探す =====
   const locBtn = document.getElementById("locate");
   locBtn.addEventListener("click", () => {
-    if (!navigator.geolocation) { alert("この端末では現在地を取得できません。"); return; }
+    if (!navigator.geolocation) { alert(t("この端末では現在地を取得できません。", "Your device can't share its location.")); return; }
     locBtn.setAttribute("aria-busy", "true");
     navigator.geolocation.getCurrentPosition((pos) => {
       locBtn.removeAttribute("aria-busy");
       state.me = { lat: pos.coords.latitude, lng: pos.coords.longitude };
       if (!TOKYO_BOUNDS.pad(0.05).contains([state.me.lat, state.me.lng])) {
-        alert("現在地が東京の中心部の外にあるため、地図は東京の範囲で表示します。距離は現在地からの直線距離です。");
+        alert(t("現在地が東京の中心部の外にあるため、地図は東京の範囲で表示します。距離は現在地からの直線距離です。",
+          "You seem to be outside central Tokyo, so the map stays on Tokyo. Distances are straight-line distances from your location."));
       }
       if (meMarker) meMarker.remove();
-      meMarker = L.marker([state.me.lat, state.me.lng], { icon: L.divIcon({ className: "", iconSize: null, html: '<span class="me" title="現在地"></span>' }), zIndexOffset: 5000, interactive: false }).addTo(map);
+      meMarker = L.marker([state.me.lat, state.me.lng], { icon: L.divIcon({ className: "", iconSize: null, html: `<span class="me" title="${t("現在地", "You are here")}"></span>` }), zIndexOffset: 5000, interactive: false }).addTo(map);
       state.sort = "near"; state.area = null; state.selected = null; renderAreaButtons(); map.closePopup();
       const near = open.filter(hasLoc).map((s) => ({ s, d: meDist(s) })).sort((a, b) => a.d - b.d).slice(0, 5);
       const bb = L.latLngBounds([[state.me.lat, state.me.lng], ...near.map(({ s }) => [s.location.lat, s.location.lng])]);
@@ -976,29 +1026,32 @@ async function main() {
       refresh();
     }, (err) => {
       locBtn.removeAttribute("aria-busy");
-      alert(err.code === 1 ? "現在地の利用が許可されていません。ブラウザの設定で位置情報を許可してください。" : "現在地を取得できませんでした。電波の良い場所でもう一度お試しください。");
+      alert(err.code === 1 ? t("現在地の利用が許可されていません。ブラウザの設定で位置情報を許可してください。", "Location access is blocked. Please allow location in your browser settings.")
+        : t("現在地を取得できませんでした。電波の良い場所でもう一度お試しください。", "Couldn't get your location. Please try again somewhere with a better signal."));
     }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 });
   });
 
   // ===== ページ下の一覧・リンク集（店舗ページ・エリアページへ） =====
   function renderAllTable() {
-    document.getElementById("list-caption").textContent = `${CUR[state.cur].ja}（${dirJa()}）の手数料率の目安が低い順です。店舗名から各店舗のページを開けます。`;
+    document.getElementById("list-caption").textContent = EN
+      ? `Sorted by markup for ${curName(CUR[state.cur])} (${dirJa()}), lowest first. Tap a shop name to open its page.`
+      : `${CUR[state.cur].ja}（${dirJa()}）の手数料率の目安が低い順です。店舗名から各店舗のページを開けます。`;
     const rows = open.filter(visible).map((s) => ({ s, fee: feeOf(s) })).sort((a, b) => (a.fee ?? Infinity) - (b.fee ?? Infinity));
     document.getElementById("all-rows").innerHTML = rows.map(({ s, fee }) => {
       const b = bucket(fee), rec = latest[s.id];
-      return `<tr><td><a href="${pageUrl(s)}">${esc(s.name.ja)}</a><span class="chain">${esc(chainName(s))}</span></td>
-        <td>${esc(areaById[s.area_id]?.name.ja || "")}<span class="chain">${esc(stationText(s).split("／")[0])}</span></td>
+      return `<tr><td><a href="${pageUrl(s)}">${esc(nm(s.name))}</a><span class="chain">${esc(chainName(s))}</span></td>
+        <td>${esc(nm(areaById[s.area_id]?.name))}<span class="chain">${esc(stationText(s).split(SEP)[0])}</span></td>
         <td><span class="badge" style="background:${b.color}">${b.label}</span></td>
         <td>${starsHtml(s.google_rating) || "—"}</td>
-        <td class="num">${rec?.checked_at ? esc(rec.checked_at.slice(0, 10).replaceAll("-", "/")) : "—"}</td></tr>`;
+        <td class="num">${rec?.checked_at ? esc(fmtDate(rec.checked_at)) : "—"}</td></tr>`;
     }).join("");
   }
   document.getElementById("area-grid").innerHTML = usedAreas.map((a) =>
-    `<a href="/area/${encodeURIComponent(a.id)}/"><strong>${esc(a.name.ja)}の両替所</strong><span class="num">${counts[a.id]}店舗</span></a>`).join("");
+    `<a href="${BASE}/area/${encodeURIComponent(a.id)}/"><strong>${EN ? esc(nm(a.name)) : esc(a.name.ja) + "の両替所"}</strong><span class="num">${counts[a.id]}${t("店舗", " shops")}</span></a>`).join("");
   const chainCounts = {};
-  open.forEach((s) => s.chain_id && (chainCounts[s.chain_id] = (chainCounts[s.chain_id] || 0) + 1));
+  open.filter((s) => !(EN && s.services?.sell_foreign === false)).forEach((s) => s.chain_id && (chainCounts[s.chain_id] = (chainCounts[s.chain_id] || 0) + 1));
   document.getElementById("chain-grid").innerHTML = chains.filter((c) => chainCounts[c.id]).sort((a, b) => chainCounts[b.id] - chainCounts[a.id]).map((c) =>
-    `<a href="/chain/${encodeURIComponent(c.id)}/"><strong>${esc(c.name.ja)}</strong><span class="num">${chainCounts[c.id]}店舗</span></a>`).join("");
+    `<a href="${BASE}/chain/${encodeURIComponent(c.id)}/"><strong>${esc(nm(c.name))}</strong><span class="num">${chainCounts[c.id]}${t("店舗", chainCounts[c.id] === 1 ? " shop" : " shops")}</span></a>`).join("");
 
 
   // ===================== 路線図（山手線＋空港アクセス） =====================
@@ -1026,7 +1079,7 @@ async function main() {
   const airportsOf = (id) => ["NRT", "HND"].filter((k) => ROUTES[k].areas.includes(id));
   // エリアの店舗数と一番お得な手数料率（通貨・方向・営業中の絞り込みを反映）
   function areaStat(id) {
-    const list = open.filter((s) => s.area_id === id && (!state.openOnly || openStatus(s) === "open"));
+    const list = open.filter((s) => s.area_id === id && canUse(s) && (!state.openOnly || openStatus(s) === "open"));
     const fees = list.map((s) => feeOf(s)).filter((f) => f != null);
     return { count: list.length, best: fees.length ? Math.min(...fees) : null };
   }
@@ -1039,8 +1092,8 @@ async function main() {
     const color = (c) => getComputedStyle(document.documentElement).getPropertyValue(c.replace(/var\((.*)\)/, "$1")).trim() || c;
     return `<g aria-hidden="true">
       <rect x="${x}" y="${y}" width="262" height="${58 + items.length * 28}" rx="8" fill="#fff" stroke="#BDBDBD" stroke-width="1"/>
-      <text x="${x + 14}" y="${y + 24}" font-size="14" font-weight="900" fill="#171717">手数料率の目安</text>
-      <text x="${x + 14}" y="${y + 40}" font-size="11" fill="#666">色＝エリアで一番お得な店　数字＝店舗数</text>
+      <text x="${x + 14}" y="${y + 24}" font-size="14" font-weight="900" fill="#171717">${t("手数料率の目安", "Markup vs. mid-market")}</text>
+      <text x="${x + 14}" y="${y + 40}" font-size="11" fill="#666">${t("色＝エリアで一番お得な店　数字＝店舗数", "Color = best shop in area · Number = shops")}</text>
       ${items.map((b, i) => `<rect x="${x + 14}" y="${y + 52 + i * 28}" width="18" height="18" rx="3" fill="${color(b.color)}"/>
         <text x="${x + 42}" y="${y + 66 + i * 28}" font-size="14" font-weight="700" fill="#171717">${b.label}</text>`).join("")}
     </g>`;
@@ -1048,7 +1101,7 @@ async function main() {
 
   function renderLine() {
     const lg = document.getElementById("line-legend");
-    if (lg) lg.innerHTML = `<b>手数料率の目安（四角の色＝エリアで一番お得な店）</b>` +
+    if (lg) lg.innerHTML = `<b>${t("手数料率の目安（四角の色＝エリアで一番お得な店）", "Markup vs. mid-market rate (square color = best shop in the area)")}</b>` +
       [...BUCKETS, NO_DATA].map((b) => `<span><i style="background:${b.color}"></i>${b.label}</span>`).join("");
     const box = document.getElementById("line-svg-box");
     if (!box) return;
@@ -1067,38 +1120,39 @@ async function main() {
       const a = areaById[id];
       if (!a || !counts[id]) continue;
       const st = areaStat(id), b = bucket(st.best), z = TAG_SIZE[TIER[id] || "S"];
-      const name = a.name.ja.replace("・", "／");
+      const name = EN ? nm(a.name) : a.name.ja.replace("・", "／");
       const w = Math.round(textW(name, z.fs) + z.pad), total = w + z.r * 2 - 6;
       const lx = x - total / 2, ly = y - z.h / 2, bx = lx + w + z.r - 6;
       const sel = state.area === id, dim = route && !route.includes(id);
-      const air = airportsOf(id).map((k) => k === "NRT" ? "成田" : "羽田").join("・");
+      const air = airportsOf(id).map((k) => k === "NRT" ? t("成田", "Narita") : t("羽田", "Haneda")).join(t("・", " / "));
       tags += `<g class="area${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}" data-area="${esc(id)}" role="button" tabindex="0"
-          aria-label="${esc(a.name.ja)} ${st.count}店舗、一番お得 ${b.label}${air ? "、" + air + "空港へのルート上" : ""}">
+          aria-label="${EN ? `${esc(nm(a.name))}: ${st.count} shops, best ${b.label}${air ? ", on the way to " + air + " Airport" : ""}`
+            : `${esc(a.name.ja)} ${st.count}店舗、一番お得 ${b.label}${air ? "、" + air + "空港へのルート上" : ""}`}">
         <rect class="box" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="${z.h}" rx="4" fill="#fff" stroke="#171717" stroke-width="${TIER[id] === "L" ? 3.5 : 2}"/>
         <text class="nm" x="${(lx + z.pad / 2).toFixed(1)}" y="${(y + z.fs * 0.36).toFixed(1)}" font-size="${z.fs}" font-weight="${TIER[id] ? 900 : 700}" fill="#171717">${esc(name)}</text>
         <rect x="${(bx - z.r).toFixed(1)}" y="${(y - z.r).toFixed(1)}" width="${z.r * 2}" height="${z.r * 2}" rx="3" fill="${b.color}" stroke="#fff" stroke-width="2"/>
         <text x="${bx.toFixed(1)}" y="${(y + z.r * 0.38).toFixed(1)}" font-size="${Math.round(z.r * 1.05)}" font-weight="900" fill="#fff" text-anchor="middle">${st.count}</text>
-        <title>${esc(a.name.ja)}：${st.count}店舗（一番お得 ${b.label}）</title>
+        <title>${EN ? `${esc(nm(a.name))}: ${st.count} shops (best ${b.label})` : `${esc(a.name.ja)}：${st.count}店舗（一番お得 ${b.label}）`}</title>
       </g>`;
     }
-    const apt = (k, [x, y], label) => `<g class="airport${state.route === k ? " is-sel" : ""}" data-route="${k}" role="button" tabindex="0" aria-label="${label}へ向かうルート上の両替所を見る">
+    const apt = (k, [x, y], label) => `<g class="airport${state.route === k ? " is-sel" : ""}" data-route="${k}" role="button" tabindex="0" aria-label="${EN ? "See exchange shops on the way to " + label : label + "へ向かうルート上の両替所を見る"}">
         <rect x="${x - 80}" y="${y - 24}" width="160" height="48" rx="4" fill="#183B56"/>
         <text x="${x}" y="${y + 7}" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">✈ ${label}</text></g>`;
-    box.innerHTML = `<svg class="line-svg" viewBox="0 0 ${LINE_W} ${LINE_H}" role="img" aria-label="山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。">
+    box.innerHTML = `<svg class="line-svg" viewBox="0 0 ${LINE_W} ${LINE_H}" role="img" aria-label="${t("山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。", "Route map of the JR Yamanote Line and airport access. Tap an area to list its exchange shops.")}">
       <polyline points="${ptsStr(pinkA)}" fill="none" stroke="#E85298" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
       <polyline points="${ptsStr([nihonbashi, pinkEnd])}" fill="none" stroke="#E85298" stroke-width="14" stroke-linecap="round"/>
       <polyline points="${ptsStr(blue)}" fill="none" stroke="#123C7C" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" opacity="${op(state.route !== "HND")}"/>
       <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#80C241" stroke-width="20"/>
       <line x1="${P.shinjuku[0].toFixed(1)}" y1="${CY}" x2="${P["tokyo-station"][0].toFixed(1)}" y2="${CY}" stroke="#F15A22" stroke-width="14" stroke-linecap="round" opacity="${op(!route)}"/>
-      <text x="${CX}" y="${CY - 18}" font-size="15" fill="#B9440F" font-weight="700" text-anchor="middle">JR中央線</text>
-      <text x="${CX}" y="${CY - RY + 52}" font-size="15" fill="#4C7F25" font-weight="700" text-anchor="middle">JR山手線</text>
-      <text x="${nip[0] + 18}" y="${NRT[1] - 36}" font-size="15" fill="#123C7C" font-weight="700">京成スカイライナー</text>
-      <text x="${((nihonbashi[0] + pinkEnd[0]) / 2 + 40).toFixed(1)}" y="${((nihonbashi[1] + pinkEnd[1]) / 2 + 78).toFixed(1)}" font-size="15" fill="#B8326F" font-weight="700">都営浅草線・京成線</text>
-      <text x="${hnd[0] - 96}" y="${hnd[1] + 6}" font-size="15" fill="#B8326F" font-weight="700" text-anchor="end">京急線</text>
+      <text x="${CX}" y="${CY - 18}" font-size="15" fill="#B9440F" font-weight="700" text-anchor="middle">${t("JR中央線", "JR Chuo Line")}</text>
+      <text x="${CX}" y="${CY - RY + 52}" font-size="15" fill="#4C7F25" font-weight="700" text-anchor="middle">${t("JR山手線", "JR Yamanote Line")}</text>
+      <text x="${nip[0] + 18}" y="${NRT[1] - 36}" font-size="15" fill="#123C7C" font-weight="700">${t("京成スカイライナー", "Keisei Skyliner")}</text>
+      <text x="${((nihonbashi[0] + pinkEnd[0]) / 2 + 40).toFixed(1)}" y="${((nihonbashi[1] + pinkEnd[1]) / 2 + 78).toFixed(1)}" font-size="15" fill="#B8326F" font-weight="700">${t("都営浅草線・京成線", "Toei Asakusa / Keisei Line")}</text>
+      <text x="${hnd[0] - 96}" y="${hnd[1] + 6}" font-size="15" fill="#B8326F" font-weight="700" text-anchor="end">${t("京急線", "Keikyu Line")}</text>
       ${tags}
       ${legendSvg()}
-      ${apt("NRT", NRT, "成田空港")}
-      ${apt("HND", hnd, "羽田空港")}
+      ${apt("NRT", NRT, t("成田空港", "Narita"))}
+      ${apt("HND", hnd, t("羽田空港", "Haneda"))}
     </svg>`;
 
     // スマホ用：縦の路線図
@@ -1106,12 +1160,12 @@ async function main() {
     ul.innerHTML = LIST_ORDER.filter((id) => counts[id] && areaById[id]).map((id) => {
       const st = areaStat(id), b = bucket(st.best), a = areaById[id];
       const dim = route && !route.includes(id);
-      const air = airportsOf(id).map((k) => `<span class="air">✈ ${k === "NRT" ? "成田" : "羽田"}</span>`).join("");
+      const air = airportsOf(id).map((k) => `<span class="air">✈ ${k === "NRT" ? t("成田", "Narita") : t("羽田", "Haneda")}</span>`).join("");
       return `<li class="${BRANCH.has(id) ? "branch " : ""}${dim ? "is-dim " : ""}${state.area === id ? "is-sel" : ""}">
         <button type="button" data-area="${esc(id)}">
           <span class="rail"><span class="node" style="background:${b.color}"></span></span>
-          <span><span class="nm">${esc(a.name.ja)}</span><span class="sub2">${air}${BRANCH.has(id) ? "都営浅草線" : ""}</span></span>
-          <span class="right num">${st.count}店舗<br><span class="badge" style="background:${b.color}">${b.label}</span></span>
+          <span><span class="nm">${esc(nm(a.name))}</span><span class="sub2">${air}${BRANCH.has(id) ? t("都営浅草線", "Toei Asakusa Line") : ""}</span></span>
+          <span class="right num">${st.count}${t("店舗", " shops")}<br><span class="badge" style="background:${b.color}">${b.label}</span></span>
         </button></li>`;
     }).join("");
     document.querySelectorAll(".route-btn").forEach((x) => x.setAttribute("aria-pressed", state.route === x.dataset.route));
@@ -1120,11 +1174,12 @@ async function main() {
   // 路線図表示で何も選んでいないとき：エリアごとの一番お得な手数料率
   function renderAreaOverview() {
     const rows = usedAreas.map((a) => ({ a, st: areaStat(a.id) })).sort((x, y) => (x.st.best ?? Infinity) - (y.st.best ?? Infinity));
-    head.innerHTML = `<h2>エリアから選ぶ</h2><span class="sub">${esc(CUR[state.cur].ja)}（${dirJa()}）で一番お得な店舗の手数料率${state.openOnly ? "（いま営業中）" : ""}</span>`;
+    head.innerHTML = EN ? `<h2>Choose an area</h2><span class="sub">Lowest markup in each area for ${esc(curName(CUR[state.cur]))} (${dirJa()})${state.openOnly ? " (open now)" : ""}</span>`
+      : `<h2>エリアから選ぶ</h2><span class="sub">${esc(CUR[state.cur].ja)}（${dirJa()}）で一番お得な店舗の手数料率${state.openOnly ? "（いま営業中）" : ""}</span>`;
     body.innerHTML = `<ul class="area-over">${rows.map(({ a, st }) => {
       const b = bucket(st.best);
-      const air = airportsOf(a.id).map((k) => k === "NRT" ? "✈成田" : "✈羽田").join(" ");
-      return `<li><button type="button" data-area-pick="${esc(a.id)}"><span><span class="nm">${esc(a.name.ja)}</span><br><span class="sub2 num">${st.count}店舗${air ? "　" + air : ""}</span></span>
+      const air = airportsOf(a.id).map((k) => k === "NRT" ? t("✈成田", "✈Narita") : t("✈羽田", "✈Haneda")).join(" ");
+      return `<li><button type="button" data-area-pick="${esc(a.id)}"><span><span class="nm">${esc(nm(a.name))}</span><br><span class="sub2 num">${st.count}${t("店舗", " shops")}${air ? t("　", "  ") + air : ""}</span></span>
         <span class="badge" style="background:${b.color}">${b.label}</span></button></li>`;
     }).join("")}</ul>`;
   }
@@ -1248,7 +1303,7 @@ async function main() {
 
 main().catch((err) => {
   document.getElementById("panel-body").innerHTML =
-    `<p class="empty">データを読み込めませんでした。ファイルを直接開かず、簡易サーバー（py -m http.server 8000）を起動して http://localhost:8000 を開いてください。<br>${esc(err.message)}</p>`;
+    `<p class="empty">${EN ? "Couldn't load the data. Please reload the page." : "データを読み込めませんでした。ファイルを直接開かず、簡易サーバー（py -m http.server 8000）を起動して http://localhost:8000 を開いてください。"}<br>${esc(err.message)}</p>`;
 });
 </script>
 </body>

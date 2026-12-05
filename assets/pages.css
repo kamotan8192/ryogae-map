@@ -56,4 +56,11 @@ footer a{color:#fff}
 .leaflet-div-icon{background:none;border:none}
 .leaflet-popup-content-wrapper{border-radius:8px;box-shadow:none;border:1px solid var(--line2)}
 .leaflet-popup-content{font-size:14px}
-@media (max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:24px}.links{columns:1}.site-header nav{display:none}dl.info{grid-template-columns:7em 1fr}}
+.site-header nav a.lang{color:var(--brand);font-weight:700}
+html[lang=en] body{font-family:"Inter","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+html[lang=en] h1,html[lang=en] h2{font-feature-settings:normal;letter-spacing:-.01em}
+.about h2{scroll-margin-top:16px}
+.about dl.formula{display:grid;grid-template-columns:9em 1fr;gap:6px 14px;margin:12px 0;padding:14px 16px;background:var(--soft);border-radius:8px;font-size:15px}
+.about dl.formula dt{font-weight:700}.about dl.formula dd{margin:0}
+.legend-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:24px}.links{columns:1}.site-header nav a{display:none}.site-header nav a.lang{display:inline;margin-left:0}dl.info{grid-template-columns:7em 1fr}.about dl.formula{grid-template-columns:1fr}}

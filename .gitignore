@@ -1,6 +1,6 @@
-# レートの金額が入っているので公開しない
-ryogae-map-input.xlsx
+# レートの金額が入っているので公開しない（ファイル名を変えても除外されるように *.xlsx）
+*.xlsx
 ~$*.xlsx
-excel_to_json.py
-build_pages.py
+# 変換スクリプトも公開しない
+*.py
 __pycache__/
