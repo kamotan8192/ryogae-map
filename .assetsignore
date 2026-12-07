@@ -9,3 +9,6 @@ wrangler.jsonc
 !robots.txt
 __pycache__
 node_modules
+
+# 記事本文の元ファイル（ビルドでページに組み込まれる）
+articles

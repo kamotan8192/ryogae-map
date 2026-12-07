@@ -121,7 +121,7 @@
   },
   {
     "store_id": "shinwa-exchange-asakusa",
-    "checked_at": null,
+    "checked_at": "2026-12-03T00:00:00+09:00",
     "source": "web",
     "note": "https://shinwa-exchange.jp/",
     "fees": {

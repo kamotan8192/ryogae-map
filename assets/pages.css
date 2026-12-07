@@ -70,4 +70,9 @@ html[lang=en] h1,html[lang=en] h2{font-feature-settings:normal;letter-spacing:-.
 .author-photos{margin-top:22px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .author-photos .photo{height:auto;aspect-ratio:4/3}
 @media (max-width:760px){.author{grid-template-columns:1fr}.author-photo{max-width:260px}}
+/* エリア・チェーンページの記事本文 */
+.article{margin-top:28px}.article h3{font-size:18px;margin:26px 0 6px;color:var(--ink)}
+.article .quick{margin:18px 0;padding:16px 18px;border:2px solid var(--brand);border-radius:10px}
+.article .quick ul{margin:6px 0 0;padding-left:1.2em}.article .photos{margin:12px 0}
+.article dl.info{margin:10px 0}
 @media (max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:24px}.links{columns:1}.site-header nav a{display:none}.site-header nav a.lang{display:inline;margin-left:0}dl.info{grid-template-columns:7em 1fr}.about dl.formula{grid-template-columns:1fr}}
