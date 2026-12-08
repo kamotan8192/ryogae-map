@@ -629,89 +629,89 @@
   },
   {
     "store_id": "access-ticket-shinbashi",
-    "checked_at": "2026-12-01T16:04:00+09:00",
+    "checked_at": "2026-12-08T15:30:00+09:00",
     "source": "store",
     "note": "",
     "fees": {
       "USD": {
-        "buy": -0.53,
-        "sell": 1.58
+        "buy": -0.5,
+        "sell": 1.67
       },
       "EUR": {
-        "buy": -0.53,
-        "sell": 1.68
+        "buy": -0.19,
+        "sell": 1.4
       },
       "CNY": {
-        "buy": -1.67,
-        "sell": 16.6
+        "buy": -1.58,
+        "sell": 16.91
       },
       "GBP": {
-        "buy": 0.12,
-        "sell": 1.22
+        "buy": 0.25,
+        "sell": 1.08
       },
       "TWD": {
         "buy": 0.41,
         "sell": 2.67
       },
       "KRW": {
-        "buy": -1.33,
-        "sell": 1.66
+        "buy": -0.08,
+        "sell": 2.62
       },
       "SGD": {
-        "buy": -0.16,
-        "sell": 1.82
+        "buy": -0.4,
+        "sell": 2.06
       },
       "AUD": {
-        "buy": -0.45,
-        "sell": 2.45
+        "buy": -0.2,
+        "sell": 2.3
       },
       "NZD": {
-        "buy": -0.29,
-        "sell": 2.59
+        "buy": -0.15,
+        "sell": 2.57
       }
     }
   },
   {
     "store_id": "access-ticket-new-shinbashi",
-    "checked_at": "2026-12-01T16:04:00+09:00",
+    "checked_at": "2026-12-08T15:30:00+09:00",
     "source": "store",
     "note": "",
     "fees": {
       "USD": {
-        "buy": -0.53,
-        "sell": 1.58
+        "buy": -0.5,
+        "sell": 1.67
       },
       "EUR": {
-        "buy": -0.53,
-        "sell": 1.68
+        "buy": -0.19,
+        "sell": 1.4
       },
       "CNY": {
-        "buy": -1.67,
-        "sell": 16.6
+        "buy": -1.58,
+        "sell": 16.91
       },
       "GBP": {
-        "buy": 0.12,
-        "sell": 1.22
+        "buy": 0.25,
+        "sell": 1.08
       },
       "TWD": {
         "buy": 0.41,
         "sell": 2.67
       },
       "KRW": {
-        "buy": -1.33,
-        "sell": 1.66
+        "buy": -0.08,
+        "sell": 2.62
       },
       "SGD": {
-        "buy": -0.16,
-        "sell": 1.82
+        "buy": -0.4,
+        "sell": 2.06
       },
       "AUD": {
-        "buy": -0.45,
-        "sell": 2.45
+        "buy": -0.2,
+        "sell": 2.3
       },
       "NZD": {
-        "buy": -0.29,
-        "sell": 2.59
+        "buy": -0.15,
+        "sell": 2.57
       }
     }
   },
@@ -757,81 +757,89 @@
   },
   {
     "store_id": "marutoku-ticket-shinbashi",
-    "checked_at": "2026-12-01T16:04:00+09:00",
+    "checked_at": "2026-12-08T15:30:00+09:00",
     "source": "store",
     "note": "",
     "fees": {
       "USD": {
-        "buy": -0.08,
-        "sell": 1.14
+        "buy": -0.11,
+        "sell": 1.67
       },
       "EUR": {
-        "buy": 0.45,
-        "sell": 1.33
+        "buy": 0.81,
+        "sell": 0.97
       },
       "CNY": {
-        "buy": 0.83,
-        "sell": 3.34
+        "buy": 0.66,
+        "sell": 3.49
       },
       "GBP": {
-        "buy": 0.69,
-        "sell": 1.08
+        "buy": 0.78,
+        "sell": 0.99
       },
       "TWD": {
-        "buy": null,
-        "sell": -0.62
+        "buy": 3.9,
+        "sell": -0.82
       },
       "KRW": {
-        "buy": 0.66,
-        "sell": 2.57
+        "buy": 0.41,
+        "sell": 2.78
+      },
+      "SGD": {
+        "buy": 0.33,
+        "sell": 1.63
       },
       "AUD": {
-        "buy": 0.05,
-        "sell": 2.31
+        "buy": 0.26,
+        "sell": 2.11
       },
       "NZD": {
-        "buy": 1.42,
-        "sell": 2.5
+        "buy": 1.6,
+        "sell": 2.32
       }
     }
   },
   {
     "store_id": "kounan-ticket-new-shinbashi-building",
-    "checked_at": "2026-11-29T10:10:00+09:00",
-    "source": "web",
+    "checked_at": "2026-12-08T15:30:00+09:00",
+    "source": "sotre",
     "note": "甲南チケット本部のレート（店舗では異なる場合あり）。実際のレート＝三菱UFJ銀行 公表仲値（TTM）2026/11/27。台湾ドルはTTMの公表がないため空欄。",
     "fees": {
       "USD": {
-        "buy": 0.91,
-        "sell": 1.79
+        "buy": 0.14,
+        "sell": 1.05
       },
       "EUR": {
-        "buy": 1.11,
-        "sell": 1.75
+        "buy": 0.98,
+        "sell": 0.91
       },
       "CNY": {
-        "buy": 3.64,
-        "sell": 8.86
+        "buy": 1.45,
+        "sell": 2.74
       },
       "GBP": {
-        "buy": 5.02,
-        "sell": 2.15
+        "buy": 1.11,
+        "sell": 1.14
+      },
+      "TWD": {
+        "buy": null,
+        "sell": 2.46
       },
       "KRW": {
-        "buy": 12.05,
-        "sell": 12.72
+        "buy": 1.31,
+        "sell": 1.39
       },
       "SGD": {
-        "buy": 4.61,
-        "sell": 4.56
+        "buy": 0.96,
+        "sell": 1.4
       },
       "AUD": {
-        "buy": 8.59,
-        "sell": 9.1
+        "buy": 1.37,
+        "sell": 2.32
       },
       "NZD": {
-        "buy": 11.62,
-        "sell": 9.49
+        "buy": 1.45,
+        "sell": 2.93
       }
     }
   },
@@ -1113,17 +1121,17 @@
   },
   {
     "store_id": "ticket-hanbai-kaitori",
-    "checked_at": "2026-12-01T16:01:00+09:00",
+    "checked_at": "2026-12-08T15:25:00+09:00",
     "source": "store",
     "note": "",
     "fees": {
       "USD": {
-        "buy": -0.12,
-        "sell": 0.93
+        "buy": -0.24,
+        "sell": 1.05
       },
       "EUR": {
-        "buy": 0.58,
-        "sell": 1.03
+        "buy": 0.76,
+        "sell": 0.84
       }
     }
   },
@@ -1248,6 +1256,190 @@
       "CNY": {
         "buy": 0.33,
         "sell": 5.06
+      }
+    }
+  },
+  {
+    "store_id": "access-ticket-shinbashi",
+    "checked_at": "2026-12-01T16:04:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": -0.53,
+        "sell": 1.58
+      },
+      "EUR": {
+        "buy": -0.53,
+        "sell": 1.68
+      },
+      "CNY": {
+        "buy": -1.67,
+        "sell": 16.6
+      },
+      "GBP": {
+        "buy": 0.12,
+        "sell": 1.22
+      },
+      "TWD": {
+        "buy": 0.41,
+        "sell": 2.67
+      },
+      "KRW": {
+        "buy": -1.33,
+        "sell": 1.66
+      },
+      "SGD": {
+        "buy": -0.16,
+        "sell": 1.82
+      },
+      "AUD": {
+        "buy": -0.45,
+        "sell": 2.45
+      },
+      "NZD": {
+        "buy": -0.29,
+        "sell": 2.59
+      }
+    }
+  },
+  {
+    "store_id": "access-ticket-new-shinbashi",
+    "checked_at": "2026-12-01T16:04:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": -0.53,
+        "sell": 1.58
+      },
+      "EUR": {
+        "buy": -0.53,
+        "sell": 1.68
+      },
+      "CNY": {
+        "buy": -1.67,
+        "sell": 16.6
+      },
+      "GBP": {
+        "buy": 0.12,
+        "sell": 1.22
+      },
+      "TWD": {
+        "buy": 0.41,
+        "sell": 2.67
+      },
+      "KRW": {
+        "buy": -1.33,
+        "sell": 1.66
+      },
+      "SGD": {
+        "buy": -0.16,
+        "sell": 1.82
+      },
+      "AUD": {
+        "buy": -0.45,
+        "sell": 2.45
+      },
+      "NZD": {
+        "buy": -0.29,
+        "sell": 2.59
+      }
+    }
+  },
+  {
+    "store_id": "kounan-ticket-new-shinbashi-building",
+    "checked_at": "2026-11-29T10:10:00+09:00",
+    "source": "web",
+    "note": "甲南チケット本部のレート（店舗では異なる場合あり）。実際のレート＝三菱UFJ銀行 公表仲値（TTM）2026/11/27。台湾ドルはTTMの公表がないため空欄。",
+    "fees": {
+      "USD": {
+        "buy": 0.91,
+        "sell": 1.79
+      },
+      "EUR": {
+        "buy": 1.11,
+        "sell": 1.75
+      },
+      "CNY": {
+        "buy": 3.64,
+        "sell": 8.86
+      },
+      "GBP": {
+        "buy": 5.02,
+        "sell": 2.15
+      },
+      "KRW": {
+        "buy": 12.05,
+        "sell": 12.72
+      },
+      "SGD": {
+        "buy": 4.61,
+        "sell": 4.56
+      },
+      "AUD": {
+        "buy": 8.59,
+        "sell": 9.1
+      },
+      "NZD": {
+        "buy": 11.62,
+        "sell": 9.49
+      }
+    }
+  },
+  {
+    "store_id": "ticket-hanbai-kaitori",
+    "checked_at": "2026-12-01T16:01:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": -0.12,
+        "sell": 0.93
+      },
+      "EUR": {
+        "buy": 0.58,
+        "sell": 1.03
+      }
+    }
+  },
+  {
+    "store_id": "marutoku-ticket-shinbashi",
+    "checked_at": "2026-12-01T16:04:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": -0.08,
+        "sell": 1.14
+      },
+      "EUR": {
+        "buy": 0.45,
+        "sell": 1.33
+      },
+      "CNY": {
+        "buy": 0.83,
+        "sell": 3.34
+      },
+      "GBP": {
+        "buy": 0.69,
+        "sell": 1.08
+      },
+      "TWD": {
+        "buy": null,
+        "sell": -0.62
+      },
+      "KRW": {
+        "buy": 0.66,
+        "sell": 2.57
+      },
+      "AUD": {
+        "buy": 0.05,
+        "sell": 2.31
+      },
+      "NZD": {
+        "buy": 1.42,
+        "sell": 2.5
       }
     }
   }
