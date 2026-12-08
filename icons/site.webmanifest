@@ -1,5 +1,5 @@
 {
-  "name": "東京外貨両替所マップ",
+  "name": "Tokyo Exchange Map",
   "short_name": "両替マップ",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
