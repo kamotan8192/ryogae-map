@@ -75,4 +75,5 @@ html[lang=en] h1,html[lang=en] h2{font-feature-settings:normal;letter-spacing:-.
 .article .quick{margin:18px 0;padding:16px 18px;border:2px solid var(--brand);border-radius:10px}
 .article .quick ul{margin:6px 0 0;padding-left:1.2em}.article .photos{margin:12px 0}
 .article dl.info{margin:10px 0}
+.article figure{margin:16px 0}.article figure .note{margin-top:4px}
 @media (max-width:760px){.cols{grid-template-columns:1fr}h1{font-size:24px}.links{columns:1}.site-header nav a{display:none}.site-header nav a.lang{display:inline;margin-left:0}dl.info{grid-template-columns:7em 1fr}.about dl.formula{grid-template-columns:1fr}}
