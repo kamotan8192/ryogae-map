@@ -2505,6 +2505,13 @@
         "walk_min": 2,
         "station_en": "Tokyo",
         "exit_en": "Yaesu Central Exit"
+      },
+      {
+        "station": "八重洲地下街 No.24",
+        "exit": "1",
+        "walk_min": null,
+        "station_en": "Tokyo",
+        "exit_en": "Yaechika No.24"
       }
     ],
     "hours": {
@@ -2557,10 +2564,26 @@
     "google_rating": 4.6,
     "google_maps_url": "https://maps.app.goo.gl/d7JRYU7pAiEuPuQG8",
     "official_url": "https://www.travelex.co.jp/stores/yaechika/6002",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/travelex-yaechika-1.jpg",
+        "alt": "トラベレックスヤエチカ店は、八重洲の地下1階にあります。取り扱い通貨が多いのが特徴ですが、レートは良くはありません。",
+        "alt_en": "The Travelex Yaechika store is located on the basement first floor of Yaesu. It's known for handling many currencies, but the rates aren't great."
+      },
+      {
+        "file": "images/stores/travelex-yaechika-2.jpg",
+        "alt": "トラベレックスへの最寄の入口/出口はNo24です。グーグルマップで検索すると、正確な位置に表示されないケースがあるので注意が必要です。",
+        "alt_en": "The nearest entrance/exit to Travelex is No. 24. Be careful because if you search on Google Maps, it might not show the exact location."
+      },
+      {
+        "file": "images/stores/travelex-yaechika-3.jpg",
+        "alt": "トラベレックスのロゴが確認できます。",
+        "alt_en": "You can see the Travelex logo."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "八重洲地下街（ヤエチカ）内。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "ja": "八重洲地下街（ヤエチカ）内、地下1階に店舗があります。最寄りの入口は24番です。24番から地下に入り、左に曲がると、20ｍほど歩いたところに店舗があります。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
       "en": "In the Yaesu Underground Mall (Yaechika). LINE friends get a discount on the counter rate (not valid when paying by credit card)."
     },
     "status": "open",
@@ -5512,11 +5535,11 @@
     ],
     "blog_url": null,
     "comment": {
-      "ja": "JR新橋駅の駅名版がモチーフの看板のお店です。外貨の買い取りのレートが非常によく、海外帰りの日本人や訪日外国人におすすめの店舗です。また、外貨買い取りの自動販売機もあり、混雑を避けられるのもメリットです。窓口も2~3個ほどあるので、満足度が高い店舗です。筆者も、外貨買い取りの自動販売機を利用しています。日本人向けの案内ですが、ドル札に関kんしては、古銭でも受け取ってくれるようです。(レートはマイナス1円)大変サービスが良いですね。",
+      "ja": "JR新橋駅の駅名版がモチーフの看板のお店です。外貨の買い取りのレートが非常によく、海外帰りの日本人や訪日外国人におすすめの店舗です。また、外貨買い取りの自動販売機もあり、混雑を避けられるのもメリットです。窓口も2~3個ほどあるので、満足度が高い店舗です。筆者も、外貨買い取りの自動販売機を利用しています。日本人向けの案内ですが、ドル札に関しては、古銭でも受け取ってくれるようです。(レートはマイナス1円)大変サービスが良いですね。ニュージーランドドルの両替はできません。",
       "en": "Its sign is modeled on the JR Shimbashi Station name board. Excellent rates for changing foreign currency into yen — recommended for overseas visitors and for anyone with leftover foreign cash. A vending machine that buys foreign currency lets you skip the queue. With 2–3 counters, it's a very satisfying shop; we use the vending machine ourselves."
     },
     "status": "open",
-    "verified_at": "2026-12-01"
+    "verified_at": "2026-12-11"
   },
   {
     "id": "ticket-hanbai-kaitori",

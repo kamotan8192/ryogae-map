@@ -496,6 +496,50 @@
     }
   },
   {
+    "store_id": "travelex-yaechika",
+    "checked_at": "2026-12-11T12:20:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 2.69,
+        "sell": 7.03
+      },
+      "EUR": {
+        "buy": 3.64,
+        "sell": 7.41
+      },
+      "CNY": {
+        "buy": 11.66,
+        "sell": 19.47
+      },
+      "GBP": {
+        "buy": 8.39,
+        "sell": 11.53
+      },
+      "TWD": {
+        "buy": 15.98,
+        "sell": 19.47
+      },
+      "KRW": {
+        "buy": 15.67,
+        "sell": 24.53
+      },
+      "SGD": {
+        "buy": 10.58,
+        "sell": 14.28
+      },
+      "AUD": {
+        "buy": 12.97,
+        "sell": 15.34
+      },
+      "NZD": {
+        "buy": 15.75,
+        "sell": 21.67
+      }
+    }
+  },
+  {
     "store_id": "the-exchange-ginza",
     "checked_at": "2026-11-29T17:37:00+09:00",
     "source": "web",
@@ -1081,41 +1125,45 @@
   },
   {
     "store_id": "shimbashi-ticket",
-    "checked_at": "2026-12-01T16:01:00+09:00",
+    "checked_at": "2026-12-11T12:37:00+09:00",
     "source": "store",
     "note": "",
     "fees": {
       "USD": {
-        "buy": 0.09,
-        "sell": 0.99
+        "buy": 0.15,
+        "sell": 0.94
       },
       "EUR": {
-        "buy": 0.13,
-        "sell": 1.14
+        "buy": 0.55,
+        "sell": 1.02
       },
       "CNY": {
         "buy": 0.04,
-        "sell": 3.3
+        "sell": 3.6
       },
       "GBP": {
-        "buy": 0.22,
-        "sell": 1.22
+        "buy": 0.58,
+        "sell": 0.93
       },
       "TWD": {
-        "buy": 3.29,
-        "sell": 1.23
+        "buy": 3.28,
+        "sell": -0.82
       },
       "KRW": {
-        "buy": -0.08,
-        "sell": 2.49
+        "buy": -0.57,
+        "sell": 2.71
       },
       "SGD": {
-        "buy": -0.06,
-        "sell": 1.91
+        "buy": 0.18,
+        "sell": 1.78
       },
       "AUD": {
-        "buy": -0.35,
-        "sell": 2.31
+        "buy": 0.56,
+        "sell": 2.23
+      },
+      "NZD": {
+        "buy": 15.75,
+        "sell": null
       }
     }
   },
@@ -1440,6 +1488,46 @@
       "NZD": {
         "buy": 1.42,
         "sell": 2.5
+      }
+    }
+  },
+  {
+    "store_id": "shimbashi-ticket",
+    "checked_at": "2026-12-01T16:01:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 0.09,
+        "sell": 0.99
+      },
+      "EUR": {
+        "buy": 0.13,
+        "sell": 1.14
+      },
+      "CNY": {
+        "buy": 0.04,
+        "sell": 3.3
+      },
+      "GBP": {
+        "buy": 0.22,
+        "sell": 1.22
+      },
+      "TWD": {
+        "buy": 3.29,
+        "sell": 1.23
+      },
+      "KRW": {
+        "buy": -0.08,
+        "sell": 2.49
+      },
+      "SGD": {
+        "buy": -0.06,
+        "sell": 1.91
+      },
+      "AUD": {
+        "buy": -0.35,
+        "sell": 2.31
       }
     }
   }
