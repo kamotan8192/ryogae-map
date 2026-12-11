@@ -76,6 +76,50 @@
     }
   },
   {
+    "store_id": "shibuya-exchange",
+    "checked_at": "2026-12-12T01:12:00+09:00",
+    "source": "web",
+    "note": "https://shibuya.exchange/",
+    "fees": {
+      "USD": {
+        "buy": -0.01,
+        "sell": 1.5
+      },
+      "EUR": {
+        "buy": 0.06,
+        "sell": 1.67
+      },
+      "CNY": {
+        "buy": 0.87,
+        "sell": 4.92
+      },
+      "GBP": {
+        "buy": 0.7,
+        "sell": 1.18
+      },
+      "TWD": {
+        "buy": 1.84,
+        "sell": 3.28
+      },
+      "KRW": {
+        "buy": 1.72,
+        "sell": 4.84
+      },
+      "SGD": {
+        "buy": 0.2,
+        "sell": 2.29
+      },
+      "AUD": {
+        "buy": 0.49,
+        "sell": 2.66
+      },
+      "NZD": {
+        "buy": 0.66,
+        "sell": 3.39
+      }
+    }
+  },
+  {
     "store_id": "shinwa-exchange-ueno",
     "checked_at": null,
     "source": "web",
