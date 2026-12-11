@@ -4896,14 +4896,25 @@
     "google_rating": 4.0,
     "google_maps_url": "https://maps.app.goo.gl/4ThdsLAnfsoBTYaC7",
     "official_url": "https://d-ranger.jp/shop/tokyo-yaesu/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/dollar-ranger-yaesu-1.jpg",
+        "alt": "ドルレンジャー トフロム八重洲店は、日本橋側の道路に面している店舗です。",
+        "alt_en": "Dollar Ranger Tofrom Yaesu Store is a shop that faces the Nihonbashi side of the road."
+      },
+      {
+        "file": "images/stores/dollar-ranger-yaesu-2.jpg",
+        "alt": "チケットの販売だけでなく、買い取り価格を明示している特徴的な店舗です。",
+        "alt_en": "It's a unique shop that not only shows the ticket selling price but also clearly displays the buying price."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "",
-      "en": ""
+      "ja": "東京駅付近の外貨両替所で最もレートの良い店舗です。トフロム八重洲の日本橋側の道路に面しています。建物の中からアクセスできいないので注意です。最近、臨時休業日が多く、店のオーナーさんがグーグルマップに休業情報を更新してくれているので、こちらを確認すると良いでしょう。",
+      "en": "This is the currency exchange shop with the best rates near Tokyo Station. It's on the road on the Nihonbashi side of Tofrom Yaesu. Note that you can’t access it from inside the building. Lately, it’s been closed on many temporary holidays, so it’s a good idea to check Google Maps where the owner updates the closure information."
     },
     "status": "open",
-    "verified_at": null
+    "verified_at": "2026-11-29"
   },
   {
     "id": "yokohama-ticket-service-shinjuku-minamiguchi",
