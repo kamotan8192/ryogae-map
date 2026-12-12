@@ -121,353 +121,353 @@
   },
   {
     "store_id": "shinwa-exchange-ueno",
-    "checked_at": null,
+    "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
     "note": "https://shinwa-exchange.jp/",
     "fees": {
       "USD": {
-        "buy": -0.55,
-        "sell": 1.94
+        "buy": -0.31,
+        "sell": 2.09
       },
       "EUR": {
-        "buy": -0.56,
-        "sell": 1.98
+        "buy": 0.45,
+        "sell": 2.07
       },
       "CNY": {
-        "buy": -2.0,
+        "buy": 0.46,
         "sell": 5.05
       },
       "GBP": {
-        "buy": 0.29,
-        "sell": 2.6
+        "buy": 0.69,
+        "sell": 2.62
       },
       "TWD": {
-        "buy": 1.66,
-        "sell": 3.52
+        "buy": 1.85,
+        "sell": 2.87
       },
       "KRW": {
-        "buy": 0.17,
-        "sell": 4.58
+        "buy": 0.49,
+        "sell": 4.11
       },
       "SGD": {
-        "buy": -0.26,
-        "sell": 4.28
+        "buy": 0.35,
+        "sell": 3.73
       },
       "AUD": {
-        "buy": -0.3,
-        "sell": 4.69
+        "buy": 0.1,
+        "sell": 4.04
       },
       "NZD": {
-        "buy": 0.1,
-        "sell": 4.17
+        "buy": 0.05,
+        "sell": 7.3
       }
     }
   },
   {
     "store_id": "shinwa-exchange-asakusa",
-    "checked_at": "2026-12-03T00:00:00+09:00",
+    "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
     "note": "https://shinwa-exchange.jp/",
     "fees": {
       "USD": {
-        "buy": -0.55,
-        "sell": 1.94
+        "buy": -0.31,
+        "sell": 2.09
       },
       "EUR": {
-        "buy": -0.56,
-        "sell": 1.98
+        "buy": 0.45,
+        "sell": 2.07
       },
       "CNY": {
-        "buy": -2.0,
+        "buy": 0.46,
         "sell": 5.05
       },
       "GBP": {
-        "buy": 0.29,
-        "sell": 2.6
+        "buy": 0.69,
+        "sell": 2.62
       },
       "TWD": {
-        "buy": 1.66,
-        "sell": 3.52
+        "buy": 1.85,
+        "sell": 2.87
       },
       "KRW": {
-        "buy": 0.17,
-        "sell": 4.58
+        "buy": 0.49,
+        "sell": 4.11
       },
       "SGD": {
-        "buy": -0.26,
-        "sell": 4.28
+        "buy": 0.35,
+        "sell": 3.73
       },
       "AUD": {
-        "buy": -0.3,
-        "sell": 4.69
+        "buy": 0.1,
+        "sell": 4.04
       },
       "NZD": {
-        "buy": 0.1,
-        "sell": 4.17
+        "buy": 0.05,
+        "sell": 7.3
       }
     }
   },
   {
     "store_id": "wcs-marunouchi",
-    "checked_at": null,
+    "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
     "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
     "fees": {
       "USD": {
-        "buy": 1.97,
-        "sell": 2.61
+        "buy": 2.17,
+        "sell": 2.35
       },
       "EUR": {
-        "buy": 2.73,
-        "sell": 2.95
+        "buy": 2.59,
+        "sell": 3.1
       },
       "CNY": {
-        "buy": 8.14,
-        "sell": 11.06
+        "buy": 8.41,
+        "sell": 10.64
       },
       "GBP": {
-        "buy": 5.62,
-        "sell": 6.25
+        "buy": 5.86,
+        "sell": 6.04
       },
       "TWD": {
-        "buy": 10.56,
-        "sell": 11.18
+        "buy": 10.68,
+        "sell": 10.88
       },
       "KRW": {
-        "buy": 11.42,
-        "sell": 14.0
+        "buy": 12.17,
+        "sell": 12.91
       },
       "SGD": {
-        "buy": 4.6,
-        "sell": 6.3
+        "buy": 4.77,
+        "sell": 6.05
       },
       "AUD": {
-        "buy": 8.79,
-        "sell": 9.97
+        "buy": 9.0,
+        "sell": 9.91
       },
       "NZD": {
-        "buy": 10.0,
-        "sell": 10.32
+        "buy": 9.65,
+        "sell": 10.73
       }
     }
   },
   {
     "store_id": "wcs-matsuya-ginza",
-    "checked_at": "2026-11-27T10:00:00+09:00",
+    "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
     "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
     "fees": {
       "USD": {
-        "buy": 1.97,
-        "sell": 2.61
+        "buy": 2.17,
+        "sell": 2.35
       },
       "EUR": {
-        "buy": 2.73,
-        "sell": 2.95
+        "buy": 2.59,
+        "sell": 3.1
       },
       "CNY": {
-        "buy": 8.14,
-        "sell": 11.06
+        "buy": 8.41,
+        "sell": 10.64
       },
       "GBP": {
-        "buy": 5.62,
-        "sell": 6.25
+        "buy": 5.86,
+        "sell": 6.04
       },
       "TWD": {
-        "buy": 10.56,
-        "sell": 11.18
+        "buy": 10.68,
+        "sell": 10.88
       },
       "KRW": {
-        "buy": 11.42,
-        "sell": 14.0
+        "buy": 12.17,
+        "sell": 12.91
       },
       "SGD": {
-        "buy": 4.6,
-        "sell": 6.3
+        "buy": 4.77,
+        "sell": 6.05
       },
       "AUD": {
-        "buy": 8.79,
-        "sell": 9.97
+        "buy": 9.0,
+        "sell": 9.91
       },
       "NZD": {
-        "buy": 10.0,
-        "sell": 10.32
+        "buy": 9.65,
+        "sell": 10.73
       }
     }
   },
   {
     "store_id": "wcs-yurakucho",
-    "checked_at": "2026-11-27T10:00:00+09:00",
+    "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
     "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
     "fees": {
       "USD": {
-        "buy": 1.97,
-        "sell": 2.61
+        "buy": 2.17,
+        "sell": 2.35
       },
       "EUR": {
-        "buy": 2.73,
-        "sell": 2.95
+        "buy": 2.59,
+        "sell": 3.1
       },
       "CNY": {
-        "buy": 8.14,
-        "sell": 11.06
+        "buy": 8.41,
+        "sell": 10.64
       },
       "GBP": {
-        "buy": 5.62,
-        "sell": 6.25
+        "buy": 5.86,
+        "sell": 6.04
       },
       "TWD": {
-        "buy": 10.56,
-        "sell": 11.18
+        "buy": 10.68,
+        "sell": 10.88
       },
       "KRW": {
-        "buy": 11.42,
-        "sell": 14.0
+        "buy": 12.17,
+        "sell": 12.91
       },
       "SGD": {
-        "buy": 4.6,
-        "sell": 6.3
+        "buy": 4.77,
+        "sell": 6.05
       },
       "AUD": {
-        "buy": 8.79,
-        "sell": 9.97
+        "buy": 9.0,
+        "sell": 9.91
       },
       "NZD": {
-        "buy": 10.0,
-        "sell": 10.32
+        "buy": 9.65,
+        "sell": 10.73
       }
     }
   },
   {
     "store_id": "wcs-shibuya",
-    "checked_at": null,
+    "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
     "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
     "fees": {
       "USD": {
-        "buy": 1.97,
-        "sell": 2.61
+        "buy": 2.17,
+        "sell": 2.35
       },
       "EUR": {
-        "buy": 2.73,
-        "sell": 2.95
+        "buy": 2.59,
+        "sell": 3.1
       },
       "CNY": {
-        "buy": 8.14,
-        "sell": 11.06
+        "buy": 8.41,
+        "sell": 10.64
       },
       "GBP": {
-        "buy": 5.62,
-        "sell": 6.25
+        "buy": 5.86,
+        "sell": 6.04
       },
       "TWD": {
-        "buy": 10.56,
-        "sell": 11.18
+        "buy": 10.68,
+        "sell": 10.88
       },
       "KRW": {
-        "buy": 11.42,
-        "sell": 14.0
+        "buy": 12.17,
+        "sell": 12.91
       },
       "SGD": {
-        "buy": 4.6,
-        "sell": 6.3
+        "buy": 4.77,
+        "sell": 6.05
       },
       "AUD": {
-        "buy": 8.79,
-        "sell": 9.97
+        "buy": 9.0,
+        "sell": 9.91
       },
       "NZD": {
-        "buy": 10.0,
-        "sell": 10.32
+        "buy": 9.65,
+        "sell": 10.73
       }
     }
   },
   {
     "store_id": "wcs-shinjuku-nishiguchi",
-    "checked_at": null,
+    "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
     "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
     "fees": {
       "USD": {
-        "buy": 1.97,
-        "sell": 2.61
+        "buy": 2.17,
+        "sell": 2.35
       },
       "EUR": {
-        "buy": 2.73,
-        "sell": 2.95
+        "buy": 2.59,
+        "sell": 3.1
       },
       "CNY": {
-        "buy": 8.14,
-        "sell": 11.06
+        "buy": 8.41,
+        "sell": 10.64
       },
       "GBP": {
-        "buy": 5.62,
-        "sell": 6.25
+        "buy": 5.86,
+        "sell": 6.04
       },
       "TWD": {
-        "buy": 10.56,
-        "sell": 11.18
+        "buy": 10.68,
+        "sell": 10.88
       },
       "KRW": {
-        "buy": 11.42,
-        "sell": 14.0
+        "buy": 12.17,
+        "sell": 12.91
       },
       "SGD": {
-        "buy": 4.6,
-        "sell": 6.3
+        "buy": 4.77,
+        "sell": 6.05
       },
       "AUD": {
-        "buy": 8.79,
-        "sell": 9.97
+        "buy": 9.0,
+        "sell": 9.91
       },
       "NZD": {
-        "buy": 10.0,
-        "sell": 10.32
+        "buy": 9.65,
+        "sell": 10.73
       }
     }
   },
   {
     "store_id": "wcs-ueno-marui",
-    "checked_at": null,
+    "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
     "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
     "fees": {
       "USD": {
-        "buy": 1.97,
-        "sell": 2.61
+        "buy": 2.17,
+        "sell": 2.35
       },
       "EUR": {
-        "buy": 2.73,
-        "sell": 2.95
+        "buy": 2.59,
+        "sell": 3.1
       },
       "CNY": {
-        "buy": 8.14,
-        "sell": 11.06
+        "buy": 8.41,
+        "sell": 10.64
       },
       "GBP": {
-        "buy": 5.62,
-        "sell": 6.25
+        "buy": 5.86,
+        "sell": 6.04
       },
       "TWD": {
-        "buy": 10.56,
-        "sell": 11.18
+        "buy": 10.68,
+        "sell": 10.88
       },
       "KRW": {
-        "buy": 11.42,
-        "sell": 14.0
+        "buy": 12.17,
+        "sell": 12.91
       },
       "SGD": {
-        "buy": 4.6,
-        "sell": 6.3
+        "buy": 4.77,
+        "sell": 6.05
       },
       "AUD": {
-        "buy": 8.79,
-        "sell": 9.97
+        "buy": 9.0,
+        "sell": 9.91
       },
       "NZD": {
-        "buy": 10.0,
-        "sell": 10.32
+        "buy": 9.65,
+        "sell": 10.73
       }
     }
   },
@@ -585,133 +585,133 @@
   },
   {
     "store_id": "the-exchange-ginza",
-    "checked_at": "2026-11-29T17:37:00+09:00",
+    "checked_at": "2026-12-12T10:36:00+09:00",
     "source": "web",
     "note": "https://exchange-tokyo.com/ginza/",
     "fees": {
       "USD": {
-        "buy": -0.07,
-        "sell": 3.38
+        "buy": -0.06,
+        "sell": 2.5
       },
       "EUR": {
-        "buy": -0.01,
-        "sell": 3.38
+        "buy": -0.03,
+        "sell": 2.61
       },
       "CNY": {
-        "buy": 0.08,
-        "sell": 4.55
+        "buy": 0.25,
+        "sell": 2.9
       },
       "GBP": {
-        "buy": 0.29,
-        "sell": 2.91
+        "buy": 0.52,
+        "sell": 1.44
       },
       "TWD": {
-        "buy": 1.04,
-        "sell": 4.14
+        "buy": 1.23,
+        "sell": 2.67
       },
       "KRW": {
-        "buy": -0.25,
-        "sell": 3.92
+        "buy": 0.08,
+        "sell": 2.3
       },
       "SGD": {
-        "buy": 0.12,
-        "sell": 3.8
+        "buy": 0.11,
+        "sell": 2.34
       },
       "AUD": {
-        "buy": -0.16,
-        "sell": 4.13
+        "buy": 0.22,
+        "sell": 2.93
       },
       "NZD": {
-        "buy": 0.06,
-        "sell": 4.4
+        "buy": 0.03,
+        "sell": 3.6
       }
     }
   },
   {
     "store_id": "the-exchange-harajuku",
-    "checked_at": "2026-11-29T17:37:00+09:00",
+    "checked_at": "2026-12-12T10:36:00+09:00",
     "source": "web",
     "note": "https://exchange-tokyo.com/ginza/",
     "fees": {
       "USD": {
-        "buy": -0.07,
-        "sell": 3.38
+        "buy": -0.06,
+        "sell": 2.5
       },
       "EUR": {
-        "buy": -0.01,
-        "sell": 3.38
+        "buy": -0.03,
+        "sell": 2.61
       },
       "CNY": {
-        "buy": 0.08,
-        "sell": 4.55
+        "buy": 0.25,
+        "sell": 2.9
       },
       "GBP": {
-        "buy": 0.29,
-        "sell": 2.91
+        "buy": 0.52,
+        "sell": 1.44
       },
       "TWD": {
-        "buy": 1.04,
-        "sell": 4.14
+        "buy": 1.23,
+        "sell": 2.67
       },
       "KRW": {
-        "buy": -0.25,
-        "sell": 3.92
+        "buy": 0.08,
+        "sell": 2.3
       },
       "SGD": {
-        "buy": 0.12,
-        "sell": 3.8
+        "buy": 0.11,
+        "sell": 2.34
       },
       "AUD": {
-        "buy": -0.16,
-        "sell": 4.13
+        "buy": 0.22,
+        "sell": 2.93
       },
       "NZD": {
-        "buy": 0.06,
-        "sell": 4.4
+        "buy": 0.03,
+        "sell": 3.6
       }
     }
   },
   {
     "store_id": "interbank",
-    "checked_at": "2026-11-29T17:37:00+09:00",
+    "checked_at": "2026-12-12T10:36:00+09:00",
     "source": "web",
     "note": "https://www.interbank.co.jp/",
     "fees": {
       "USD": {
-        "buy": -0.04,
-        "sell": 1.41
+        "buy": -0.25,
+        "sell": 1.47
       },
       "EUR": {
-        "buy": 0.02,
-        "sell": 1.4
+        "buy": -0.01,
+        "sell": 1.43
       },
       "CNY": {
-        "buy": 0.08,
-        "sell": 2.59
+        "buy": 0.12,
+        "sell": 2.48
       },
       "GBP": {
-        "buy": 0.31,
-        "sell": 0.92
+        "buy": 0.46,
+        "sell": 0.96
       },
       "TWD": {
-        "buy": 0.62,
-        "sell": 2.28
+        "buy": 0.82,
+        "sell": 2.26
       },
       "KRW": {
-        "buy": -0.17,
-        "sell": 1.92
+        "buy": 0.41,
+        "sell": 1.32
       },
       "SGD": {
-        "buy": 0.12,
-        "sell": 1.84
+        "buy": 0.11,
+        "sell": 1.8
       },
       "AUD": {
-        "buy": -0.08,
-        "sell": 2.17
+        "buy": 0.12,
+        "sell": 2.13
       },
       "NZD": {
-        "buy": 0.1,
-        "sell": 2.44
+        "buy": 0.03,
+        "sell": 2.61
       }
     }
   },
@@ -1572,6 +1572,490 @@
       "AUD": {
         "buy": -0.35,
         "sell": 2.31
+      }
+    }
+  },
+  {
+    "store_id": "the-exchange-ginza",
+    "checked_at": "2026-11-29T17:37:00+09:00",
+    "source": "web",
+    "note": "https://exchange-tokyo.com/ginza/",
+    "fees": {
+      "USD": {
+        "buy": -0.07,
+        "sell": 3.38
+      },
+      "EUR": {
+        "buy": -0.01,
+        "sell": 3.38
+      },
+      "CNY": {
+        "buy": 0.08,
+        "sell": 4.55
+      },
+      "GBP": {
+        "buy": 0.29,
+        "sell": 2.91
+      },
+      "TWD": {
+        "buy": 1.04,
+        "sell": 4.14
+      },
+      "KRW": {
+        "buy": -0.25,
+        "sell": 3.92
+      },
+      "SGD": {
+        "buy": 0.12,
+        "sell": 3.8
+      },
+      "AUD": {
+        "buy": -0.16,
+        "sell": 4.13
+      },
+      "NZD": {
+        "buy": 0.06,
+        "sell": 4.4
+      }
+    }
+  },
+  {
+    "store_id": "the-exchange-harajuku",
+    "checked_at": "2026-11-29T17:37:00+09:00",
+    "source": "web",
+    "note": "https://exchange-tokyo.com/ginza/",
+    "fees": {
+      "USD": {
+        "buy": -0.07,
+        "sell": 3.38
+      },
+      "EUR": {
+        "buy": -0.01,
+        "sell": 3.38
+      },
+      "CNY": {
+        "buy": 0.08,
+        "sell": 4.55
+      },
+      "GBP": {
+        "buy": 0.29,
+        "sell": 2.91
+      },
+      "TWD": {
+        "buy": 1.04,
+        "sell": 4.14
+      },
+      "KRW": {
+        "buy": -0.25,
+        "sell": 3.92
+      },
+      "SGD": {
+        "buy": 0.12,
+        "sell": 3.8
+      },
+      "AUD": {
+        "buy": -0.16,
+        "sell": 4.13
+      },
+      "NZD": {
+        "buy": 0.06,
+        "sell": 4.4
+      }
+    }
+  },
+  {
+    "store_id": "interbank",
+    "checked_at": "2026-11-29T17:37:00+09:00",
+    "source": "web",
+    "note": "https://www.interbank.co.jp/",
+    "fees": {
+      "USD": {
+        "buy": -0.04,
+        "sell": 1.41
+      },
+      "EUR": {
+        "buy": 0.02,
+        "sell": 1.4
+      },
+      "CNY": {
+        "buy": 0.08,
+        "sell": 2.59
+      },
+      "GBP": {
+        "buy": 0.31,
+        "sell": 0.92
+      },
+      "TWD": {
+        "buy": 0.62,
+        "sell": 2.28
+      },
+      "KRW": {
+        "buy": -0.17,
+        "sell": 1.92
+      },
+      "SGD": {
+        "buy": 0.12,
+        "sell": 1.84
+      },
+      "AUD": {
+        "buy": -0.08,
+        "sell": 2.17
+      },
+      "NZD": {
+        "buy": 0.1,
+        "sell": 2.44
+      }
+    }
+  },
+  {
+    "store_id": "wcs-marunouchi",
+    "checked_at": null,
+    "source": "web",
+    "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
+    "fees": {
+      "USD": {
+        "buy": 1.97,
+        "sell": 2.61
+      },
+      "EUR": {
+        "buy": 2.73,
+        "sell": 2.95
+      },
+      "CNY": {
+        "buy": 8.14,
+        "sell": 11.06
+      },
+      "GBP": {
+        "buy": 5.62,
+        "sell": 6.25
+      },
+      "TWD": {
+        "buy": 10.56,
+        "sell": 11.18
+      },
+      "KRW": {
+        "buy": 11.42,
+        "sell": 14.0
+      },
+      "SGD": {
+        "buy": 4.6,
+        "sell": 6.3
+      },
+      "AUD": {
+        "buy": 8.79,
+        "sell": 9.97
+      },
+      "NZD": {
+        "buy": 10.0,
+        "sell": 10.32
+      }
+    }
+  },
+  {
+    "store_id": "wcs-matsuya-ginza",
+    "checked_at": null,
+    "source": "web",
+    "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
+    "fees": {
+      "USD": {
+        "buy": 1.97,
+        "sell": 2.61
+      },
+      "EUR": {
+        "buy": 2.73,
+        "sell": 2.95
+      },
+      "CNY": {
+        "buy": 8.14,
+        "sell": 11.06
+      },
+      "GBP": {
+        "buy": 5.62,
+        "sell": 6.25
+      },
+      "TWD": {
+        "buy": 10.56,
+        "sell": 11.18
+      },
+      "KRW": {
+        "buy": 11.42,
+        "sell": 14.0
+      },
+      "SGD": {
+        "buy": 4.6,
+        "sell": 6.3
+      },
+      "AUD": {
+        "buy": 8.79,
+        "sell": 9.97
+      },
+      "NZD": {
+        "buy": 10.0,
+        "sell": 10.32
+      }
+    }
+  },
+  {
+    "store_id": "wcs-yurakucho",
+    "checked_at": null,
+    "source": "web",
+    "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
+    "fees": {
+      "USD": {
+        "buy": 1.97,
+        "sell": 2.61
+      },
+      "EUR": {
+        "buy": 2.73,
+        "sell": 2.95
+      },
+      "CNY": {
+        "buy": 8.14,
+        "sell": 11.06
+      },
+      "GBP": {
+        "buy": 5.62,
+        "sell": 6.25
+      },
+      "TWD": {
+        "buy": 10.56,
+        "sell": 11.18
+      },
+      "KRW": {
+        "buy": 11.42,
+        "sell": 14.0
+      },
+      "SGD": {
+        "buy": 4.6,
+        "sell": 6.3
+      },
+      "AUD": {
+        "buy": 8.79,
+        "sell": 9.97
+      },
+      "NZD": {
+        "buy": 10.0,
+        "sell": 10.32
+      }
+    }
+  },
+  {
+    "store_id": "wcs-shibuya",
+    "checked_at": null,
+    "source": "web",
+    "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
+    "fees": {
+      "USD": {
+        "buy": 1.97,
+        "sell": 2.61
+      },
+      "EUR": {
+        "buy": 2.73,
+        "sell": 2.95
+      },
+      "CNY": {
+        "buy": 8.14,
+        "sell": 11.06
+      },
+      "GBP": {
+        "buy": 5.62,
+        "sell": 6.25
+      },
+      "TWD": {
+        "buy": 10.56,
+        "sell": 11.18
+      },
+      "KRW": {
+        "buy": 11.42,
+        "sell": 14.0
+      },
+      "SGD": {
+        "buy": 4.6,
+        "sell": 6.3
+      },
+      "AUD": {
+        "buy": 8.79,
+        "sell": 9.97
+      },
+      "NZD": {
+        "buy": 10.0,
+        "sell": 10.32
+      }
+    }
+  },
+  {
+    "store_id": "wcs-shinjuku-nishiguchi",
+    "checked_at": null,
+    "source": "web",
+    "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
+    "fees": {
+      "USD": {
+        "buy": 1.97,
+        "sell": 2.61
+      },
+      "EUR": {
+        "buy": 2.73,
+        "sell": 2.95
+      },
+      "CNY": {
+        "buy": 8.14,
+        "sell": 11.06
+      },
+      "GBP": {
+        "buy": 5.62,
+        "sell": 6.25
+      },
+      "TWD": {
+        "buy": 10.56,
+        "sell": 11.18
+      },
+      "KRW": {
+        "buy": 11.42,
+        "sell": 14.0
+      },
+      "SGD": {
+        "buy": 4.6,
+        "sell": 6.3
+      },
+      "AUD": {
+        "buy": 8.79,
+        "sell": 9.97
+      },
+      "NZD": {
+        "buy": 10.0,
+        "sell": 10.32
+      }
+    }
+  },
+  {
+    "store_id": "wcs-ueno-marui",
+    "checked_at": null,
+    "source": "web",
+    "note": "https://www.tokyo-card.co.jp/wcs/rate.php",
+    "fees": {
+      "USD": {
+        "buy": 1.97,
+        "sell": 2.61
+      },
+      "EUR": {
+        "buy": 2.73,
+        "sell": 2.95
+      },
+      "CNY": {
+        "buy": 8.14,
+        "sell": 11.06
+      },
+      "GBP": {
+        "buy": 5.62,
+        "sell": 6.25
+      },
+      "TWD": {
+        "buy": 10.56,
+        "sell": 11.18
+      },
+      "KRW": {
+        "buy": 11.42,
+        "sell": 14.0
+      },
+      "SGD": {
+        "buy": 4.6,
+        "sell": 6.3
+      },
+      "AUD": {
+        "buy": 8.79,
+        "sell": 9.97
+      },
+      "NZD": {
+        "buy": 10.0,
+        "sell": 10.32
+      }
+    }
+  },
+  {
+    "store_id": "shinwa-exchange-ueno",
+    "checked_at": null,
+    "source": "web",
+    "note": "https://shinwa-exchange.jp/",
+    "fees": {
+      "USD": {
+        "buy": -0.55,
+        "sell": 1.94
+      },
+      "EUR": {
+        "buy": -0.56,
+        "sell": 1.98
+      },
+      "CNY": {
+        "buy": -2.0,
+        "sell": 5.05
+      },
+      "GBP": {
+        "buy": 0.29,
+        "sell": 2.6
+      },
+      "TWD": {
+        "buy": 1.66,
+        "sell": 3.52
+      },
+      "KRW": {
+        "buy": 0.17,
+        "sell": 4.58
+      },
+      "SGD": {
+        "buy": -0.26,
+        "sell": 4.28
+      },
+      "AUD": {
+        "buy": -0.3,
+        "sell": 4.69
+      },
+      "NZD": {
+        "buy": 0.1,
+        "sell": 4.17
+      }
+    }
+  },
+  {
+    "store_id": "shinwa-exchange-asakusa",
+    "checked_at": "2026-12-03T00:00:00+09:00",
+    "source": "web",
+    "note": "https://shinwa-exchange.jp/",
+    "fees": {
+      "USD": {
+        "buy": -0.55,
+        "sell": 1.94
+      },
+      "EUR": {
+        "buy": -0.56,
+        "sell": 1.98
+      },
+      "CNY": {
+        "buy": -2.0,
+        "sell": 5.05
+      },
+      "GBP": {
+        "buy": 0.29,
+        "sell": 2.6
+      },
+      "TWD": {
+        "buy": 1.66,
+        "sell": 3.52
+      },
+      "KRW": {
+        "buy": 0.17,
+        "sell": 4.58
+      },
+      "SGD": {
+        "buy": -0.26,
+        "sell": 4.28
+      },
+      "AUD": {
+        "buy": -0.3,
+        "sell": 4.69
+      },
+      "NZD": {
+        "buy": 0.1,
+        "sell": 4.17
       }
     }
   }
