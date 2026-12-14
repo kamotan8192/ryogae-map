@@ -443,7 +443,7 @@ body{color:var(--body)}
 
 /* --- 路線図表示：高さを路線図に合わせて、下の余白をなくす --- */
 .explorer.is-line .line-view{height:auto;min-height:0;max-height:none}
-.explorer.is-line .panel{height:0;min-height:100%;max-height:none}
+@media (min-width:961px){.explorer.is-line .panel{height:0;min-height:100%;max-height:none}}  /* PCだけ。スマホは一覧を下に伸ばす */
 
 /* --- 文字：LINE Seed JP は太さ 400 と 700 だけ読み込む（900 などは 700 で表示される） --- */
 h1,h2,h3{letter-spacing:.02em}
@@ -538,6 +538,16 @@ h1,h2,h3{letter-spacing:.02em}
   .controls{gap:12px 10px}
   .seg button{padding:0 8px;font-size:13px}
   .controls .field:nth-child(2){min-width:110px}
+}
+/* --- 路線図表示：エリアを選んだあと「路線図に戻る」ボタン --- */
+.line-back{display:flex;align-items:center;width:100%;min-height:48px;padding:0 18px;border:0;border-bottom:2px solid var(--brand);background:var(--cream);color:var(--brand);font:700 15px/1.4 var(--font);text-align:left;cursor:pointer}
+.line-back:hover{background:#F6EBC2}
+.line-back[hidden]{display:none}
+@media (max-width:960px){
+  .explorer{overflow:clip}  /* 貼りつけ（sticky）を効かせるため */
+  .line-back{position:sticky;top:0;z-index:20;box-shadow:0 2px 0 rgba(23,59,86,.08)}
+  .line-svg-box{max-height:none}
+  .line-swipe{padding-top:8px}
 }
 </style>
 <script type="application/ld+json" id="ld-top">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Tokyo Exchange Map", "alternateName": ["東京外貨両替所マップ", "Tokyo Currency Exchange Map"], "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "en", "publisher": {"@type": "Organization", "name": "Tokyo Tech EXPRESS", "url": "https://tokyotech-express.com/"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "Where to Change Money in Tokyo? 57 Exchange Shops Compared (Dec 2026)", "url": "https://exchange-map.tokyotech-express.com/en/", "inLanguage": "en", "dateModified": "2026-12-14"}]</script>
@@ -642,6 +652,7 @@ h1,h2,h3{letter-spacing:.02em}
         <div class="map-hint" aria-hidden="true">Tap a pin or label to see the shop's details</div>
       </div>
       <aside class="panel" id="panel" aria-live="polite">
+        <button type="button" class="line-back" id="line-back" hidden></button>
         <div class="panel-head" id="panel-head"></div>
         <div class="panel-body" id="panel-body"></div>
       </aside>
@@ -1005,6 +1016,10 @@ async function main() {
   // ===== 右パネル =====
   const head = document.getElementById("panel-head"), body = document.getElementById("panel-body");
   function renderList() {
+    // 路線図でエリア（空港ルート）を選んでいるときは「路線図に戻る」を出す（スマホでは画面の上に貼りつく）
+    const back = document.getElementById("line-back");
+    back.hidden = !(state.view === "line" && (state.area || state.route));
+    back.textContent = t("← 路線図・エリア一覧に戻る", "← Back to the train map");
     if (state.selected) return;
     if (state.view === "line" && !state.area && !state.route) { renderAreaOverview(); return; }
     const bounds = map.getBounds();
@@ -1481,7 +1496,7 @@ async function main() {
       <text x="${((nihonbashi[0] + pinkEnd[0]) / 2 + 40).toFixed(1)}" y="${((nihonbashi[1] + pinkEnd[1]) / 2 + 78).toFixed(1)}" font-size="15" fill="#B8326F" font-weight="700">${t("都営浅草線・京成線", "Toei Asakusa / Keisei Line")}</text>
       <text x="${hnd[0] - 96}" y="${hnd[1] + 6}" font-size="15" fill="#B8326F" font-weight="700" text-anchor="end">${t("京急線", "Keikyu Line")}</text>
       ${tags}
-      ${legendSvg()}
+      ${NARROW.matches ? "" : legendSvg()}
       ${apt("NRT", NRT, t("成田空港", "Narita"))}
       ${apt("HND", hnd, t("羽田空港", "Haneda"))}
     </svg>`;
@@ -1546,6 +1561,11 @@ async function main() {
     heroLine.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && heroPick(e.target)) e.preventDefault(); });
   }
   const lineView = document.getElementById("line-view");
+  document.getElementById("line-back").addEventListener("click", () => {
+    state.area = null; state.route = null; state.selected = null;
+    map.closePopup(); renderAreaButtons(); refresh();
+    if (NARROW.matches) lineView.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   lineView.addEventListener("click", (e) => {
     const r = e.target.closest("[data-route]");
     if (r) { pickRoute(r.dataset.route); return; }
@@ -1561,7 +1581,7 @@ async function main() {
 
   // ===== 路線図の拡大・縮小（スマホ） =====
   const lbox = document.getElementById("line-svg-box");
-  let lineScale = 1;
+  let lineScale = 1, lineFitted = false;
   const lzMin = () => Math.min(1, (lbox.clientWidth || 360) / 780);  // 一番引くと横幅ぴったり
   const LZ_MAX = 2.6;
   function setLineScale(next, cx, cy) {
@@ -1610,7 +1630,7 @@ async function main() {
     }
     // 日本語版は地図、英語版は路線図が最初の表示。最初と違う方を選んだときだけ URL に #line / #map を付ける
     if (push) history.replaceState(null, "", v === (EN ? "map" : "line") ? "#" + v : location.pathname + location.search);
-    if (v === "line" && NARROW.matches) setTimeout(() => { setLineScale(lineScale); if (lineScale === 1) lbox.scrollLeft = 70; }, 50);
+    if (v === "line" && NARROW.matches) setTimeout(() => { if (!lineFitted) { lineFitted = true; setLineScale(lzMin()); } else setLineScale(lineScale); }, 50);
     refresh();
   }
   tabMap.addEventListener("click", () => setView("map"));
