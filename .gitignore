@@ -4,3 +4,6 @@
 # 変換スクリプトも公開しない
 *.py
 __pycache__/
+
+# Claudeが送った画像の保存先（公開しない）
+Claude outputs/

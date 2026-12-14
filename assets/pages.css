@@ -1,7 +1,7 @@
 
-:root{--ink:#171717;--body:#222;--sub:#666;--line:#E0E0E0;--line2:#BDBDBD;--soft:#F3F3F3;--brand:#183B56}
+:root{--ink:#16222D;--body:#59636D;--sub:#6E7781;--line:#E5E8EB;--line2:#D5DAE0;--soft:#F5F7F9;--brand:#173B56;--brand2:#285B7A;--accent:#D94A50}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--body);font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.85}
+body{margin:0;background:#fff;color:var(--body);font-family:"LINE Seed JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;font-size:16px;line-height:1.85}
 h1,h2,.brand{font-feature-settings:"palt" 1}
 a{color:var(--ink);text-underline-offset:3px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
@@ -9,19 +9,19 @@ a{color:var(--ink);text-underline-offset:3px}
 .site-header{background:#fff;border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;min-height:56px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--brand);text-decoration:none;font-weight:700;font-size:17px}
-.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#D7263D;color:#fff;font-weight:900;font-size:16px}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:16px}
 .site-header nav a{color:var(--sub);text-decoration:none;font-size:14px;margin-left:18px}
 .site-header nav a:hover{color:var(--ink);text-decoration:underline}
 .crumbs{font-size:13.5px;color:var(--sub);padding:18px 0 0}
 .crumbs ol{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px}
 .crumbs a{color:var(--sub)}
 .crumbs li+li::before{content:"›";margin-right:4px}
-h1{margin:8px 0 4px;font-size:30px;line-height:1.35;font-weight:900;color:var(--ink)}
+h1{margin:8px 0 4px;font-size:30px;line-height:1.35;font-weight:700;letter-spacing:.02em;color:var(--ink)}
 .lead{margin:0 0 4px;color:var(--sub);font-size:15px}
-h2{margin:44px 0 12px;font-size:21px;font-weight:700;color:var(--ink);padding-bottom:8px;border-bottom:2px solid var(--ink)}
+h2{margin:44px 0 12px;font-size:21px;font-weight:700;color:var(--ink);padding-bottom:8px;border-bottom:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:22px}
-.map{height:340px;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#EEE}
-.photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px}
+.map{height:340px;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#EEE}
+.photo{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:4px}
 .photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
 .photos figure{margin:0}.photos figcaption{font-size:14px;color:var(--sub);margin-top:4px}
 dl.info{display:grid;grid-template-columns:9em 1fr;gap:10px 14px;margin:0;font-size:15px}
@@ -42,25 +42,25 @@ td a:hover{text-decoration:underline}
 .stars b{font-weight:700;font-size:15px}
 .stars::before{content:"★";font-size:13px}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:4px;border:1.5px solid var(--ink);color:var(--ink);background:#fff;text-decoration:none;font-weight:500;font-size:15px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:4px;border:1px solid var(--brand);color:var(--brand);background:#fff;text-decoration:none;font-weight:700;font-size:15px}
 .btn:hover{background:var(--soft)}
-.btn-primary{background:var(--ink);color:#fff;font-weight:700}
-.btn-primary:hover{background:#333}
+.btn-primary{background:var(--brand);color:#fff;font-weight:700}
+.btn-primary:hover{background:var(--brand2);border-color:var(--brand2)}
 .note{font-size:13.5px;color:var(--sub);line-height:1.75}
-.comment{margin:22px 0 0;padding:14px 16px;background:var(--soft);border-radius:8px;font-size:15.5px}
+.comment{margin:22px 0 0;padding:14px 16px;background:var(--soft);border-radius:4px;font-size:15.5px}
 .links{columns:2;column-gap:28px;padding:0;list-style:none}
 .links li{break-inside:avoid;padding:5px 0}
 footer{margin-top:64px;background:var(--brand);color:#C9D4DE;font-size:13.5px;padding:20px 0}
 footer a{color:#fff}
 .pin{display:block;width:22px;height:30px}.pin svg{display:block}
 .leaflet-div-icon{background:none;border:none}
-.leaflet-popup-content-wrapper{border-radius:8px;box-shadow:none;border:1px solid var(--line2)}
+.leaflet-popup-content-wrapper{border-radius:4px;box-shadow:none;border:1px solid var(--line2)}
 .leaflet-popup-content{font-size:14px}
 .site-header nav a.lang{color:var(--brand);font-weight:700}
-html[lang=en] body{font-family:"Inter","Noto Sans JP",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.7}
+html[lang=en] body{line-height:1.7}
 html[lang=en] h1,html[lang=en] h2{font-feature-settings:normal;letter-spacing:-.01em}
 .about h2{scroll-margin-top:16px}
-.about dl.formula{display:grid;grid-template-columns:9em 1fr;gap:6px 14px;margin:12px 0;padding:14px 16px;background:var(--soft);border-radius:8px;font-size:15px}
+.about dl.formula{display:grid;grid-template-columns:9em 1fr;gap:6px 14px;margin:12px 0;padding:14px 16px;background:var(--soft);border-radius:4px;font-size:15px}
 .about dl.formula dt{font-weight:700}.about dl.formula dd{margin:0}
 .legend-list{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
 .author{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:start;margin-top:8px}
@@ -72,7 +72,7 @@ html[lang=en] h1,html[lang=en] h2{font-feature-settings:normal;letter-spacing:-.
 @media (max-width:760px){.author{grid-template-columns:1fr}.author-photo{max-width:260px}}
 /* エリア・チェーンページの記事本文 */
 .article{margin-top:28px}.article h3{font-size:18px;margin:26px 0 6px;color:var(--ink)}
-.article .quick{margin:18px 0;padding:16px 18px;border:2px solid var(--brand);border-radius:10px}
+.article .quick{margin:18px 0;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--brand);border-radius:0;background:var(--soft)}
 .article .quick ul{margin:6px 0 0;padding-left:1.2em}.article .photos{margin:12px 0}
 .article dl.info{margin:10px 0}
 .article figure{margin:16px 0}.article figure .note{margin-top:4px}

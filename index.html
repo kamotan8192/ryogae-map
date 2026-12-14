@@ -21,20 +21,21 @@
 <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
 <link rel="manifest" href="/icons/site.webmanifest">
-<meta name="theme-color" content="#183B56">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap">
+<meta name="theme-color" content="#173B56">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<!-- フォント：LINE Seed JP（Fontsource の配信。400＝本文、700＝見出し・太字） -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5.3.3/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/line-seed-jp@5.3.3/700.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{
-  --ink:#171717; --body:#444444; --sub:#666666; --line:#E0E0E0; --line2:#BDBDBD; --brand:#183B56; --bg:#FFFFFF; --soft:#F3F3F3; --white:#FFFFFF;
+  --ink:#16222D; --body:#59636D; --sub:#6E7781; --line:#E5E8EB; --line2:#D5DAE0; --bg:#FFFFFF; --soft:#F5F7F9; --white:#FFFFFF;
+  /* ブランドの色（メイン・サブ・アクセント）。アクセントの赤はロゴだけに使う（手数料の「高い」の赤と混同しないため） */
+  --brand:#173B56; --brand2:#285B7A; --accent:#D94A50;
   /* 手数料率の7段階（色はここだけ） */
   --f0:#1B6FB5; --f1:#2E9A57; --f2:#C9971C; --f3:#E07A1F; --f4:#D93A2B; --f5:#A3123A; --f6:#4A0A1F; --none:#6B7785;
-  /* 互換用（古い変数名を参照している箇所のため） */
-  --navy:#171717; --accent:#171717; --text:#171717;
-  --font:"Inter","Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
-  --panel-w:400px; --rule:3px solid #171717; --rule2:2px solid #171717;
+  --font:"LINE Seed JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic Medium","Yu Gothic",Meiryo,sans-serif;
+  --panel-w:400px; --rule:1px solid var(--line); --rule2:1px solid var(--line);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -54,7 +55,7 @@ button{font-family:inherit;color:inherit}
 .site-header{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 24px;flex-wrap:wrap;min-height:54px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--brand);text-decoration:none;font-weight:700;font-size:17px;letter-spacing:.02em}
-.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#D7263D;color:#fff;font-weight:900;font-size:16px}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-weight:900;font-size:16px}
 .site-nav{display:flex;flex-wrap:wrap;gap:2px 20px;font-size:14px;font-weight:400}
 .site-nav a{color:var(--sub);text-decoration:none}
 .site-nav a:hover{color:var(--ink);text-decoration:underline}
@@ -63,9 +64,9 @@ button{font-family:inherit;color:inherit}
 /* ファーストビュー：左にコピー、右に写真（画面の右端まで） */
 .hero{position:relative;isolation:isolate;padding:56px 0 40px;min-height:520px;display:flex;align-items:center}
 .hero-copy{position:relative;z-index:1;max-width:640px}
-.hero h1{margin:0;font-size:56px;text-shadow:0 0 24px #fff,0 0 8px #fff;line-height:1.22;font-weight:900;letter-spacing:.01em;color:var(--ink)}
-.hero .sub{margin:18px 0 0;text-shadow:0 0 16px #fff,0 0 6px #fff;font-size:26px;line-height:1.5;font-weight:700;color:var(--brand)}
-.hero .q{margin:28px 0 0;text-shadow:0 0 12px #fff,0 0 4px #fff;font-size:17px;font-weight:700;color:var(--ink)}
+.hero h1{margin:0;font-size:56px;line-height:1.22;font-weight:900;letter-spacing:.01em;color:var(--ink)}
+.hero .sub{margin:18px 0 0;font-size:26px;line-height:1.5;font-weight:700;color:var(--brand)}
+.hero .q{margin:28px 0 0;font-size:17px;font-weight:700;color:var(--ink)}
 .hero .q,.hero .desc{word-break:auto-phrase}
 .hero .desc{margin:8px 0 0;max-width:32em;font-size:16px;line-height:1.9;color:var(--body)}
 .hero .meta{margin:8px 0 0;font-size:14px;color:var(--sub)}
@@ -86,9 +87,6 @@ button{font-family:inherit;color:inherit}
 
 /* 操作バー */
 .controls{position:relative;z-index:1100;isolation:isolate;display:flex;flex-wrap:wrap;align-items:flex-end;gap:14px 24px;padding:40px 0 32px;margin-bottom:28px}
-/* 絞り込みエリア：パスポートと紙幣の写真を薄く敷く（画面幅いっぱい） */
-.controls::before{content:"";position:absolute;z-index:-2;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:#F6F8FA url("/images/controls-bg.png") no-repeat left 0 top 45%/cover;opacity:.26}
-.controls::after{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:linear-gradient(to right,rgba(255,255,255,.15),rgba(255,255,255,.55) 70%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .controls .field-label{color:var(--ink);font-weight:700}
 .field{display:flex;flex-direction:column;gap:5px;position:relative}
 .field-label{font-size:14px;color:var(--sub);font-weight:500}
@@ -115,7 +113,7 @@ button{font-family:inherit;color:inherit}
 .areas .count{margin-left:8px;font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 
 /* 地図／路線図の切り替え */
-.view-tabs{display:flex;gap:32px;border-bottom:2px solid var(--ink)}
+.view-tabs{display:flex;gap:32px;border-bottom:1px solid var(--line)}
 .view-tabs button{border:0;background:none;padding:12px 2px 10px;font-size:18px;font-weight:500;color:var(--sub);cursor:pointer;border-bottom:5px solid transparent;margin-bottom:-2px;border-radius:0}
 .view-tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brand);font-weight:700}
 
@@ -140,7 +138,6 @@ button{font-family:inherit;color:inherit}
 .store-list li{border-bottom:1px solid var(--line)}
 .store-list button{display:grid;grid-template-columns:6px 1fr auto;gap:0 14px;align-items:center;width:100%;border:0;background:transparent;text-align:left;padding:13px 18px 13px 0;cursor:pointer}
 .store-list button:hover{background:var(--soft)}
-.store-list .bar{align-self:stretch;border-radius:0 3px 3px 0}
 .store-list .name{font-size:16px;font-weight:700;line-height:1.5;color:var(--ink)}
 .store-list .line2{display:block;font-size:14px;color:var(--sub);line-height:1.65}
 .store-list .fee{font-size:17px;font-weight:900;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -226,16 +223,18 @@ button{font-family:inherit;color:inherit}
 .line-svg{display:block;width:100%;height:auto;max-width:1100px;margin:0 auto}
 .line-svg .area{cursor:pointer}
 .line-svg .area:focus{outline:none}
-.line-svg .area:hover .box{fill:#F0F0F0}
+.line-svg .area:hover .box{fill:#FFF6D8}
 .line-svg .area:focus-visible .box{stroke-width:5}
-.line-svg .area.is-sel .box{fill:#171717}
+.line-svg .area.is-sel .box{fill:var(--brand)}
 .line-svg .area.is-sel .nm{fill:#fff}
 .line-svg .area.is-dim{opacity:.25}
 .line-svg .airport{cursor:pointer}
-.line-svg .airport:hover rect{fill:#24506F}
-.line-svg .airport.is-sel rect{fill:#171717}
+.line-svg .airport:hover rect{fill:var(--brand2)}
+.line-svg .airport.is-sel rect{fill:var(--accent)}
 
 .line-svg text{font-family:var(--font)}
+.line-svg .cap{font-size:13px;font-weight:700;fill:#7A6243}
+.line-view,.line-svg-box{background:#FBF3D5}
 .line-legend{display:none;flex-wrap:wrap;gap:4px 12px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:13px}
 .line-legend b{width:100%;font-size:13px;font-weight:700}
 .line-legend span{display:inline-flex;align-items:center;gap:5px}
@@ -300,7 +299,7 @@ html{overflow-x:clip}
 .line-swipe{display:none}
 .line-zoom{display:none}
 .btn-primary{background:var(--brand);border-color:var(--brand)}
-.btn-primary:hover{background:#24506F}
+.btn-primary:hover{background:var(--brand2)}
 @media (max-width:960px){
   /* 路線図：輪の形のまま、横にスクロールして見る */
   /* 路線図：2本指で拡大・縮小、なぞって上下左右に移動 */
@@ -322,7 +321,6 @@ html{overflow-x:clip}
   .hero-copy{max-width:none}
   .hero h1{font-size:42px}
   .hero .sub{font-size:22px}
-  .hero h1,.hero .sub{text-shadow:0 0 18px #fff,0 0 6px #fff}
   .hero-photo{top:0;bottom:auto;left:-20px;right:-20px;width:auto;height:400px;opacity:.85;-webkit-mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.35) 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 40%,rgba(0,0,0,.35) 80%,transparent 100%);-webkit-mask-composite:source-over;mask-composite:add}
   .hero-photo img{object-position:center 40%}
   .explorer{grid-template-columns:minmax(0,1fr)}
@@ -369,8 +367,6 @@ html{overflow-x:clip}
   .route-btn{flex:1;justify-content:center;padding:4px 6px;font-size:13.5px}
   /* 操作部分：方向と通貨を横に並べ、ラベルを小さく */
   .controls{gap:10px 10px;padding:22px 0 20px;margin-bottom:20px}
-  .controls::before{background-position:left -40px center;opacity:.2}
-  .controls::after{background:linear-gradient(to bottom,rgba(255,255,255,.25),rgba(255,255,255,.6))}
   .field-label{font-size:13px}
   .seg button{padding:6px 10px;font-size:14px}
   .cur-btn{min-width:0;width:100%}
@@ -378,6 +374,170 @@ html{overflow-x:clip}
   .toggle{min-height:40px;font-size:14px}
   .leaflet-popup-content{min-width:0}
   .areas button{min-height:44px;padding:6px 14px;font-size:15px}
+}
+
+/* ===================================================================
+   デザイン統一（2026-12）
+   色・線・余白の共通ルール。上の個別の指定を、ここでまとめて上書きする。
+   ※ 手数料率の7段階の色（--f0〜--f6, --none）と地図のピンは変えない
+   =================================================================== */
+body{color:var(--body)}
+.brand-mark{background:var(--accent)}
+
+/* --- ファーストビュー：左にテキスト、右に写真（重ねない） --- */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center;min-height:0;padding:56px 0}
+.hero-copy{max-width:none}
+.hero h1{font-size:48px;line-height:1.25}
+.hero .sub{margin-top:14px;font-size:22px;color:var(--brand2)}
+.hero .q{margin-top:24px;font-size:16px;font-weight:500;color:var(--ink)}
+.hero .desc{margin-top:4px;font-size:15px}
+.hero .meta{font-size:13px}
+.hero-photo{position:relative;z-index:0;inset:auto;width:auto;height:400px;margin:0;opacity:1;-webkit-mask-image:none;mask-image:none;border-radius:4px;overflow:hidden}
+.hero-photo img{object-position:center}
+.hero-actions{margin-top:28px;gap:12px}
+.hero-actions .btn{min-height:52px;padding:0 24px;font-size:15px}
+
+/* --- ボタン：高さ・角丸・線をそろえる --- */
+.btn{border:1px solid var(--brand);color:var(--brand);border-radius:4px;font-weight:700}
+.btn:not(.btn-primary):hover{background:var(--soft)}
+.btn-primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand2);border-color:var(--brand2)}
+
+/* --- 検索フィルター：白背景、1段目＝方向・通貨・営業時間、2段目＝エリア --- */
+.controls{gap:16px 28px;padding:28px 0;margin-bottom:24px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.controls .field-label,.field-label{font-size:13px;font-weight:500;color:var(--sub)}
+.controls .areas-field{flex-basis:100%}
+.seg{border:1px solid var(--brand)}
+.seg button{min-height:40px;padding:0 16px;font-size:14px}
+.seg button + button{border-left:1px solid var(--brand)}
+.cur-btn,.toggle{min-height:40px;border:1px solid var(--line2);border-radius:4px;font-size:14px}
+.toggle:has(input:checked){border-color:var(--brand)}
+.cur-list{border-radius:4px}
+.areas{gap:6px}
+.areas button{min-height:34px;padding:0 12px;font-size:14px;font-weight:500;border:1px solid var(--line2);border-radius:4px;color:var(--ink)}
+.areas button:hover{border-color:var(--brand2);background:#fff}
+.areas button[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff}
+.areas .count{margin-left:6px;font-size:13px;font-weight:400;color:var(--sub)}
+.areas button[aria-pressed="true"] .count{color:#C5D3DE}
+
+/* --- 地図・店舗一覧 --- */
+.view-tabs{border-bottom:1px solid var(--line);gap:28px}
+.view-tabs button{font-size:16px;border-bottom-width:3px}
+.explorer{border:1px solid var(--line);border-top:0}
+.panel{border-left:1px solid var(--line)}
+.panel-head{padding:18px 20px 14px}
+.panel-head h2{font-size:17px}
+.panel-head .sub{font-size:13px}
+.sortbar{border:1px solid var(--brand);border-radius:4px;margin-top:12px}
+.sortbar button{min-height:32px;padding:0 14px;font-size:13px}
+.sortbar button + button{border-left:1px solid var(--brand)}
+.sortbar button:disabled{color:#A9B1B9}
+.store-list button{grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:16px 20px}
+.store-list .name{display:block;margin-bottom:4px;font-size:16px;font-weight:700;color:var(--ink)}
+.store-list .line2{font-size:13px;line-height:1.7}
+.store-list .fee{min-width:6.4em;padding:5px 8px;border-radius:3px;color:#fff;font-size:14px;font-weight:700;text-align:center}
+.store-list .fee .dist{color:rgba(255,255,255,.85);font-size:12px}
+.status{font-size:12.5px}
+.legend,.leaflet-popup-content-wrapper,.fee-block,.detail-photo,.formula{border-radius:4px}
+.legend{border-color:var(--line)}
+
+/* --- 路線図表示：高さを路線図に合わせて、下の余白をなくす --- */
+.explorer.is-line .line-view{height:auto;min-height:0;max-height:none}
+.explorer.is-line .panel{height:0;min-height:100%;max-height:none}
+
+/* --- 文字：LINE Seed JP は太さ 400 と 700 だけ読み込む（900 などは 700 で表示される） --- */
+h1,h2,h3{letter-spacing:.02em}
+.hero h1{font-weight:700}
+
+/* --- 下のコンテンツ --- */
+.content h2{font-size:28px;font-weight:700}
+
+@media (max-width:960px){
+  .hero{display:flex;flex-direction:column-reverse;gap:20px;padding:20px 0 28px}
+  .hero-photo{width:100%;height:200px}
+  .hero h1{font-size:34px}
+}
+@media (max-width:640px){
+  .hero{padding:14px 0 24px}
+  .hero-photo{height:150px}
+  .hero h1{font-size:28px}
+  .hero .sub{font-size:17px;margin-top:8px}
+  .hero .q{margin-top:16px;font-size:14px}
+  .hero .desc{font-size:14px}
+  .hero-actions .btn{min-height:48px}
+  .controls{padding:18px 0;gap:12px}
+  .seg button{padding:0 10px;font-size:13.5px}
+  .controls .field:nth-child(2){flex:1;min-width:130px}
+  .site-nav,.areas{scrollbar-width:none}
+  .site-nav::-webkit-scrollbar,.areas::-webkit-scrollbar{display:none}
+  .store-list button{padding:14px 16px}
+  .store-list .fee{min-width:5.6em}
+}
+
+/* ===================================================================
+   路線図テイスト（2026-12）
+   ファーストビューとフィルターを、路線図と同じクリーム色の地にまとめる。
+   枠・ボタンは路線図の駅名看板（白地＋紺の枠）に合わせる。手数料率の色は変えない
+   =================================================================== */
+:root{--cream:#FBF3D5}
+.top-band{position:relative;z-index:1100;isolation:isolate;padding-bottom:36px;margin-bottom:28px}  /* 通貨の選択肢が下の地図に隠れないように、地図より手前に */
+.top-band::before{content:"";position:absolute;z-index:-1;top:0;bottom:0;left:calc(50% - 50vw);width:100vw;background:var(--cream)}
+.hero{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:56px;padding:48px 0 136px}
+.hero h1{font-size:46px;color:var(--brand)}
+.hero .sub{color:#B0482E;font-size:20px}
+.hero .desc{margin-top:18px;color:#5C5446}
+.hero .meta{color:#857A66}
+.hero-actions .btn{border-width:2.5px;min-height:54px;box-shadow:4px 4px 0 var(--brand)}
+.hero-actions .btn:not(.btn-primary){background:#fff}
+.hero-actions .btn-primary{box-shadow:4px 4px 0 #0E2638}
+.hero-visual{position:relative}
+.hero-map{margin:0;background:var(--cream);border:3px solid var(--brand);border-radius:6px;box-shadow:8px 8px 0 var(--brand);overflow:hidden}
+.hero-line{display:block;width:100%;height:auto}
+.hero-line .area,.hero-line .airport{cursor:pointer}
+.hero-line .area:hover .box{fill:#FFF6D8}
+.hero-line .area:focus{outline:none}
+.hero-line .area:focus-visible .box{stroke-width:5}
+.hero-line text{font-family:var(--font)}
+.hero-line .cap{font-size:13px;font-weight:700;fill:#7A6243}
+.hero-map figcaption{background:var(--brand);color:#fff;font-size:13px;font-weight:700;padding:9px 14px 9px 190px;letter-spacing:.04em}
+.hero-photo{position:absolute;z-index:2;inset:auto;left:-160px;bottom:-92px;width:190px;height:136px;margin:0;opacity:1;border:6px solid #fff;outline:2.5px solid var(--brand);border-radius:2px;transform:rotate(-6deg);box-shadow:6px 6px 0 var(--brand);overflow:hidden;-webkit-mask-image:none;mask-image:none}
+.hero-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%}
+.hero-photo2{z-index:3;left:-14px;bottom:-116px;width:178px;height:128px;transform:rotate(5deg)}
+.hero-photo2 img{object-position:left center}
+.controls{background:#fff;border:2.5px solid var(--brand);border-radius:6px;padding:22px 26px;margin:0}
+.controls .field-label,.field-label{font-weight:700;color:var(--brand);letter-spacing:.04em}
+.seg{border:2px solid var(--brand)}
+.seg button + button{border-left:2px solid var(--brand)}
+.cur-btn,.toggle{border:2px solid #D9D2BE}
+.areas button{display:inline-flex;align-items:center;overflow:hidden;min-height:36px;padding:0 0 0 12px;border:2px solid var(--brand);font-weight:700;color:var(--brand)}
+.areas button[data-area=""]{padding:0 14px}
+.areas button:hover{background:#FFF6D8;border-color:var(--brand)}
+.areas button .count{align-self:stretch;display:inline-grid;place-items:center;min-width:30px;margin-left:10px;background:var(--none);color:#fff;font-size:13px;font-weight:700}
+.areas button[aria-pressed="true"]{background:var(--brand);color:#fff}
+.areas button[aria-pressed="true"] .count{color:#fff}
+.view-tabs{position:relative;z-index:1;gap:10px;border-bottom:0;margin-bottom:-2.5px}
+.view-tabs button{margin:0;padding:10px 22px;border:2.5px solid var(--brand);border-bottom:0;border-radius:6px 6px 0 0;background:#fff;color:var(--brand);font-size:16px}
+.view-tabs button[aria-selected="true"]{background:var(--brand);color:#fff}
+.explorer{border:2.5px solid var(--brand);border-radius:0 6px 6px 6px;overflow:hidden}
+@media (max-width:960px){
+  .hero{display:flex;flex-direction:column;gap:26px;padding:26px 0 40px}
+  .hero h1{font-size:32px}
+  .hero .sub{font-size:17px}
+  .hero{padding-bottom:40px}
+  .hero-visual{margin-bottom:84px}
+  .hero-map figcaption{padding-left:14px;font-size:12px}
+  .hero-photo{left:0;bottom:-96px;width:120px;height:86px;border-width:4px}
+  .hero-photo2{left:108px;bottom:-100px;width:116px;height:84px}
+  .top-band{padding-bottom:24px;margin-bottom:22px}
+  .controls{padding:16px}
+  .controls .field:nth-child(2){flex:1;min-width:130px}
+  .seg button{padding:0 10px}
+  .view-tabs button{padding:8px 16px;font-size:15px}
+}
+@media (max-width:640px){
+  .controls{gap:12px 10px}
+  .seg button{padding:0 8px;font-size:13px}
+  .controls .field:nth-child(2){min-width:110px}
 }
 </style>
 <script type="application/ld+json" id="ld-top">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Tokyo Exchange Map", "alternateName": ["東京外貨両替所マップ", "Tokyo Currency Exchange Map"], "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "東工大EXPRESS", "url": "https://tokyotech-express.com/"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "東京の外貨両替、どこがお得？59店舗の手数料率を地図で比較【2026年12月】", "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "ja", "dateModified": "2026-12-14"}]</script>
@@ -399,12 +559,11 @@ html{overflow-x:clip}
 </header>
 
 <main>
-  <div class="wrap">
+  <div class="wrap top-band">
     <section class="hero" aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">東京の外貨両替、<br><span class="nw">どこがお得？</span></h1>
         <p class="sub">場所も、レートも、ひと目で比較。</p>
-        <p class="q">東京の外貨両替所は、案外少ない。レートは良い？ いま営業している？</p>
         <p class="desc" id="hero-sub">銀座・新宿・渋谷など、東京の両替所を地図で比較して、いちばんお得に行ける両替所を提案します。</p>
         <p class="meta" id="data-meta"></p>
         <p class="meta" id="data-date">掲載59店舗・手数料率の最終確認日：2026/12/14</p>
@@ -415,10 +574,20 @@ html{overflow-x:clip}
             <span class="t-long">現在地の近くを探す</span><span class="t-short">近くを探す</span></button>
         </div>
       </div>
-      <figure class="hero-photo">
-        <!-- 写真：日本円・米ドル・ユーロの紙幣を1枚で写したもの。/images/hero-banknotes.png に置く（横1600px程度、WebPでも可） -->
-        <img src="/images/hero-banknotes.png" alt="日本円・米ドル・ユーロの紙幣" width="1600" height="1200" fetchpriority="high">
-      </figure>
+      <div class="hero-visual">
+        <!-- 路線図（下の「路線図で探す」と同じ絵を、凡例なしで表示。駅名を押すとそのエリアの一覧へ） -->
+        <figure class="hero-map">
+          <div id="hero-line-box"></div>
+          <figcaption>駅名を押すと、そのエリアの両替所が一覧で出ます →</figcaption>
+        </figure>
+        <!-- 写真：紙幣とパスポートの写真を、路線図の左下の外側に貼ったように置く（路線図のイラストを隠さない位置） -->
+        <figure class="hero-photo">
+          <img src="/images/hero-banknotes.png" alt="日本円・米ドル・ユーロの紙幣" width="1600" height="1200">
+        </figure>
+        <figure class="hero-photo hero-photo2">
+          <img src="/images/hero-passport.webp" alt="日本のパスポートと外国の紙幣" width="640" height="463">
+        </figure>
+      </div>
     </section>
 
     <div class="controls">
@@ -567,6 +736,7 @@ const BUCKETS = [
 ];
 BUCKETS.forEach((b, i) => (b.idx = i));
 const NO_DATA = { label: t("未確認", "Not checked"), short: t("未確認", "N/A"), color: "var(--none)", idx: 9 };
+const CARTO_KEY = "";  // 英語版の地図用（下の「地図」の説明を参照）
 const TOKYO_BOUNDS = L.latLngBounds([35.56, 139.60], [35.80, 139.90]);
 const TAG_ZOOM = 14;  // これより引いた表示では、値札の代わりに小さな点で表示する
 const DAY_JA = EN ? { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun", holiday: "Holidays" }
@@ -690,7 +860,11 @@ async function main() {
   // ===== 地図 =====
   const map = L.map("map", { maxBounds: TOKYO_BOUNDS.pad(0.05), maxBoundsViscosity: 1, minZoom: 11, maxZoom: 19, scrollWheelZoom: false })
     .fitBounds(TOKYO_BOUNDS);
-  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
+  // 英語版は地名が英語の地図（CARTO Voyager）を使う。無料のAPIキーが必要：https://carto.com/basemaps/apikey/
+  // キーを CARTO_KEY に入れると英語版で使われる。空のときは日本語版と同じ OpenStreetMap の地図
+  if (EN && CARTO_KEY) L.tileLayer(`https://basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png?key=${CARTO_KEY}`, { maxZoom: 19,
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+  else L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 19,
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors' }).addTo(map);
   map.on("focus", () => map.scrollWheelZoom.enable());
   map.on("blur", () => map.scrollWheelZoom.disable());
@@ -846,11 +1020,10 @@ async function main() {
     body.innerHTML = rows.length ? `<ul class="store-list">${rows.map(({ s, fee, d }) => {
       const b = bucket(fee);
       return `<li><button type="button" data-id="${esc(s.id)}">
-        <span class="bar" style="background:${b.color}"></span>
         <span><span class="name">${esc(nm(s.name))}</span>
           <span class="line2">${statusHtml(openStatus(s))}${esc(stationText(s).split(SEP)[0] || chainName(s))}</span>
           ${s.google_rating ? `<span class="line2">${starsHtml(s.google_rating)}</span>` : ""}</span>
-        <span class="fee num" style="color:${b === NO_DATA ? "var(--sub)" : "var(--text)"}">${b.label}${d != null ? `<span class="dist">${fmtDist(d).split("・")[0]}</span>` : ""}</span>
+        <span class="fee num" style="background:${b.color}">${b.label}${d != null ? `<span class="dist">${fmtDist(d).split("・")[0]}</span>` : ""}</span>
       </button></li>`;
     }).join("")}</ul>` : `<p class="empty">${state.openOnly
       ? t("この範囲で、いま営業中の両替所はありません。「いま営業中のお店だけ」を外すか、地図を動かしてください。", "No shops in this area are open right now. Turn off “Open now only” or move the map.")
@@ -987,7 +1160,15 @@ async function main() {
   const renderAreaButtons = () => {
     areaBox.innerHTML = `<button type="button" data-area="" aria-pressed="${!state.area}">${t("すべて", "All")}</button>` +
       usedAreas.map((a) => `<button type="button" data-area="${esc(a.id)}" aria-pressed="${state.area === a.id}">${esc(nm(a.name))}<span class="count num">${counts[a.id]}</span></button>`).join("");
+    paintAreaCounts();
   };
+  // エリアボタンの店舗数の四角を、そのエリアで一番お得な店の手数料の色にする（路線図と同じ）
+  function paintAreaCounts() {
+    areaBox.querySelectorAll("button[data-area]").forEach((x) => {
+      const c = x.querySelector(".count");
+      if (c && x.dataset.area) c.style.background = bucket(areaStat(x.dataset.area).best).color;
+    });
+  }
   function setArea(id, fly = true) {
     state.area = id || null; state.selected = null;
     map.closePopup();  // 前の店の吹き出しを閉じてから移動する
@@ -1105,6 +1286,139 @@ async function main() {
     </g>`;
   }
 
+  // 路線図の背景とイラスト（観光地の目印。地図の正確な位置ではなく、だいたいの場所）
+  function decorSvg() {
+    const cap = (x, y, ja, en, anchor = "middle") => `<text class="cap" x="${x}" y="${y}" text-anchor="${anchor}">${t(ja, en)}</text>`;
+    const g = (x, y, s, body) => `<g transform="translate(${x} ${y}) scale(${s})">${body}</g>`;
+    const tree = (x, y, r, c = "#7DB45A") => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/><rect x="${x - 2}" y="${y + r - 3}" width="4" height="8" fill="#8A6A45"/>`;
+    const sakura = (x, y, r) => `<circle cx="${x}" cy="${y}" r="${r}" fill="#F6B8CB"/><circle cx="${x - r * .6}" cy="${y + r * .3}" r="${r * .7}" fill="#F3A5BD"/><circle cx="${x + r * .6}" cy="${y + r * .35}" r="${r * .65}" fill="#F8C9D6"/><rect x="${x - 2}" y="${y + r * .7}" width="4" height="${r * .9}" fill="#8A6A45"/>`;
+    const firework = (x, y, r, n, c1, c2) => {
+      let s = "";
+      for (let i = 0; i < n; i++) {
+        const a = i / n * Math.PI * 2, r0 = r * .3;
+        s += `<line x1="${(x + Math.cos(a) * r0).toFixed(1)}" y1="${(y + Math.sin(a) * r0).toFixed(1)}" x2="${(x + Math.cos(a) * r).toFixed(1)}" y2="${(y + Math.sin(a) * r).toFixed(1)}" stroke="${i % 2 ? c2 : c1}" stroke-width="2.4" stroke-linecap="round"/>`;
+      }
+      return s;
+    };
+    return `<g class="decor" aria-hidden="true">
+      <rect x="0" y="0" width="${LINE_W}" height="${LINE_H}" fill="#FBF3D5"/>
+      <!-- 東京湾 -->
+      <path d="M600 ${LINE_H} C640 720 700 700 760 712 C790 718 805 730 812 ${LINE_H}Z" fill="#BFE0EE"/>
+      <!-- 公園（新宿御苑・上野公園） -->
+      <path d="M268 262 c10 -22 52 -26 74 -12 c20 12 20 40 -4 50 c-26 10 -78 6 -70 -38z" fill="#D5E8B0"/>
+      ${tree(292, 274, 9)}${sakura(318, 266, 11)}${tree(334, 284, 7)}
+      ${cap(305, 318, "新宿御苑", "Shinjuku Gyoen")}
+      <path d="M676 92 c18 -26 76 -30 104 -8 c22 18 12 58 -22 66 c-34 8 -96 -10 -82 -58z" fill="#D5E8B0"/>
+      ${sakura(764, 96, 12)}
+
+      <!-- 池袋：フクロウ -->
+      ${g(214, 92, 1, `<ellipse cx="0" cy="6" rx="22" ry="26" fill="#A47B52"/><ellipse cx="0" cy="12" rx="13" ry="16" fill="#EAD7B1"/>
+        <path d="M-20 -12 L-14 -30 L-6 -16Z M20 -12 L14 -30 L6 -16Z" fill="#A47B52"/>
+        <circle cx="-8" cy="-6" r="8" fill="#fff"/><circle cx="8" cy="-6" r="8" fill="#fff"/>
+        <circle cx="-7" cy="-5" r="4" fill="#2B2B2B"/><circle cx="9" cy="-5" r="4" fill="#2B2B2B"/>
+        <path d="M-3 2 L3 2 L0 7Z" fill="#E8A33D"/><path d="M-10 32 h8 M2 32 h8" stroke="#E8A33D" stroke-width="3" stroke-linecap="round"/>`)}
+      ${cap(214, 142, "いけふくろう", "Owl statue")}
+
+      <!-- 日暮里：谷中の猫 -->
+      ${g(372, 44, 1, `<path d="M18 16 C34 14 34 -6 24 -10" fill="none" stroke="#E79A4B" stroke-width="5" stroke-linecap="round"/>
+        <ellipse cx="0" cy="10" rx="17" ry="14" fill="#F2B36B"/><circle cx="0" cy="-10" r="13" fill="#F2B36B"/>
+        <path d="M-12 -14 L-10 -28 L-2 -20Z M12 -14 L10 -28 L2 -20Z" fill="#F2B36B"/>
+        <ellipse cx="0" cy="14" rx="9" ry="8" fill="#FFF3DE"/>
+        <circle cx="-5" cy="-11" r="1.8" fill="#2B2B2B"/><circle cx="5" cy="-11" r="1.8" fill="#2B2B2B"/>
+        <path d="M-2 -6 h4 l-2 2z" fill="#D9707A"/>`)}
+      ${cap(372, 82, "谷中の猫", "Yanaka cats")}
+
+      <!-- 上野：パンダ -->
+      ${g(718, 120, 1, `<ellipse cx="0" cy="16" rx="20" ry="17" fill="#fff" stroke="#2B2B2B" stroke-width="1.5"/>
+        <ellipse cx="-14" cy="16" rx="7" ry="11" fill="#2B2B2B"/><ellipse cx="14" cy="16" rx="7" ry="11" fill="#2B2B2B"/>
+        <circle cx="-13" cy="-16" r="7" fill="#2B2B2B"/><circle cx="13" cy="-16" r="7" fill="#2B2B2B"/>
+        <circle cx="0" cy="-5" r="17" fill="#fff" stroke="#2B2B2B" stroke-width="1.5"/>
+        <ellipse cx="-7" cy="-6" rx="5" ry="6.5" fill="#2B2B2B" transform="rotate(-25 -7 -6)"/><ellipse cx="7" cy="-6" rx="5" ry="6.5" fill="#2B2B2B" transform="rotate(25 7 -6)"/>
+        <circle cx="-6" cy="-6" r="1.6" fill="#fff"/><circle cx="6" cy="-6" r="1.6" fill="#fff"/>
+        <ellipse cx="0" cy="2" rx="3" ry="2" fill="#2B2B2B"/>
+        <path d="M24 30 L30 -6" stroke="#6FA83B" stroke-width="4" stroke-linecap="round"/><path d="M29 0 q10 -6 14 -2 q-8 6 -14 2z" fill="#86C04F"/>`)}
+      ${cap(722, 164, "上野のパンダ", "Pandas")}
+
+      <!-- 隅田川の花火 -->
+      ${firework(806, 108, 28, 18, "#E25B45", "#3FA7BA")}${firework(842, 140, 16, 14, "#E8A33D", "#E25B45")}
+      ${cap(862, 136, "隅田川花火", "Fireworks", "start")}
+
+      <!-- 浅草：雷門 -->
+      ${g(958, 368, 1, `<rect x="-40" y="-26" width="80" height="8" fill="#3A3A3A"/><path d="M-50 -26 Q0 -42 50 -26Z" fill="#4A4A4A"/>
+        <rect x="-36" y="-18" width="9" height="52" fill="#C9362B"/><rect x="27" y="-18" width="9" height="52" fill="#C9362B"/>
+        <rect x="-27" y="-18" width="54" height="5" fill="#C9362B"/>
+        <rect x="-15" y="-12" width="30" height="36" rx="12" fill="#D9412F"/>
+        <rect x="-15" y="-12" width="30" height="5" fill="#2B2B2B"/><rect x="-15" y="19" width="30" height="5" fill="#2B2B2B"/>
+        <text x="0" y="10" font-size="13" font-weight="900" fill="#fff" text-anchor="middle">雷門</text>`)}
+      ${cap(958, 420, "浅草 雷門", "Kaminarimon Gate")}
+
+      <!-- 東京スカイツリー -->
+      ${g(1056, 262, 1, `<path d="M-14 128 L-3 -40 L3 -40 L14 128Z" fill="#CFE0EE" stroke="#7E9BB5" stroke-width="1.5"/>
+        <path d="M-9 60 L9 60 M-6 20 L6 20 M-8 90 L8 90" stroke="#7E9BB5" stroke-width="1.2"/>
+        <rect x="-11" y="-10" width="22" height="12" rx="3" fill="#E9F1F8" stroke="#7E9BB5" stroke-width="1.5"/>
+        <rect x="-8" y="-34" width="16" height="8" rx="3" fill="#E9F1F8" stroke="#7E9BB5" stroke-width="1.5"/>
+        <path d="M0 -40 V-72" stroke="#7E9BB5" stroke-width="2"/>`)}
+      ${cap(1056, 410, "スカイツリー", "Skytree")}
+
+      <!-- 秋葉原：電気街 -->
+      ${g(522, 254, 1, `<rect x="-30" y="-34" width="38" height="70" fill="#C7D3E0"/><rect x="10" y="-20" width="28" height="56" fill="#AFC0D2"/>
+        <rect x="-26" y="-28" width="30" height="9" fill="#E25B45"/><rect x="-26" y="-15" width="30" height="9" fill="#F2C94C"/>
+        <rect x="-26" y="-2" width="30" height="9" fill="#3FA7BA"/><rect x="-26" y="11" width="30" height="9" fill="#EE7BA6"/>
+        <rect x="14" y="-14" width="20" height="26" fill="#6B5BD2"/><text x="24" y="4" font-size="12" font-weight="900" fill="#fff" text-anchor="middle">★</text>`)}
+      ${cap(522, 306, "秋葉原電気街", "Electric Town")}
+
+      <!-- 東京駅 丸の内駅舎 -->
+      ${g(492, 336, 1, `<rect x="-58" y="-6" width="116" height="26" fill="#C8603F"/>
+        <path d="M-58 -2 h116 M-58 10 h116" stroke="#F3E4D3" stroke-width="2"/>
+        <path d="M-56 -6 Q-46 -24 -36 -6Z M36 -6 Q46 -24 56 -6Z" fill="#5E6B73"/><rect x="-8" y="-14" width="16" height="8" fill="#5E6B73"/>
+        <path d="M-50 4 h4 M-40 4 h4 M-30 4 h4 M-20 4 h4 M16 4 h4 M26 4 h4 M36 4 h4 M46 4 h4" stroke="#FFF" stroke-width="3"/>`)}
+      ${cap(492, 372, "東京駅", "Tokyo Station")}
+
+      <!-- 東京タワー -->
+      ${g(428, 500, 1, `<path d="M-26 64 L-3 -54 L3 -54 L26 64" fill="none" stroke="#E8492F" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-18 24 L18 24 M-11 -10 L11 -10 M-22 44 L22 44" stroke="#E8492F" stroke-width="3"/>
+        <path d="M-15 30 L15 30" stroke="#fff" stroke-width="3"/>
+        <rect x="-12" y="14" width="24" height="10" fill="#E8492F"/><rect x="-6" y="-24" width="12" height="7" fill="#E8492F"/>
+        <path d="M0 -54 V-72" stroke="#E8492F" stroke-width="2.5"/>
+        <path d="M-26 64 Q0 40 26 64" fill="none" stroke="#E8492F" stroke-width="3"/>`)}
+      ${cap(428, 584, "東京タワー", "Tokyo Tower")}
+
+      <!-- 銀座の時計塔 -->
+      ${g(776, 476, 1, `<rect x="-24" y="-6" width="48" height="44" fill="#E7D9BE"/><path d="M-24 6 h48 M-24 20 h48" stroke="#CDB991" stroke-width="2"/>
+        <rect x="-11" y="-30" width="22" height="26" fill="#E7D9BE"/><path d="M-13 -30 Q0 -44 13 -30Z" fill="#7C8C80"/>
+        <circle cx="0" cy="-18" r="7" fill="#fff" stroke="#7C8C80" stroke-width="1.5"/><path d="M0 -18 V-23 M0 -18 h4" stroke="#2B2B2B" stroke-width="1.4"/>`)}
+      ${cap(776, 530, "銀座の時計塔", "Clock tower")}
+
+      <!-- 新宿：高層ビル -->
+      ${g(62, 300, 1, `<rect x="-52" y="-10" width="24" height="56" fill="#AFC0D2"/>
+        <rect x="-24" y="-46" width="20" height="92" fill="#8FA6BE"/><rect x="0" y="-46" width="20" height="92" fill="#8FA6BE"/>
+        <rect x="-26" y="-14" width="48" height="60" fill="#9DB2C8"/>
+        <path d="M-20 -38 v80 M-8 -38 v26 M4 -38 v26 M16 -38 v80 M-48 0 v40 M-36 0 v40" stroke="#E9F1F8" stroke-width="2"/>
+        <rect x="26" y="-22" width="22" height="68" fill="#B9C9DA"/>`)}
+      ${cap(58, 362, "新宿の高層ビル", "Skyscrapers")}
+
+      <!-- 原宿：明治神宮 -->
+      ${g(76, 476, 1, `${tree(-30, -18, 16, "#5E9E4A")}${tree(30, -18, 16, "#5E9E4A")}${tree(0, -30, 14, "#6FAE55")}
+        <rect x="-36" y="-12" width="72" height="8" rx="2" fill="#9A6B43"/><rect x="-28" y="2" width="56" height="5" fill="#9A6B43"/>
+        <rect x="-22" y="-4" width="7" height="44" fill="#9A6B43"/><rect x="15" y="-4" width="7" height="44" fill="#9A6B43"/>`)}
+      ${cap(76, 536, "明治神宮", "Meiji Jingu")}
+
+      <!-- 渋谷スクランブル交差点 -->
+      ${g(130, 660, 1, `<rect x="-78" y="-46" width="34" height="40" fill="#B9C9DA"/><rect x="-74" y="-40" width="26" height="16" fill="#F2C94C"/>
+        <rect x="40" y="-50" width="40" height="44" fill="#AFC0D2"/><rect x="45" y="-44" width="30" height="18" fill="#EE7BA6"/>
+        <rect x="-80" y="-6" width="160" height="48" fill="#8C9399"/>
+        <path d="M-70 4 L70 34 M-70 34 L70 4" stroke="#fff" stroke-width="13" stroke-dasharray="3.5 4"/>
+        <circle cx="-30" cy="14" r="3.2" fill="#E25B45"/><circle cx="-18" cy="22" r="3.2" fill="#3FA7BA"/><circle cx="8" cy="12" r="3.2" fill="#F2C94C"/>
+        <circle cx="22" cy="26" r="3.2" fill="#fff"/><circle cx="36" cy="16" r="3.2" fill="#6B5BD2"/><circle cx="-4" cy="30" r="3.2" fill="#E25B45"/>`)}
+      ${cap(130, 722, "渋谷スクランブル交差点", "Shibuya Crossing")}
+
+      <!-- お台場：レインボーブリッジ -->
+      ${g(724, 672, 1, `<path d="M-74 14 h148" stroke="#fff" stroke-width="5"/>
+        <rect x="-38" y="-30" width="7" height="48" fill="#fff" stroke="#9AA9B5"/><rect x="31" y="-30" width="7" height="48" fill="#fff" stroke="#9AA9B5"/>
+        <path d="M-74 10 Q-54 8 -34 -28 Q0 12 34 -28 Q54 8 74 10" fill="none" stroke="#9AA9B5" stroke-width="2"/>`)}
+      ${cap(724, 708, "レインボーブリッジ", "Rainbow Bridge")}
+    </g>`;
+  }
   function renderLine() {
     const lg = document.getElementById("line-legend");
     if (lg) lg.innerHTML = `<b>${t("手数料率の目安（四角の色＝エリアで一番お得な店）", "Markup vs. mid-market rate (square color = best shop in the area)")}</b>` +
@@ -1126,7 +1440,7 @@ async function main() {
       const a = areaById[id];
       if (!a || !counts[id]) continue;
       const st = areaStat(id), b = bucket(st.best), z = TAG_SIZE[TIER[id] || "S"];
-      const name = EN ? nm(a.name) : a.name.ja.replace("・", "／");
+      const name = EN ? nm(a.name).split(" / ")[0] : a.name.ja.replace("・", "／");  // 英語版は短い名前（Ueno / Okachimachi → Ueno）
       const w = Math.round(textW(name, z.fs) + z.pad), total = w + z.r * 2 - 6;
       const lx = x - total / 2, ly = y - z.h / 2, bx = lx + w + z.r - 6;
       const sel = state.area === id, dim = route && !route.includes(id);
@@ -1134,23 +1448,28 @@ async function main() {
       tags += `<g class="area${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}" data-area="${esc(id)}" role="button" tabindex="0"
           aria-label="${EN ? `${esc(nm(a.name))}: ${st.count} shops, best ${b.label}${air ? ", on the way to " + air + " Airport" : ""}`
             : `${esc(a.name.ja)} ${st.count}店舗、一番お得 ${b.label}${air ? "、" + air + "空港へのルート上" : ""}`}">
-        <rect class="box" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="${z.h}" rx="4" fill="#fff" stroke="#171717" stroke-width="${TIER[id] === "L" ? 3.5 : 2}"/>
-        <text class="nm" x="${(lx + z.pad / 2).toFixed(1)}" y="${(y + z.fs * 0.36).toFixed(1)}" font-size="${z.fs}" font-weight="${TIER[id] ? 900 : 700}" fill="#171717">${esc(name)}</text>
+        <rect class="box" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="${z.h}" rx="4" fill="#fff" stroke="#173B56" stroke-width="${TIER[id] === "L" ? 3.5 : 2.5}"/>
+        <text class="nm" x="${(lx + z.pad / 2).toFixed(1)}" y="${(y + z.fs * 0.36).toFixed(1)}" font-size="${z.fs}" font-weight="${TIER[id] ? 900 : 700}" fill="#173B56">${esc(name)}</text>
         <rect x="${(bx - z.r).toFixed(1)}" y="${(y - z.r).toFixed(1)}" width="${z.r * 2}" height="${z.r * 2}" rx="3" fill="${b.color}" stroke="#fff" stroke-width="2"/>
         <text x="${bx.toFixed(1)}" y="${(y + z.r * 0.38).toFixed(1)}" font-size="${Math.round(z.r * 1.05)}" font-weight="900" fill="#fff" text-anchor="middle">${st.count}</text>
         <title>${EN ? `${esc(nm(a.name))}: ${st.count} shops (best ${b.label})` : `${esc(a.name.ja)}：${st.count}店舗（一番お得 ${b.label}）`}</title>
       </g>`;
     }
     const apt = (k, [x, y], label) => `<g class="airport${state.route === k ? " is-sel" : ""}" data-route="${k}" role="button" tabindex="0" aria-label="${EN ? "See exchange shops on the way to " + label : label + "へ向かうルート上の両替所を見る"}">
-        <rect x="${x - 80}" y="${y - 24}" width="160" height="48" rx="4" fill="#183B56"/>
+        <rect x="${x - 80}" y="${y - 24}" width="160" height="48" rx="4" fill="#173B56" stroke="#fff" stroke-width="3"/>
         <text x="${x}" y="${y + 7}" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">✈ ${label}</text></g>`;
-    box.innerHTML = `<svg class="line-svg" viewBox="0 0 ${LINE_W} ${LINE_H}" role="img" aria-label="${t("山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。", "Route map of the JR Yamanote Line and airport access. Tap an area to list its exchange shops.")}">
+    const svgHtml = `<svg class="line-svg" viewBox="0 0 ${LINE_W} ${LINE_H}" role="img" aria-label="${t("山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。", "Route map of the JR Yamanote Line and airport access. Tap an area to list its exchange shops.")}">
+      ${decorSvg()}
       <polyline points="${ptsStr(pinkA)}" fill="none" stroke="#E85298" stroke-width="14" stroke-linejoin="round" stroke-linecap="round"/>
       <polyline points="${ptsStr([nihonbashi, pinkEnd])}" fill="none" stroke="#E85298" stroke-width="14" stroke-linecap="round"/>
       <polyline points="${ptsStr(blue)}" fill="none" stroke="#123C7C" stroke-width="14" stroke-linejoin="round" stroke-linecap="round" opacity="${op(state.route !== "HND")}"/>
       <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#80C241" stroke-width="20"/>
+      <ellipse cx="${CX}" cy="${CY}" rx="${RX}" ry="${RY}" fill="none" stroke="#fff" stroke-width="4" stroke-dasharray="10 10" opacity=".9"/>
+      <polyline points="${ptsStr(pinkA)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" stroke-linejoin="round" opacity=".9"/>
+      <polyline points="${ptsStr([nihonbashi, pinkEnd])}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" opacity=".9"/>
+      <polyline points="${ptsStr(blue)}" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="8 8" stroke-linejoin="round" opacity="${state.route !== "HND" ? .9 : .25}"/>
       <line x1="${P.shinjuku[0].toFixed(1)}" y1="${CY}" x2="${P["tokyo-station"][0].toFixed(1)}" y2="${CY}" stroke="#F15A22" stroke-width="14" stroke-linecap="round" opacity="${op(!route)}"/>
-      <text x="${CX}" y="${CY - 18}" font-size="15" fill="#B9440F" font-weight="700" text-anchor="middle">${t("JR中央線", "JR Chuo Line")}</text>
+      <text x="${CX - 84}" y="${CY - 18}" font-size="15" fill="#B9440F" font-weight="700" text-anchor="middle">${t("JR中央線", "JR Chuo Line")}</text>
       <text x="${CX}" y="${CY - RY + 52}" font-size="15" fill="#4C7F25" font-weight="700" text-anchor="middle">${t("JR山手線", "JR Yamanote Line")}</text>
       <text x="${nip[0] + 18}" y="${NRT[1] - 36}" font-size="15" fill="#123C7C" font-weight="700">${t("京成スカイライナー", "Keisei Skyliner")}</text>
       <text x="${((nihonbashi[0] + pinkEnd[0]) / 2 + 40).toFixed(1)}" y="${((nihonbashi[1] + pinkEnd[1]) / 2 + 78).toFixed(1)}" font-size="15" fill="#B8326F" font-weight="700">${t("都営浅草線・京成線", "Toei Asakusa / Keisei Line")}</text>
@@ -1160,6 +1479,10 @@ async function main() {
       ${apt("NRT", NRT, t("成田空港", "Narita"))}
       ${apt("HND", hnd, t("羽田空港", "Haneda"))}
     </svg>`;
+    box.innerHTML = svgHtml;
+    // ファーストビューの路線図：同じ絵から凡例を外し、少し切り詰めて表示
+    const hb = document.getElementById("hero-line-box");
+    if (hb) hb.innerHTML = svgHtml.replace(legendSvg(), "").replace('class="line-svg"', 'class="hero-line"').replace(/viewBox="[^"]*"/, 'viewBox="30 8 1050 740"');
 
     // スマホ用：縦の路線図
     const ul = document.getElementById("line-list");
@@ -1175,6 +1498,7 @@ async function main() {
         </button></li>`;
     }).join("");
     document.querySelectorAll(".route-btn").forEach((x) => x.setAttribute("aria-pressed", state.route === x.dataset.route));
+    paintAreaCounts();
   }
 
   // 路線図表示で何も選んでいないとき：エリアごとの一番お得な手数料率
@@ -1200,6 +1524,20 @@ async function main() {
     map.closePopup();
     state.area = null; state.selected = null;
     renderAreaButtons(); refresh();
+  }
+  // ファーストビューの路線図：押したエリア（空港ならそのルート）を下の地図・一覧に出す
+  const heroLine = document.getElementById("hero-line-box");
+  const heroPick = (el) => {
+    const r = el.closest("[data-route]"), a = el.closest("[data-area]");
+    if (!r && !a) return false;
+    if (r) { if (state.view !== "line") setView("line"); pickRoute(r.dataset.route); }
+    else setArea(a.dataset.area);
+    document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
+    return true;
+  };
+  if (heroLine) {
+    heroLine.addEventListener("click", (e) => heroPick(e.target));
+    heroLine.addEventListener("keydown", (e) => { if ((e.key === "Enter" || e.key === " ") && heroPick(e.target)) e.preventDefault(); });
   }
   const lineView = document.getElementById("line-view");
   lineView.addEventListener("click", (e) => {
@@ -1255,15 +1593,17 @@ async function main() {
     document.getElementById("map").hidden = v !== "map";
     lineView.hidden = v !== "line";
     document.querySelector(".map-hint").hidden = v !== "map";
+    document.getElementById("explorer").classList.toggle("is-line", v === "line");
     if (v === "map") {
       state.route = null;
       setTimeout(() => {
         map.invalidateSize();
         const bnds = state.area ? areaBounds(areaById[state.area]) : null;
-        if (bnds) map.fitBounds(bnds, { padding: [50, 50], maxZoom: 17 });
+        if (bnds) map.fitBounds(bnds, { padding: [50, 50], maxZoom: 17 }); else if (!fitted) fitAll();
       }, 30);
     }
-    if (push) history.replaceState(null, "", v === "line" ? "#line" : location.pathname + location.search);
+    // 日本語版は地図、英語版は路線図が最初の表示。最初と違う方を選んだときだけ URL に #line / #map を付ける
+    if (push) history.replaceState(null, "", v === (EN ? "map" : "line") ? "#" + v : location.pathname + location.search);
     if (v === "line" && NARROW.matches) setTimeout(() => { setLineScale(lineScale); if (lineScale === 1) lbox.scrollLeft = 70; }, 50);
     refresh();
   }
@@ -1292,8 +1632,10 @@ async function main() {
     });
   }
 
+  let fitted = false;
   function fitAll() {
     map.invalidateSize();
+    if (map.getSize().x) fitted = true;
     const pts = open.filter((s) => hasLoc(s) && visible(s)).map((s) => [s.location.lat, s.location.lng]);
     if (pts.length) map.fitBounds(L.latLngBounds(pts), { padding: [30, 30], maxZoom: 15 });
   }
@@ -1301,7 +1643,7 @@ async function main() {
   fitAll();
   setTimeout(fitAll, 300);
   lastTag = map.getZoom() >= TAG_ZOOM;
-  if (location.hash === "#line") setView("line", false); else refresh();
+  if (location.hash === "#line" || (EN && location.hash !== "#map")) setView("line", false); else refresh();
   // 店舗ページ・エリアページからのリンク（/?store=◯◯、/?area=◯◯）
   if (params.get("area") && areaById[params.get("area")]) setTimeout(() => setArea(params.get("area")), 350);
   if (params.get("store")) setTimeout(() => select(params.get("store"), { pan: true }), 400);
