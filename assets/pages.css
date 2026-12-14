@@ -9,7 +9,7 @@ a{color:var(--ink);text-underline-offset:3px}
 .site-header{background:#fff;border-bottom:1px solid var(--line)}
 .site-header .wrap{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;min-height:56px}
 .brand{display:flex;align-items:center;gap:10px;color:var(--brand);text-decoration:none;font-weight:700;font-size:17px}
-.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--brand);color:#fff;font-weight:900;font-size:16px}
+.brand-mark{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#D7263D;color:#fff;font-weight:900;font-size:16px}
 .site-header nav a{color:var(--sub);text-decoration:none;font-size:14px;margin-left:18px}
 .site-header nav a:hover{color:var(--ink);text-decoration:underline}
 .crumbs{font-size:13.5px;color:var(--sub);padding:18px 0 0}
