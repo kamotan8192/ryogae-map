@@ -1103,17 +1103,28 @@
       "sell_foreign": true,
       "credit_card": false,
       "small_bills": null,
-      "english_staff": null,
+      "english_staff": true,
       "reservation": null
     },
     "google_rating": 4.6,
     "google_maps_url": "https://maps.app.goo.gl/jk27gSqhbyPnfJG86",
     "official_url": "https://www.globalexchange.jp/ryogaejo/nihon/tokio/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/global-exchange-ueno-1.jpg",
+        "alt": "窓口は1つでした。ディスプレイが故障している(2026/12/14)ようで、レートは店頭で確認できません。",
+        "alt_en": "There was only one counter. The display appeared to be broken (as of December 14, 2026), so the rates could not be checked at the shop."
+      },
+      {
+        "file": "images/stores/global-exchange-ueno-2.jpg",
+        "alt": "JRのガード下にあります。近隣は、スポーツ用品や衣服を扱うお店が多いです。",
+        "alt_en": "It's located under the JR railway tracks. The surrounding area has many shops selling sports goods and clothing."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "英語対応が基本。外国人観光客向け。",
-      "en": "English is spoken as standard. Geared toward overseas visitors."
+      "ja": "英語対応がしっかりしているお店です。ディスプレイを用いて多言語対応しています。ディスプレイが故障しているようで、レートを店頭で確認できません。ドル円に関しては、近隣の店舗よりも多少悪めという結果でした。",
+      "en": "This shop offers solid English-language support, and it uses a display to provide multilingual service. However, the display appeared to be broken, so I could not check the rates at the shop. As for USD/JPY, the rate turned out to be slightly worse than at nearby shops."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -2101,11 +2112,27 @@
     "google_rating": 4.6,
     "google_maps_url": "https://maps.app.goo.gl/MKSvQrNTyNxyK9dQ9",
     "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=14",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/wcs-ueno-marui-1.jpg",
+        "alt": "上野駅の目の前、マルイ(OIOI)の6階に店舗があります。",
+        "alt_en": "The shop is on the 6th floor of Marui (OIOI), right in front of Ueno Station."
+      },
+      {
+        "file": "images/stores/wcs-ueno-marui-2.jpg",
+        "alt": "案内図ですが6階にあると表記されています。",
+        "alt_en": "According to the floor guide, it is located on the 6th floor."
+      },
+      {
+        "file": "images/stores/wcs-ueno-marui-3.jpg",
+        "alt": "6階の一番端に店舗があります。",
+        "alt_en": "The shop is at the very end of the 6th floor."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "土日祝は外貨の購入・売却とも1人100万円相当額未満まで。閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": "On weekends and holidays, exchanges are limited to less than the equivalent of 1 million yen per person, whether buying or selling. Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
+      "ja": "上野駅のマルイ(OIOI)の6階にあります。レートは、近隣店舗と比較すると高めですが、古銭の対応や小額紙幣の対応、トラベラーズチェックの対応などのサービスが充実しています。レストランも近くにあるので、買い物のついでや休憩のついでに訪れるのにちょうどよい店舗です。公的な身分証明書が必ず求められるので、注意してください。土日祝は外貨の購入・売却とも1人100万円相当額未満までの制限があります。閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": "The shop is on the 6th floor of Marui (OIOI) at Ueno Station. Its rates are slightly less favorable than nearby shops, but it offers a wide range of services, including handling of old coins, small-denomination bills, and traveler's checks. Restaurants are also close by, so it's a convenient place to stop by while shopping or taking a break. Please note that government-issued photo ID (e.g., your passport) is always required. On weekends and national holidays, both buying and selling foreign currency are limited to less than the equivalent of 1 million yen per person. Please arrive at least 30 minutes before closing time. If you add the shop as a friend on LINE, you can get a coupon for discounted USD and EUR rates."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2480,11 +2507,27 @@
     "google_rating": 4.5,
     "google_maps_url": "https://maps.app.goo.gl/xaQip6h8dPpGSSKEA",
     "official_url": "https://www.travelex.co.jp/stores/akihabara/6039",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/travelex-akihabara-1.jpg",
+        "alt": "トラベレックス秋葉原店は、ヨドバシカメラの1階に店を構えています。りそな銀行のATMと併設されています。",
+        "alt_en": "The Travelex Akihabara branch is located on the 1st floor of Yodobashi Camera. It is next to a Resona Bank ATM."
+      },
+      {
+        "file": "images/stores/travelex-akihabara-2.jpg",
+        "alt": "レートはお店の外に大きく表示されています。",
+        "alt_en": "The exchange rates are displayed prominently outside the shop."
+      },
+      {
+        "file": "images/stores/travelex-akihabara-3.jpg",
+        "alt": "秋葉原の両替所は数が少なく貴重です。",
+        "alt_en": ""
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "りそなグループのキャッシュカード提示で割引レート。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": "Discounted rates when you show a Resona Group cash card. LINE friends get a discount on the counter rate (not valid when paying by credit card)."
+      "ja": "秋葉原のヨドバシカメラの1階にあり、建物の外からでもトラベレックスのロゴを確認できます。秋葉原の外貨両替所は2箇所しかないですが、こちらはレートが悪めです。しかし、銀行内に店舗を構えていることや小額紙幣に対応している店などから、安心してお店を利用できる利点があります。",
+      "en": "The shop is on the 1st floor of Yodobashi Camera in Akihabara, and you can see the Travelex logo even from outside the building. There are only two currency exchange shops in Akihabara, and the rates here are on the less favorable side. However, because the shop is located inside a bank and handles small-denomination bills, you can use it with peace of mind."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3993,11 +4036,27 @@
     "google_rating": 3.2,
     "google_maps_url": "https://maps.app.goo.gl/DqYnZDHRY8qsR9KW7",
     "official_url": "https://www.access-ticket.com/shop/detail/32",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/access-ticket-akihabara-1.jpg",
+        "alt": "秋葉原駅の電気街口、目の前にあります。",
+        "alt_en": "It's right in front of the Electric Town Exit of Akihabara Station."
+      },
+      {
+        "file": "images/stores/access-ticket-akihabara-2.jpg",
+        "alt": "為替レートの表示がかなり見やすいです。品切れの場合でも、ディスプレイには表示されている点には注意しましょう。",
+        "alt_en": "The exchange rate display is very easy to read. Note that a currency may still be listed on the display even when it is out of stock."
+      },
+      {
+        "file": "images/stores/access-ticket-akihabara-3.jpg",
+        "alt": "秋葉原駅周辺の地図です。徒歩1分の場所にあり、立地はかなり優れています。",
+        "alt_en": "Here's a map of the area around Akihabara Station. The shop is just a one-minute walk away, making it an excellent location."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "",
-      "en": ""
+      "ja": "秋葉原駅、電気街口から徒歩1分の好立地な店舗です。外貨両替のレートは非常によく、筆者もよく利用します。外貨が品切れになっている場合や混雑している場合もあるので、注意しましょう。",
+      "en": "This shop is conveniently located, just a one-minute walk from the Electric Town Exit of Akihabara Station. The foreign currency exchange rates are excellent, and I use it often myself. Please note that some currencies may be out of stock, and the shop can get crowded at times."
     },
     "status": "open",
     "verified_at": "2026-11-29"

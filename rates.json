@@ -700,6 +700,50 @@
     }
   },
   {
+    "store_id": "travelex-akihabara",
+    "checked_at": "2026-12-14T12:25:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 2.74,
+        "sell": 6.99
+      },
+      "EUR": {
+        "buy": 3.65,
+        "sell": 7.41
+      },
+      "CNY": {
+        "buy": 11.72,
+        "sell": 19.38
+      },
+      "GBP": {
+        "buy": 8.3,
+        "sell": 11.61
+      },
+      "TWD": {
+        "buy": 16.02,
+        "sell": 19.51
+      },
+      "KRW": {
+        "buy": 16.27,
+        "sell": 24.2
+      },
+      "SGD": {
+        "buy": 10.57,
+        "sell": 14.3
+      },
+      "AUD": {
+        "buy": 13.06,
+        "sell": 15.27
+      },
+      "NZD": {
+        "buy": 15.99,
+        "sell": 21.52
+      }
+    }
+  },
+  {
     "store_id": "travelex-yaechika",
     "checked_at": "2026-12-11T12:20:00+09:00",
     "source": "store",
@@ -1048,6 +1092,50 @@
       "NZD": {
         "buy": -0.15,
         "sell": 2.57
+      }
+    }
+  },
+  {
+    "store_id": "access-ticket-akihabara",
+    "checked_at": "2026-12-14T12:10:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": -0.88,
+        "sell": 1.65
+      },
+      "EUR": {
+        "buy": -0.32,
+        "sell": 2.24
+      },
+      "CNY": {
+        "buy": -1.04,
+        "sell": 17.18
+      },
+      "GBP": {
+        "buy": 0.09,
+        "sell": 3.07
+      },
+      "TWD": {
+        "buy": 0.82,
+        "sell": 2.26
+      },
+      "KRW": {
+        "buy": 5.64,
+        "sell": 7.44
+      },
+      "SGD": {
+        "buy": -0.35,
+        "sell": 2.2
+      },
+      "AUD": {
+        "buy": 0.24,
+        "sell": 5.79
+      },
+      "NZD": {
+        "buy": -0.71,
+        "sell": 6.61
       }
     }
   },
