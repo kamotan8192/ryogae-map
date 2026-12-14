@@ -76,6 +76,26 @@
     }
   },
   {
+    "store_id": "sun-ticket-shibuya",
+    "checked_at": "2026-12-14T10:00:00+09:00",
+    "source": "store",
+    "note": "ドル、ユーロの購入は、品切れだった。",
+    "fees": {
+      "USD": {
+        "buy": null,
+        "sell": 12.03
+      },
+      "EUR": {
+        "buy": null,
+        "sell": 10.4
+      },
+      "KRW": {
+        "buy": -1.32,
+        "sell": 30.1
+      }
+    }
+  },
+  {
     "store_id": "shibuya-exchange",
     "checked_at": "2026-12-12T01:12:00+09:00",
     "source": "web",
@@ -120,6 +140,58 @@
     }
   },
   {
+    "store_id": "sakura-currency-ueno-ameyoko",
+    "checked_at": "2026-12-14T11:30:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 0.55,
+        "sell": 2.11
+      },
+      "EUR": {
+        "buy": 0.69,
+        "sell": 2.3
+      },
+      "CNY": {
+        "buy": 3.64,
+        "sell": 5.22
+      },
+      "GBP": {
+        "buy": 3.67,
+        "sell": 3.47
+      },
+      "TWD": {
+        "buy": 4.52,
+        "sell": 4.93
+      },
+      "KRW": {
+        "buy": 3.62,
+        "sell": 4.28
+      },
+      "SGD": {
+        "buy": 3.36,
+        "sell": 4.52
+      },
+      "AUD": {
+        "buy": 3.9,
+        "sell": 4.94
+      }
+    }
+  },
+  {
+    "store_id": "global-exchange-ueno",
+    "checked_at": "2026-12-14T11:40:00+09:00",
+    "source": "store",
+    "note": "不明。",
+    "fees": {
+      "USD": {
+        "buy": 1.38,
+        "sell": null
+      }
+    }
+  },
+  {
     "store_id": "shinwa-exchange-ueno",
     "checked_at": "2026-12-12T10:54:00+09:00",
     "source": "web",
@@ -160,6 +232,50 @@
       "NZD": {
         "buy": 0.05,
         "sell": 7.3
+      }
+    }
+  },
+  {
+    "store_id": "ueno-ameyoko-exchange",
+    "checked_at": "2026-12-14T11:23:00+09:00",
+    "source": "store",
+    "note": "手数料なし",
+    "fees": {
+      "USD": {
+        "buy": -0.87,
+        "sell": 6.76
+      },
+      "EUR": {
+        "buy": 0.47,
+        "sell": 4.13
+      },
+      "CNY": {
+        "buy": 3.52,
+        "sell": 8.9
+      },
+      "GBP": {
+        "buy": 0.7,
+        "sell": 8.89
+      },
+      "TWD": {
+        "buy": 12.94,
+        "sell": 7.6
+      },
+      "KRW": {
+        "buy": 2.8,
+        "sell": 11.18
+      },
+      "SGD": {
+        "buy": 2.07,
+        "sell": 5.97
+      },
+      "AUD": {
+        "buy": -0.03,
+        "sell": 8.68
+      },
+      "NZD": {
+        "buy": 8.29,
+        "sell": 10.14
       }
     }
   },
@@ -540,6 +656,50 @@
     }
   },
   {
+    "store_id": "travelex-keisei-ueno",
+    "checked_at": "2026-12-14T11:00:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 3.79,
+        "sell": 7.74
+      },
+      "EUR": {
+        "buy": 3.14,
+        "sell": 6.85
+      },
+      "CNY": {
+        "buy": 12.17,
+        "sell": 13.04
+      },
+      "GBP": {
+        "buy": 7.84,
+        "sell": 6.21
+      },
+      "TWD": {
+        "buy": 16.84,
+        "sell": 20.12
+      },
+      "KRW": {
+        "buy": 18.09,
+        "sell": 18.83
+      },
+      "SGD": {
+        "buy": 9.23,
+        "sell": 13.54
+      },
+      "AUD": {
+        "buy": 12.53,
+        "sell": 15.53
+      },
+      "NZD": {
+        "buy": 16.2,
+        "sell": 21.92
+      }
+    }
+  },
+  {
     "store_id": "travelex-yaechika",
     "checked_at": "2026-12-11T12:20:00+09:00",
     "source": "store",
@@ -580,6 +740,94 @@
       "NZD": {
         "buy": 15.75,
         "sell": 21.67
+      }
+    }
+  },
+  {
+    "store_id": "travelex-keio-shinjuku",
+    "checked_at": "2026-12-13T17:00:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 2.83,
+        "sell": 6.98
+      },
+      "EUR": {
+        "buy": 3.71,
+        "sell": 7.42
+      },
+      "CNY": {
+        "buy": 11.84,
+        "sell": 19.42
+      },
+      "GBP": {
+        "buy": 8.35,
+        "sell": 11.59
+      },
+      "TWD": {
+        "buy": 16.22,
+        "sell": 19.71
+      },
+      "KRW": {
+        "buy": 16.45,
+        "sell": 24.34
+      },
+      "SGD": {
+        "buy": 10.59,
+        "sell": 14.3
+      },
+      "AUD": {
+        "buy": 12.93,
+        "sell": 15.63
+      },
+      "NZD": {
+        "buy": 15.79,
+        "sell": 22.04
+      }
+    }
+  },
+  {
+    "store_id": "travelex-shibuya-mark-city",
+    "checked_at": "2026-12-14T10:00:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 2.81,
+        "sell": 6.99
+      },
+      "EUR": {
+        "buy": 3.74,
+        "sell": 7.52
+      },
+      "CNY": {
+        "buy": 11.84,
+        "sell": 19.42
+      },
+      "GBP": {
+        "buy": 8.4,
+        "sell": 11.6
+      },
+      "TWD": {
+        "buy": 16.02,
+        "sell": 19.71
+      },
+      "KRW": {
+        "buy": 16.69,
+        "sell": 24.26
+      },
+      "SGD": {
+        "buy": 10.6,
+        "sell": 14.3
+      },
+      "AUD": {
+        "buy": 13.17,
+        "sell": 15.51
+      },
+      "NZD": {
+        "buy": 16.2,
+        "sell": 21.92
       }
     }
   },
@@ -973,29 +1221,29 @@
   },
   {
     "store_id": "ticket-oz-ueno-ameyoko",
-    "checked_at": null,
-    "source": null,
+    "checked_at": "2026-12-14T11:20:00+09:00",
+    "source": "web",
     "note": "https://www.web-oz.net/",
     "fees": {
       "USD": {
-        "buy": -0.17,
-        "sell": 1.36
+        "buy": -0.37,
+        "sell": 1.3
       },
       "EUR": {
-        "buy": -0.49,
-        "sell": 1.64
+        "buy": -0.37,
+        "sell": 1.47
       },
       "CNY": {
-        "buy": -0.29,
-        "sell": 2.38
+        "buy": -0.5,
+        "sell": 2.98
       },
       "TWD": {
-        "buy": 0.41,
-        "sell": 2.07
+        "buy": 2.47,
+        "sell": 1.65
       },
       "KRW": {
-        "buy": 0.93,
-        "sell": 1.6
+        "buy": 0.58,
+        "sell": 1.97
       }
     }
   },
@@ -1076,6 +1324,46 @@
       "AUD": {
         "buy": -0.41,
         "sell": 3.68
+      }
+    }
+  },
+  {
+    "store_id": "yokohama-ticket-service-ueno",
+    "checked_at": "2026-12-14T11:04:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": -0.01,
+        "sell": 2.49
+      },
+      "EUR": {
+        "buy": 0.03,
+        "sell": 2.55
+      },
+      "CNY": {
+        "buy": 2.07,
+        "sell": 8.28
+      },
+      "GBP": {
+        "buy": 0.44,
+        "sell": 2.44
+      },
+      "TWD": {
+        "buy": 4.31,
+        "sell": 8.01
+      },
+      "KRW": {
+        "buy": 1.15,
+        "sell": 2.14
+      },
+      "SGD": {
+        "buy": 0.01,
+        "sell": 4.01
+      },
+      "AUD": {
+        "buy": 0.15,
+        "sell": 4.6
       }
     }
   },
@@ -2056,6 +2344,34 @@
       "NZD": {
         "buy": 0.1,
         "sell": 4.17
+      }
+    }
+  },
+  {
+    "store_id": "ticket-oz-ueno-ameyoko",
+    "checked_at": null,
+    "source": null,
+    "note": "https://www.web-oz.net/",
+    "fees": {
+      "USD": {
+        "buy": -0.17,
+        "sell": 1.36
+      },
+      "EUR": {
+        "buy": -0.49,
+        "sell": 1.64
+      },
+      "CNY": {
+        "buy": -0.29,
+        "sell": 2.38
+      },
+      "TWD": {
+        "buy": 0.41,
+        "sell": 2.07
+      },
+      "KRW": {
+        "buy": 0.93,
+        "sell": 1.6
       }
     }
   }

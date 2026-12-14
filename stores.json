@@ -672,11 +672,22 @@
     "google_rating": 2.4,
     "google_maps_url": "https://maps.app.goo.gl/T1LsDm2SaLZW4c4u5",
     "official_url": "https://x.com/sun_ticket",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/sun-ticket-shibuya-1.jpg",
+        "alt": "渋谷マークシティの目の前にある店舗です。手荷物預かりのサービスが人気なようです。",
+        "alt_en": "This shop is located right in front of Shibuya Mark City. It seems their luggage storage service is quite popular."
+      },
+      {
+        "file": "images/stores/sun-ticket-shibuya-2.jpg",
+        "alt": "全体的に黄色いデザインが特徴的な店舗です。",
+        "alt_en": "The store features a design that is yellow overall."
+      }
+    ],
     "blog_url": "https://tokyotech-express.com/entry/2026/05/30/190000",
     "comment": {
-      "ja": "撮影禁止。手荷物預かりも実施。",
-      "en": "No photography allowed. Luggage storage is also available."
+      "ja": "京王井の頭線渋谷駅から歩いて2分ほどの好立地にあります。取り扱い通貨が少ないことなどから外貨両替はそこまで力を入れていない様子でした。手荷物預かりのサービスを行っており、人気なようです。",
+      "en": "It is conveniently located just a two-minute walk from Shibuya Station on the Keio Inokashira Line. It appears that foreign currency exchange is not a primary focus here, as they handle only a limited range of currencies. They also offer a luggage storage service, which seems to be quite popular."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -991,11 +1002,27 @@
     "google_rating": 4.0,
     "google_maps_url": "https://maps.app.goo.gl/5YxHzNYWXaPyGn8i8",
     "official_url": "https://sakura-currency.co.jp/ameyoko/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/sakura-currency-ueno-ameyoko-1.jpg",
+        "alt": "店舗の様子です。JRの高架下の商店街に店舗があります。",
+        "alt_en": "Here's a look at the shop. It's located in a shopping street under the JR elevated railway tracks."
+      },
+      {
+        "file": "images/stores/sakura-currency-ueno-ameyoko-2.jpg",
+        "alt": "窓口が閉まっている場合もあります。",
+        "alt_en": "The counter may be closed at times."
+      },
+      {
+        "file": "images/stores/sakura-currency-ueno-ameyoko-3.jpg",
+        "alt": "レートの表示もしっかりとしています。",
+        "alt_en": "The exchange rates are also clearly displayed."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "外国人観光客向け。",
-      "en": "Geared toward overseas visitors."
+      "ja": "英語表記がしっかりとしており、外国人観光客にもおすすめです。日本円から外貨への対応もしています。JR線のガード下の商店街に店舗があります。日本人向けのサービスとして、外貨購入の1か月以内なら、30%分を購入時と同じレートで買い戻してくれるサービスがあります。海外旅行で余ったお金を戻せるというサービスで、素晴らしい取組ですね。",
+      "en": "The shop features clear English signage, making it a great choice for international tourists. They also handle currency exchange from Japanese Yen into foreign currencies. The store is located in a shopping area beneath the JR railway tracks. For local customers, they offer a buy-back service: if you return within one month of your initial purchase, they will buy back 30% of the foreign currency at the same rate you originally paid. It is a fantastic initiative that allows people to exchange any leftover foreign currency from their travels back into Japanese Yen."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -1173,11 +1200,27 @@
     "google_rating": 4.6,
     "google_maps_url": "https://maps.app.goo.gl/PEBHgtM2M5fyMfNy9",
     "official_url": "https://shinwa-exchange.jp/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/shinwa-exchange-ueno-1.jpg",
+        "alt": "お店はビルの5階にあります。ビルに入ってエレベータに乗ります。",
+        "alt_en": "The shop is on the 5th floor of the building. Enter the building and take the elevator."
+      },
+      {
+        "file": "images/stores/shinwa-exchange-ueno-2.jpg",
+        "alt": "ビルの外観です。",
+        "alt_en": "Here's the exterior of the building."
+      },
+      {
+        "file": "images/stores/shinwa-exchange-ueno-3.jpg",
+        "alt": "5階の入り口の様子です。新和チケットと書かれたマットが目印です。",
+        "alt_en": "Here's the entrance on the 5th floor. Look for the doormat that says \"新和チケット\" (Shinwa Ticket)."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "外貨購入、外貨売却共にレートが良い。",
-      "en": "Good rates both for buying foreign currency and for changing it into yen."
+      "ja": "JR上野駅と御徒町駅の中間あたり、ビルの5階にお店があり、エレベータでアクセスします。店の入るビルの前にも、旗などで外貨両替の案内があり、分かりやすかったです。レートも、購入・売却ともに良く、おすすめの店舗です。なお、営業中でも店員さんの用事などで一時的にお店が閉まっている場合もあるので注意が必要です。",
+      "en": "The shop is on the 5th floor of a building roughly halfway between JR Ueno Station and Okachimachi Station, and you can get there by elevator. There are also flags and signs in front of the building pointing to the currency exchange, so it was easy to find. The rates are good for both buying and selling, and I recommend this shop. Please note that, even during business hours, the shop may be temporarily closed when the staff step out for errands."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -1264,11 +1307,27 @@
     "google_rating": 4.9,
     "google_maps_url": "https://maps.app.goo.gl/Zsr4JTP3Lit4qWD17",
     "official_url": "https://uenoameyokomoneyexchange.com/?icadid=adx66j",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/ueno-ameyoko-exchange-1.jpg",
+        "alt": "大きなディスプレイが目立つ店舗です。",
+        "alt_en": "This store features a prominent large display."
+      },
+      {
+        "file": "images/stores/ueno-ameyoko-exchange-2.jpg",
+        "alt": "グーグルの口コミが4.9と非常に良いのが特徴です。店員さんの対応も良く、安心できました。",
+        "alt_en": "It boasts an excellent 4.9-star rating on Google. The staff were also very helpful, which put me at ease."
+      },
+      {
+        "file": "images/stores/ueno-ameyoko-exchange-3.jpg",
+        "alt": "外国語の案内もしっかりとしています。",
+        "alt_en": "Information in foreign languages ​​is also well provided."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "外貨購入のレートが良い。スプレッド以外の手数料が発生する場合あり。外貨売却のレートは悪い。",
-      "en": "Good rates for buying foreign currency with yen, but poor rates for changing foreign currency into yen. Fees other than the rate spread may apply."
+      "ja": "外貨購入のレートが良いですが、通貨によっては手数料率にばらつきがあります。表示されているレートには手数料がかかりません。店員さんは親切な日本人の初老の方で、温かみがありました。",
+      "en": "The exchange rates for purchasing foreign currency are favorable, though commission rates vary depending on the currency. The displayed rates are final, with no additional fees. The staff member—an elderly Japanese person—was kind and had a warm, welcoming demeanor."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -1607,7 +1666,7 @@
       "credit_card": null,
       "small_bills": true,
       "english_staff": null,
-      "reservation": null
+      "reservation": true
     },
     "google_rating": 4.2,
     "google_maps_url": "https://maps.app.goo.gl/ZpRrz8Pn5eX5ENRB9",
@@ -1698,7 +1757,7 @@
       "credit_card": null,
       "small_bills": true,
       "english_staff": null,
-      "reservation": null
+      "reservation": true
     },
     "google_rating": 4.5,
     "google_maps_url": "https://maps.app.goo.gl/9MGyhn7Hz6EPmRMe8",
@@ -1780,7 +1839,7 @@
       "credit_card": null,
       "small_bills": true,
       "english_staff": null,
-      "reservation": null
+      "reservation": true
     },
     "google_rating": 4.0,
     "google_maps_url": "https://maps.app.goo.gl/2Dpn8EnnHmUDiAdP7",
@@ -1855,16 +1914,32 @@
       "credit_card": null,
       "small_bills": true,
       "english_staff": null,
-      "reservation": null
+      "reservation": true
     },
     "google_rating": 4.4,
     "google_maps_url": "https://maps.app.goo.gl/1JaiQ6jtNFBvHDuGA",
     "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=1",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/wcs-shibuya-1.jpg",
+        "alt": "ワールドカレンシーショップ渋谷店の入り口の様子です。ビルの7階にあるのでエレベーターを使います。",
+        "alt_en": "This is the entrance to the World Currency Shop in Shibuya. It is located on the 7th floor of the building, so you will need to take the elevator."
+      },
+      {
+        "file": "images/stores/wcs-shibuya-2.jpg",
+        "alt": "ワールドカレンシーショップ渋谷店が入るビルの入り口です。",
+        "alt_en": "This is the entrance to the building that houses the World Currency Shop Shibuya branch."
+      },
+      {
+        "file": "images/stores/wcs-shibuya-3.jpg",
+        "alt": "ワールドカレンシーショップで配布されている冊子です。",
+        "alt_en": "This is a booklet distributed at World Currency Shop."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": "Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
+      "ja": "閉店30分前までに来店しなければなりません。レートは金券ショップと比較すると悪めですが、安全性や信頼性が評価されています。トラベラーズチェックや古銭などへの対応もしており、筆者は古銭の売却でお世話になりました。身分証明書が厳格に求められるので、事前に準備しておきましょう。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": "You must arrive at least 30 minutes before closing time. While their exchange rates may be less favorable compared to those at specialized ticket/voucher shops, they are well-regarded for their safety and reliability. They also handle items such as traveler’s checks and old coins—I personally used their services to sell some old coins. Be prepared to provide identification, as they have strict requirements in this regard. You can also receive a discount coupon for USD and EUR exchange rates by adding them as a friend on LINE."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -1937,7 +2012,7 @@
       "credit_card": null,
       "small_bills": true,
       "english_staff": null,
-      "reservation": null
+      "reservation": true
     },
     "google_rating": 4.2,
     "google_maps_url": "https://maps.app.goo.gl/kzoHrEqv2M3wLNtM7",
@@ -2021,7 +2096,7 @@
       "credit_card": null,
       "small_bills": true,
       "english_staff": null,
-      "reservation": null
+      "reservation": true
     },
     "google_rating": 4.6,
     "google_maps_url": "https://maps.app.goo.gl/MKSvQrNTyNxyK9dQ9",
@@ -2305,11 +2380,27 @@
     "google_rating": 4.5,
     "google_maps_url": "https://maps.app.goo.gl/V1GTZ7tce1wdbJEA8",
     "official_url": "https://www.travelex.co.jp/stores/keisei-ueno/6019",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/travelex-keisei-ueno-1.jpg",
+        "alt": "トラベレックス京成上野店は、スカイライナーなどの切符を買う窓口の目の前にあります。",
+        "alt_en": "The Travelex Keisei Ueno branch is located right in front of the ticket counters for services such as the Skyliner."
+      },
+      {
+        "file": "images/stores/travelex-keisei-ueno-2.jpg",
+        "alt": "窓口は2つあります。",
+        "alt_en": "There are two service counters."
+      },
+      {
+        "file": "images/stores/travelex-keisei-ueno-3.jpg",
+        "alt": "建物が入る京成上野駅の外観です。JR上野駅からは3分ほどです。",
+        "alt_en": "This is the exterior of the building that houses Keisei Ueno Station. It is about a 3-minute walk from JR Ueno Station."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "京成上野駅構内。朝7時から営業。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": "Inside Keisei Ueno Station. Opens at 7 a.m. LINE friends get a discount on the counter rate (not valid when paying by credit card)."
+      "ja": "京成上野駅の切符売り場の横にあります。レートが尋常でないほど悪く、ドルの購入・売却に関しては東京都心部のトラベレックスの店舗と比較しても手数料率が高いです。空港へ向かう旅客や、円を売却したい外国人観光客等に対しては需要があると思われますが。近隣には、レートの良い両替所が多く存在しているので、こちらを利用することをおすすめします。営業時間が長く、朝7時から営業している点は強みです。また、古銭などの売却も可能でありがたいです。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": "It is located next to the ticket counters at Keisei Ueno Station. The exchange rates are exceptionally poor; the fees for buying or selling US dollars are higher even when compared to Travelex branches in central Tokyo. While there may be some demand from travelers heading to the airport or foreign tourists looking to sell Japanese yen, there are many other currency exchange shops nearby that offer better rates—I would recommend using those instead. One advantage is the long operating hours, as it opens as early as 7:00 AM. It is also convenient that they purchase items such as old coins. You can get a discount on the exchange rate by adding them as a friend on LINE (this does not apply to transactions made via credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2748,11 +2839,27 @@
     "google_rating": 4.6,
     "google_maps_url": "https://maps.app.goo.gl/uAgPvmW3t6nNvvWd9",
     "official_url": "https://www.travelex.co.jp/stores/keio-shinjuku/6105",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/travelex-keio-shinjuku-1.jpg",
+        "alt": "トラベレックス京王新宿店は、京王線新宿駅改札を出て左手すぐの場所にあります。",
+        "alt_en": "The Travelex Keio Shinjuku store is right on your left as soon as you exit the Keio Line Shinjuku Station ticket gate."
+      },
+      {
+        "file": "images/stores/travelex-keio-shinjuku-2.jpg",
+        "alt": "近隣の店舗に比べレートが非常に悪いため、近隣の別の店舗を利用するのがおすすめです。新宿西口には多くの両替所があります。",
+        "alt_en": "The exchange rates here are significantly worse than at other nearby locations, so I recommend using a different place. There are many currency exchange offices near the West Exit of Shinjuku Station."
+      },
+      {
+        "file": "images/stores/travelex-keio-shinjuku-3.jpg",
+        "alt": "レートはしっかりと表示されているので安心して取引できます。",
+        "alt_en": "The rates are clearly displayed on the screen, so you can trade with confidence."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": "LINE friends get a discount on the counter rate (not valid when paying by credit card)."
+      "ja": "京王線の新宿駅が最寄です。京王線の改札のすぐ横にあるので、アクセスもしやすいのが特徴ですが、JRの西口改札からは少し距離があります。近隣の店舗に比べレートが非常に悪いので、時間がある人は、近隣の両替所を利用すると良いでしょう。ドルでは古銭を売却できることや、接客の点では大変優れています。なお、LINEの友達追加でレートが優遇されるなどのキャンペーンもあります。",
+      "en": "The nearest station is Shinjuku Station on the Keio Line. It is conveniently located right next to the Keio Line ticket gates, though it is a bit of a walk from the JR West Exit ticket gates. The exchange rates here are significantly worse than at other nearby locations, so if you have the time, it would be better to use a different currency exchange office in the area. On the positive side, they do accept older-issue US dollar bills, and their customer service is excellent."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -2778,7 +2885,7 @@
         "station": "渋谷",
         "exit": null,
         "walk_min": null,
-        "station_en": "Shibuya",
+        "station_en": "Shibuya (KEIO LINE)",
         "exit_en": ""
       }
     ],
@@ -2834,15 +2941,25 @@
     "official_url": "https://www.travelex.co.jp/stores/shibuya-mark-city/6075",
     "photos": [
       {
-        "file": "images/stores/travelex-shibuya-1.webp",
+        "file": "images/stores/travelex-shibuya-mark-city-1.webp",
         "alt": "トラベレックス渋谷店の外観。場所柄外国人観光客の利用が多いです。京王井の頭線渋谷駅のあるマークシティの中に入っています。",
         "alt_en": "Exterior of Travelex Shibuya, inside Mark City where the Keio Inokashira Line's Shibuya Station is. Many overseas visitors use it."
+      },
+      {
+        "file": "images/stores/travelex-shibuya-mark-city-2.jpg",
+        "alt": "外貨→円 のレートは店頭には表示されず窓口で聞く形式です。",
+        "alt_en": "The foreign currency to yen exchange rate is not displayed in the store; you have to ask at the counter."
+      },
+      {
+        "file": "images/stores/travelex-shibuya-mark-city-3.jpg",
+        "alt": "店舗が入っている渋谷マークシティの外観です。",
+        "alt_en": "This is the exterior of Shibuya Mark City, where the store is located."
       }
     ],
     "blog_url": null,
     "comment": {
-      "ja": "京王井の頭線の渋谷駅から歩いて1分ほどの場所にあります。場所柄外国人観光客の利用が多いですが、渋谷の多店舗と比較すると、レートが尋常でないほど悪いのが特徴です。平日・土曜は21時まで営業。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
-      "en": "About a 1-minute walk from the Keio Inokashira Line platform at Shibuya Station. Popular with overseas visitors because of its location, but its rates are far worse than other shops in Shibuya. Open until 9 p.m. on weekdays and Saturdays. LINE friends get a discount on the counter rate (not valid when paying by credit card)."
+      "ja": "京王井の頭線の渋谷駅から歩いて1分ほどの場所にあります。場所柄外国人観光客の利用が多いですが、渋谷の他店舗と比較すると、レートが尋常でないほど悪いのが特徴です。また、外貨を円に両替するレートはディスプレイに表示されていない(2026/12/14時点)ので、外国人観光客にとっては利用しやすいとは言えません。平日・土曜は21時まで営業。LINE友だち追加で店頭レート割引（クレジットカード決済時は対象外）。",
+      "en": "Located about a one-minute walk from Shibuya Station on the Keio Inokashira Line, this branch sees a high volume of foreign tourists due to its location. However, compared to other currency exchange outlets in Shibuya, its exchange rates are exceptionally poor. Furthermore, the rates for exchanging foreign currency into Japanese yen are not displayed (as of December 14, 2026), making it a less-than-ideal choice for international visitors. It is open until 9:00 PM on weekdays and Saturdays. You can receive a discount on the in-store exchange rate by adding the business as a friend on LINE (this offer does not apply to transactions made via credit card)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -4511,11 +4628,22 @@
     "google_rating": 3.4,
     "google_maps_url": "https://maps.app.goo.gl/yGGrWhsDyc1Tdri37",
     "official_url": "https://www.web-oz.net/category/2068271.html",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/ticket-oz-ueno-ameyoko-1.jpg",
+        "alt": "チケットオズの外観です。アメ横の真ん中にあるので、アクセスが抜群です。",
+        "alt_en": "This is the exterior of Ticket Oz. It is located right in the heart of Ameyoko, making it highly accessible."
+      },
+      {
+        "file": "images/stores/ticket-oz-ueno-ameyoko-2.jpg",
+        "alt": "ホームページにおいてレートが公開されており、安心です。",
+        "alt_en": "The rates are published on the website, which provides peace of mind."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "",
-      "en": ""
+      "ja": "取り扱い通貨が少ないもののレートが非常に良いです。このサイトでは100ドルや、50ユーロ、100ユーロ札の優遇レートを記載しています。その他の細かな紙幣のレートは、1円程度低くなりますが、それでも近隣の店舗と比較するとお得な水準だといえます。ホームページには、本日のレートを公開しているので参考にしてください。",
+      "en": "Although the range of currencies handled is limited, the exchange rates offered are excellent. This site provides preferential rates for $100 bills, as well as €50 and €100 notes. While rates for other, smaller denominations are about 1 yen lower, they still remain highly competitive compared to nearby establishments. You can check today’s rates on the website for reference."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -5159,11 +5287,27 @@
     "google_rating": 3.6,
     "google_maps_url": "https://maps.app.goo.gl/Xs6P7QBVG8dXD1as5",
     "official_url": "https://yokohamaticket.co.jp/tenpo/chizu-ueno.htm",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/yokohama-ticket-service-ueno-1.jpg",
+        "alt": "MONEY EXCAHNGEという大きな文字とともに、レートが電光掲示板に表示されています。",
+        "alt_en": "Exchange rates are displayed on an electronic board, alongside the large words \"MONEY EXCHANGE.\""
+      },
+      {
+        "file": "images/stores/yokohama-ticket-service-ueno-2.jpg",
+        "alt": "入口が広く、入りやすい雰囲気があります。筆者が訪れた際にも外国人観光客が3人ほど並んでいました。",
+        "alt_en": "The entrance is wide, creating an inviting atmosphere. When I visited, there were about three foreign tourists in line."
+      },
+      {
+        "file": "images/stores/yokohama-ticket-service-ueno-3.jpg",
+        "alt": "レートもしっかりと表示されており安心できます。",
+        "alt_en": "The exchange rate is clearly displayed, which is reassuring."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "各店舗独自のレート（他店の条件は適用不可）。近隣（上野・東上野・池之端・湯島周辺）は無料デリバリーあり。",
-      "en": "Each branch sets its own rates (other branches' offers don't apply). Free delivery nearby (Ueno, Higashi-ueno, Ikenohata, Yushima)."
+      "ja": "京成上野駅、上野駅、御徒町駅、上野広小路駅など多くの駅に近いのが特徴です。アメ横まで歩いて2分ほどなのも素晴らしいですね。上野エリアでは、手数料率は低めでおすすめの店舗です。近隣（上野・東上野・池之端・湯島周辺）は無料デリバリーサービスがあるようです。",
+      "en": "A key feature is its proximity to numerous stations, including Keisei Ueno, Ueno, Okachimachi, and Ueno-hirokoji. It is also conveniently located just a two-minute walk from Ameyoko. Within the Ueno area, this shop is a great choice, offering relatively low commission rates. They also appear to provide free delivery service to the surrounding neighborhoods (including Ueno, Higashi-Ueno, Ikenohata, and Yushima)."
     },
     "status": "open",
     "verified_at": "2026-11-29"
