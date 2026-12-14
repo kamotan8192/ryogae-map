@@ -549,6 +549,19 @@ h1,h2,h3{letter-spacing:.02em}
   .line-svg-box{max-height:none}
   .line-swipe{padding-top:8px}
 }
+/* --- スマホ：地図（路線図）を画面の上に固定し、その下で一覧をスクロールする --- */
+@media (max-width:960px){
+  .explorer{--mapH:clamp(280px,44vh,420px)}
+  .map-wrap{position:sticky;top:0;z-index:30;background:#fff;border-bottom:2.5px solid var(--brand)}
+  #map{height:var(--mapH);min-height:0}
+  .line-view:not([hidden]),.explorer.is-line .line-view:not([hidden]){display:flex;flex-direction:column;height:var(--mapH);min-height:0;overflow:hidden}
+  .line-tools{flex:none;padding:8px 10px}
+  .line-tools .label{display:none}
+  .line-swipe,.line-legend{display:none}
+  .line-zoom-wrap{flex:1;min-height:0}
+  .line-svg-box{height:100%;max-height:none;border-bottom:0}
+  .line-back{top:calc(var(--mapH) + 2px)}
+}
 </style>
 <script type="application/ld+json" id="ld-top">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Tokyo Exchange Map", "alternateName": ["東京外貨両替所マップ", "Tokyo Currency Exchange Map"], "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "東工大EXPRESS", "url": "https://tokyotech-express.com/"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "東京の外貨両替、どこがお得？59店舗の手数料率を地図で比較【2026年12月】", "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "ja", "dateModified": "2026-12-14"}]</script>
 </head>
@@ -1532,7 +1545,8 @@ async function main() {
   function pickArea(id) {
     state.selected = null;
     setArea(state.area === id ? null : id, false);
-    if (NARROW.matches) document.getElementById("panel").scrollIntoView({ block: "start" });
+    // スマホ：地図（路線図）は上に固定されているので、地図の上端まで戻すと一覧の先頭が地図のすぐ下に来る
+    if (NARROW.matches) document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function pickRoute(k) {
     state.route = state.route === k ? null : k;
@@ -1558,7 +1572,7 @@ async function main() {
   document.getElementById("line-back").addEventListener("click", () => {
     state.area = null; state.route = null; state.selected = null;
     map.closePopup(); renderAreaButtons(); refresh();
-    if (NARROW.matches) lineView.scrollIntoView({ behavior: "smooth", block: "start" });
+    if (NARROW.matches) document.getElementById("explorer").scrollIntoView({ behavior: "smooth", block: "start" });
   });
   lineView.addEventListener("click", (e) => {
     const r = e.target.closest("[data-route]");
