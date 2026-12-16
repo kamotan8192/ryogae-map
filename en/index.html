@@ -127,6 +127,7 @@ button{font-family:inherit;color:inherit}
 .panel-head{padding:16px 18px 12px;border-bottom:1px solid var(--line)}
 .panel-head h2{margin:0;font-size:19px;font-weight:700;line-height:1.4;color:var(--ink)}
 .panel-head .sub{display:block;font-size:14px;line-height:1.6;color:var(--sub);margin-top:3px}
+.panel-head .area-guide{display:block;margin-top:8px;font-size:14.5px;font-weight:700;color:var(--ink)}
 .sortbar{display:flex;gap:0;margin-top:10px;font-size:14px;border:1px solid var(--line2);border-radius:4px;overflow:hidden;width:max-content}
 .sortbar button{border:0;background:#fff;padding:4px 12px;cursor:pointer;min-height:34px;font-weight:400}
 .sortbar button[aria-pressed="true"]{font-weight:700}
@@ -737,6 +738,7 @@ h1,h2,h3{letter-spacing:.02em}
 const EN = document.documentElement.lang === "en";
 const t = (ja, en) => EN ? en : ja;                 // 日本語版と英語版の文言
 const BASE = EN ? "/en" : "";                        // 店舗ページ・エリアページへのリンク先
+const AREA_GUIDES = ["akihabara", "asakusa", "shinbashi", "ueno-okachimachi"];  // 解説記事のあるエリアID（英語版は build_pages.py が articles/en/area/ を見て自動で埋める）
 const nm = (o) => o ? (EN ? (o.en || o.ja || "") : (o.ja || "")) : "";  // 店名・エリア名（英語が空なら日本語）
 const txt = (o) => o ? (EN ? (o.en || "") : (o.ja || "")) : "";         // 住所・コメントなど（英語が空なら出さない）
 const SEP = t("／", " / ");
@@ -1047,6 +1049,7 @@ async function main() {
       <span class="sub num">${EN ? `${rows.length} shop${rows.length === 1 ? "" : "s"}${state.openOnly ? " (open now)" : ""} · ${esc(curName(CUR[state.cur]))} (${dirJa()})`
         : `${rows.length}件${state.openOnly ? "（いま営業中）" : ""}・${esc(CUR[state.cur].ja)}（${dirJa()}）`}</span>
       ${state.route && !state.area ? `<span class="sub">${esc(ROUTES[state.route].note)}</span>` : ""}
+      ${state.area && AREA_GUIDES.includes(state.area) ? `<a class="area-guide" href="${BASE}/area/${esc(state.area)}/">${EN ? "Which shop to use in " + esc(nm(areaById[state.area]?.name)) + "? Read our guide →" : esc(nm(areaById[state.area]?.name)) + "の両替所ガイドを読む →"}</a>` : ""}
       <div class="sortbar" role="group" aria-label="${t("並び順", "Sort")}">
         <button type="button" data-sort="fee" aria-pressed="${state.sort === "fee"}">${t("手数料が安い順", "Lowest markup")}</button>
         <button type="button" data-sort="near" aria-pressed="${state.sort === "near"}" ${state.me ? "" : `disabled title='${t("「現在地の近くを探す」を押すと使えます", "Tap “Find shops near me” to use this")}'`}>${t("近い順", "Nearest")}</button>
@@ -1644,7 +1647,15 @@ async function main() {
     }
     // 日本語版は地図、英語版は路線図が最初の表示。最初と違う方を選んだときだけ URL に #line / #map を付ける
     if (push) history.replaceState(null, "", v === (EN ? "map" : "line") ? "#" + v : location.pathname + location.search);
-    if (v === "line" && NARROW.matches) setTimeout(() => { if (!lineFitted) { lineFitted = true; setLineScale(lzMin()); } else setLineScale(lineScale); }, 50);
+    // スマホ：最初は路線図を「上の枠の高さいっぱい」まで拡大し、真ん中（山手線の輪）が見える位置にする
+    if (v === "line" && NARROW.matches) setTimeout(() => {
+      if (!lineFitted) {
+        lineFitted = true;
+        const fitH = lbox.clientHeight / (780 * LINE_H / LINE_W);
+        setLineScale(Math.max(lzMin(), Math.min(LZ_MAX, fitH)));
+        lbox.scrollLeft = (lbox.scrollWidth - lbox.clientWidth) * 0.42; lbox.scrollTop = 0;
+      } else setLineScale(lineScale);
+    }, 50);
     refresh();
   }
   tabMap.addEventListener("click", () => setView("map"));
