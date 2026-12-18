@@ -1688,6 +1688,50 @@
     }
   },
   {
+    "store_id": "super-good-exchange",
+    "checked_at": "2026-12-18T12:30:00+09:00",
+    "source": "web",
+    "note": "https://currencyexchange.co.jp/index.php",
+    "fees": {
+      "USD": {
+        "buy": 0.22,
+        "sell": 0.96
+      },
+      "EUR": {
+        "buy": 0.42,
+        "sell": 1.03
+      },
+      "CNY": {
+        "buy": 0.17,
+        "sell": 1.92
+      },
+      "GBP": {
+        "buy": 0.72,
+        "sell": 0.7
+      },
+      "TWD": {
+        "buy": 0.82,
+        "sell": 1.44
+      },
+      "KRW": {
+        "buy": 0.5,
+        "sell": 0.92
+      },
+      "SGD": {
+        "buy": 0.27,
+        "sell": 1.47
+      },
+      "AUD": {
+        "buy": 0.35,
+        "sell": 1.82
+      },
+      "NZD": {
+        "buy": 0.43,
+        "sell": 2.35
+      }
+    }
+  },
+  {
     "store_id": "dollar-ranger-ginza3",
     "checked_at": "2026-11-27T10:00:00+09:00",
     "source": "web",
