@@ -76,6 +76,94 @@
     }
   },
   {
+    "store_id": "global-exchange-ginza",
+    "checked_at": "2026-12-18T15:24:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 2.31,
+        "sell": null
+      },
+      "EUR": {
+        "buy": 3.18,
+        "sell": 6.84
+      },
+      "CNY": {
+        "buy": 3.53,
+        "sell": 9.54
+      },
+      "GBP": {
+        "buy": 4.5,
+        "sell": 9.57
+      },
+      "TWD": {
+        "buy": 4.92,
+        "sell": 11.21
+      },
+      "KRW": {
+        "buy": null,
+        "sell": 12.43
+      },
+      "SGD": {
+        "buy": 3.49,
+        "sell": 9.57
+      },
+      "AUD": {
+        "buy": 3.54,
+        "sell": 10.4
+      },
+      "NZD": {
+        "buy": 5.01,
+        "sell": 7.92
+      }
+    }
+  },
+  {
+    "store_id": "global-exchange-ginza-corona",
+    "checked_at": "2026-12-18T15:24:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": 2.31,
+        "sell": null
+      },
+      "EUR": {
+        "buy": 3.18,
+        "sell": 6.84
+      },
+      "CNY": {
+        "buy": 3.53,
+        "sell": 9.54
+      },
+      "GBP": {
+        "buy": 4.5,
+        "sell": 9.57
+      },
+      "TWD": {
+        "buy": 4.92,
+        "sell": 11.21
+      },
+      "KRW": {
+        "buy": null,
+        "sell": 12.43
+      },
+      "SGD": {
+        "buy": 3.49,
+        "sell": 9.57
+      },
+      "AUD": {
+        "buy": 3.54,
+        "sell": 10.4
+      },
+      "NZD": {
+        "buy": 5.01,
+        "sell": 7.92
+      }
+    }
+  },
+  {
     "store_id": "sun-ticket-shibuya",
     "checked_at": "2026-12-14T10:00:00+09:00",
     "source": "store",
@@ -181,13 +269,45 @@
   },
   {
     "store_id": "global-exchange-ueno",
-    "checked_at": "2026-12-14T11:40:00+09:00",
+    "checked_at": "2026-12-18T15:24:00+09:00",
     "source": "store",
-    "note": "不明。",
+    "note": "",
     "fees": {
       "USD": {
-        "buy": 1.38,
+        "buy": 2.31,
         "sell": null
+      },
+      "EUR": {
+        "buy": 3.18,
+        "sell": 6.84
+      },
+      "CNY": {
+        "buy": 3.53,
+        "sell": 9.54
+      },
+      "GBP": {
+        "buy": 4.5,
+        "sell": 9.57
+      },
+      "TWD": {
+        "buy": 4.92,
+        "sell": 11.21
+      },
+      "KRW": {
+        "buy": null,
+        "sell": 12.43
+      },
+      "SGD": {
+        "buy": 3.49,
+        "sell": 9.57
+      },
+      "AUD": {
+        "buy": 3.54,
+        "sell": 10.4
+      },
+      "NZD": {
+        "buy": 5.01,
+        "sell": 7.92
       }
     }
   },

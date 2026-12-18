@@ -366,11 +366,17 @@
     "google_rating": 4.3,
     "google_maps_url": "https://maps.app.goo.gl/nBjkYrgESizYrabg9",
     "official_url": "https://www.globalexchange.jp/ryogaejo/nihon/tokio/",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/global-exchange-ginza-corona-1.jpg",
+        "alt": "グローバルエクスチェンジ銀座コロナ支店の外観です。1階にあるので比較的わかりやすい立地です。",
+        "alt_en": "The exterior of Global Exchange Ginza Corona Branch. Located on the ground floor, it's relatively easy to find."
+      }
+    ],
     "blog_url": "https://tokyotech-express.com/entry/2026/11/28/190000",
     "comment": {
-      "ja": "外国語対応。レートは店頭で表示されていないので問い合わせ。",
-      "en": "Staff speak foreign languages. Rates are not posted in the shop, so ask at the counter."
+      "ja": "外国語対応をしている外資系の両替店です。道路に面しており店内も明るいため、比較的訪れやすい店舗です。ディスプレイにはレートが表示されていましたが、レートを一覧することはできないのが注意です。接客に評判があり、グーグルの口コミも高いです。",
+      "en": "A foreign-owned currency exchange shop with multilingual staff. It faces the street and has a bright interior, which makes it relatively easy to walk into. Rates are shown on a display screen, but note that they rotate, so you can't see them all at once. The shop is known for its friendly service and has high ratings on Google reviews."
     },
     "status": "open",
     "verified_at": "2026-11-27"
@@ -1773,11 +1779,27 @@
     "google_rating": 4.5,
     "google_maps_url": "https://maps.app.goo.gl/9MGyhn7Hz6EPmRMe8",
     "official_url": "https://www.tokyo-card.co.jp/wcs/shopdtl.php?no=6",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/wcs-matsuya-ginza-1.jpg",
+        "alt": "銀座松屋の8階に店舗があります。直通エレベーター(2階から7階を通過する)を利用すると便利です。お店は混雑していることが多く、整理券を取って順番を待ちます。",
+        "alt_en": "The shop is on the 8th floor of Matsuya Ginza. The express elevator (which skips floors 2 to 7) is the most convenient way up. The shop is often busy, so take a numbered ticket and wait for your turn."
+      },
+      {
+        "file": "images/stores/wcs-matsuya-ginza-2.jpg",
+        "alt": "銀座松屋の外観です。",
+        "alt_en": "The exterior of the Matsuya Ginza department store."
+      },
+      {
+        "file": "images/stores/wcs-matsuya-ginza-3.jpg",
+        "alt": "整理券を取って並びます。",
+        "alt_en": "Take a numbered ticket and wait for your turn."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "土日祝は外貨の購入・売却とも1人100万円相当額未満まで。閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
-      "en": "On weekends and holidays, exchanges are limited to less than the equivalent of 1 million yen per person, whether buying or selling. Arrive at least 30 minutes before closing. Adding the shop on LINE gets you a discount coupon for USD and EUR rates."
+      "ja": "銀座松屋の8階に店舗があり、エレベーターを使います。2階から7階を通過する直通エレベーターを利用すると便利です。ワールドカレンシーショップは土日休みの店舗が多いのですが、こちらの店舗は土日祝日も営業しています。身分確認に厳格で、公的な身分証が必要となるので忘れないようにしましょう。土日祝は外貨の購入・売却とも1人100万円相当額未満まで。閉店30分前までに来店。LINE友だち登録でドル・ユーロのレート割引クーポンあり。",
+      "en": "The shop is on the 8th floor of Matsuya Ginza, so you'll need to take the elevator. The express elevator that skips floors 2 to 7 is the most convenient. Many World Currency Shop branches are closed on weekends, but this one is open on Saturdays, Sundays and public holidays. ID checks are strict and official photo ID is required, so don't forget to bring yours. On weekends and holidays, both buying and selling foreign currency are limited to less than the equivalent of ¥1,000,000 per person. Please arrive at least 30 minutes before closing. Add the shop as a friend on LINE to get discount coupons on US dollar and euro rates."
     },
     "status": "open",
     "verified_at": "2026-11-29"
@@ -3341,11 +3363,22 @@
     "google_rating": 4.7,
     "google_maps_url": "https://maps.app.goo.gl/NzBxnG6bMSqftbhZ9",
     "official_url": "https://exchange-tokyo.com/ginza/?gad_source=6&gad_campaignid=22981076092&gbraid=0AAAABBPEtorGYuT45NGt9qjePlesJNFLi&gclid=CjwKCAiAlKrYBhBuEiwA4o3xo7vxxyWFMFNhGFmY6RsIY9oBb906hS6-CkOfBQqkDC89AiuTiEyrDBoCJ6kQAvD_BwE",
-    "photos": [],
+    "photos": [
+      {
+        "file": "images/stores/the-exchange-ginza-1.jpg",
+        "alt": "ザ・エクスチェンジ銀座の看板です。ビルの4階にあります。看板があるので分かりやすく安心できます。",
+        "alt_en": "The sign for The Exchange Ginza. The shop is on the 4th floor of the building. With the sign out front, it's easy to find and reassuring to visit."
+      },
+      {
+        "file": "images/stores/the-exchange-ginza-2.jpg",
+        "alt": "建物の様子です。入口目の前にエレベーターがあり、4階にアクセスできます。",
+        "alt_en": "A view of the building. The elevator is right in front of the entrance and takes you up to the 4th floor."
+      }
+    ],
     "blog_url": null,
     "comment": {
-      "ja": "外貨購入のレートが良い。",
-      "en": "Good rates for buying foreign currency with yen."
+      "ja": "外貨を購入する方向のレートが良い店舗です。銀座スバルビルの4階に店舗がありエレベーターを利用します。",
+      "en": "This shop offers good rates for buying foreign currency. It's on the 4th floor of the Ginza Subaru Building, so you'll need to take the elevator."
     },
     "status": "open",
     "verified_at": "2026-11-29"
