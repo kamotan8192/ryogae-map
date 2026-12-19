@@ -745,7 +745,7 @@ h1,h2,h3{letter-spacing:.02em}
 const EN = document.documentElement.lang === "en";
 const t = (ja, en) => EN ? en : ja;                 // 日本語版と英語版の文言
 const BASE = EN ? "/en" : "";                        // 店舗ページ・エリアページへのリンク先
-const AREA_GUIDES = ["akihabara", "asakusa", "shinbashi", "ueno-okachimachi"];  // 解説記事のあるエリアID（英語版は build_pages.py が articles/en/area/ を見て自動で埋める）
+const AREA_GUIDES = ["akihabara", "asakusa", "ginza-yurakucho", "shinbashi", "ueno-okachimachi"];  // 解説記事のあるエリアID（英語版は build_pages.py が articles/en/area/ を見て自動で埋める）
 const nm = (o) => o ? (EN ? (o.en || o.ja || "") : (o.ja || "")) : "";  // 店名・エリア名（英語が空なら日本語）
 const txt = (o) => o ? (EN ? (o.en || "") : (o.ja || "")) : "";         // 住所・コメントなど（英語が空なら出さない）
 const SEP = t("／", " / ");
