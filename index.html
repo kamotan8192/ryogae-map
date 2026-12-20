@@ -11,14 +11,17 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>東京の外貨両替、どこがお得？60店舗の手数料率を地図で比較【2026年12月】</title>
-<meta name="description" content="新宿、新橋、銀座・有楽町、渋谷など東京の外貨両替所60店舗を、実際の為替レートとの差（手数料率）で比較できる地図。米ドル・ユーロなど8通貨に対応し、いま営業中の店や現在地から近い店、成田・羽田空港へ向かう途中の店もすぐ見つかります。">
+<meta name="description" content="新宿、新橋、銀座・有楽町、渋谷など東京の外貨両替所60店舗を、実際の為替レートとの差（手数料率）で比較できる地図。米ドル・ユーロなど16通貨に対応し、いま営業中の店や現在地から近い店、成田・羽田空港へ向かう途中の店もすぐ見つかります。">
 <link rel="canonical" href="https://exchange-map.tokyotech-express.com/">
 <link rel="alternate" hreflang="ja" href="https://exchange-map.tokyotech-express.com/">
 <link rel="alternate" hreflang="en" href="https://exchange-map.tokyotech-express.com/en/">
+<link rel="alternate" hreflang="zh-Hant" href="https://exchange-map.tokyotech-express.com/zh-hant/">
+<link rel="alternate" hreflang="zh-TW" href="https://exchange-map.tokyotech-express.com/zh-hant/">
+<link rel="alternate" hreflang="zh-HK" href="https://exchange-map.tokyotech-express.com/zh-hant/">
 <link rel="alternate" hreflang="x-default" href="https://exchange-map.tokyotech-express.com/en/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="東京の外貨両替、どこがお得？60店舗の手数料率を地図で比較【2026年12月】">
-<meta property="og:description" content="新宿、新橋、銀座・有楽町、渋谷など東京の外貨両替所60店舗を、実際の為替レートとの差（手数料率）で比較できる地図。米ドル・ユーロなど8通貨に対応し、いま営業中の店や現在地から近い店、成田・羽田空港へ向かう途中の店もすぐ見つかります。">
+<meta property="og:description" content="新宿、新橋、銀座・有楽町、渋谷など東京の外貨両替所60店舗を、実際の為替レートとの差（手数料率）で比較できる地図。米ドル・ユーロなど16通貨に対応し、いま営業中の店や現在地から近い店、成田・羽田空港へ向かう途中の店もすぐ見つかります。">
 <meta property="og:url" content="https://exchange-map.tokyotech-express.com/">
 <meta property="og:site_name" content="Tokyo Exchange Map">
 <meta property="og:image" content="https://exchange-map.tokyotech-express.com/icons/icon-512.png">
@@ -358,6 +361,7 @@ html{overflow-x:clip}
   /* ヘッダー：メニューは1行で横スクロール */
   .site-header .wrap{min-height:0;padding-top:8px;padding-bottom:6px}
   .site-nav{flex-wrap:nowrap;overflow-x:auto;width:100%;gap:0 16px;font-size:13.5px;-webkit-overflow-scrolling:touch}
+  .site-nav a.lang{order:-1}  /* スマホでは言語の切り替えを先頭に（横スクロールしないと見えない位置にしない） */
   .site-nav a{flex:none;padding:2px 0}
   /* ファーストビュー */
   .hero{padding:110px 0 20px}
@@ -571,7 +575,7 @@ h1,h2,h3{letter-spacing:.02em}
   .line-back{top:calc(var(--mapH) + 2px)}
 }
 </style>
-<script type="application/ld+json" id="ld-top">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Tokyo Exchange Map", "alternateName": ["東京外貨両替所マップ", "Tokyo Currency Exchange Map"], "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "東工大EXPRESS", "url": "https://tokyotech-express.com/"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "東京の外貨両替、どこがお得？60店舗の手数料率を地図で比較【2026年12月】", "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "ja", "dateModified": "2026-12-18"}]</script>
+<script type="application/ld+json" id="ld-top">[{"@context": "https://schema.org", "@type": "WebSite", "name": "Tokyo Exchange Map", "alternateName": ["東京外貨両替所マップ", "Tokyo Currency Exchange Map"], "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "ja", "publisher": {"@type": "Organization", "name": "東工大EXPRESS", "url": "https://tokyotech-express.com/"}}, {"@context": "https://schema.org", "@type": "WebPage", "name": "東京の外貨両替、どこがお得？60店舗の手数料率を地図で比較【2026年12月】", "url": "https://exchange-map.tokyotech-express.com/", "inLanguage": "ja", "dateModified": "2026-12-20"}]</script>
 </head>
 <body>
 
@@ -585,6 +589,7 @@ h1,h2,h3{letter-spacing:.02em}
       <a href="#about-fee">手数料率とは</a>
       <a href="#operator">運営者情報</a>
       <a class="lang" href="/en/" hreflang="en" lang="en">English</a>
+      <a class="lang" href="/zh-hant/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
     </nav>
   </div>
 </header>
@@ -597,7 +602,7 @@ h1,h2,h3{letter-spacing:.02em}
         <p class="sub">場所も、レートも、ひと目で比較。</p>
         <p class="desc" id="hero-sub">銀座・新宿・渋谷など、東京の両替所を地図で比較して、いちばんお得に行ける両替所を提案します。</p>
         <p class="meta" id="data-meta"></p>
-        <p class="meta" id="data-date">掲載60店舗・手数料率の最終確認日：2026/12/18</p>
+        <p class="meta" id="data-date">掲載60店舗・手数料率の最終確認日：2026/12/20</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#explorer"><span class="t-long">両替所を地図から探す</span><span class="t-short">地図から探す</span></a>
           <button class="btn" id="locate" type="button">
@@ -688,7 +693,7 @@ h1,h2,h3{letter-spacing:.02em}
       <div class="table-scroll">
         <table class="all-table">
           <thead><tr><th>両替所</th><th>エリア・最寄り駅</th><th>手数料率の目安</th><th>口コミ</th><th>確認日</th></tr></thead>
-          <tbody id="all-rows"><tr><td><a href="/store/access-ticket-akihabara/">アクセスチケット秋葉原店</a><span class="chain">アクセスチケット</span></td><td>秋葉原<span class="chain">秋葉原駅 電気街口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.2"><span class="s" aria-hidden="true">★</span><b>3.2</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/ueno-ameyoko-exchange/">上野アメ横エクスチェンジ</a><span class="chain"></span></td><td>上野・御徒町<span class="chain">上野駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.9"><span class="s" aria-hidden="true">★</span><b>4.9</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/dollar-ranger-shinjuku-nishiguchi/">ドルレンジャー 新宿西口店</a><span class="chain">ドルレンジャー</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.8"><span class="s" aria-hidden="true">★</span><b>3.8</b></span></td><td class="num">2026/11/29</td></tr><tr><td><a href="/store/dollar-ranger-yaesu/">ドルレンジャー トフロム八重洲店</a><span class="chain">ドルレンジャー</span></td><td>東京駅・日本橋<span class="chain">東京駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.0"><span class="s" aria-hidden="true">★</span><b>4.0</b></span></td><td class="num">2026/11/29</td></tr><tr><td><a href="/store/dollar-ranger-ginza3/">ドルレンジャー 銀座三丁目店</a><span class="chain">ドルレンジャー</span></td><td>銀座・有楽町<span class="chain">銀座駅 C8出口 徒歩1分</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.1"><span class="s" aria-hidden="true">★</span><b>3.1</b></span></td><td class="num">2026/11/29</td></tr><tr><td><a href="/store/access-ticket-shinbashi/">アクセスチケット新橋店</a><span class="chain">アクセスチケット</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.6"><span class="s" aria-hidden="true">★</span><b>3.6</b></span></td><td class="num">2026/12/08</td></tr><tr><td><a href="/store/access-ticket-new-shinbashi/">アクセスチケットニュー新橋店</a><span class="chain">アクセスチケット</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 2.5"><span class="s" aria-hidden="true">★</span><b>2.5</b></span></td><td class="num">2026/12/08</td></tr><tr><td><a href="/store/ticket-oz-ueno-ameyoko/">チケットOZ 上野アメ横店</a><span class="chain">チケットオズ</span></td><td>上野・御徒町<span class="chain">御徒町駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/shinwa-exchange-ueno/">新和エクスチェンジ上野店</a><span class="chain">新和エクスチェンジ</span></td><td>上野・御徒町<span class="chain">御徒町駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/shinwa-exchange-asakusa/">新和エクスチェンジ浅草店</a><span class="chain">新和エクスチェンジ</span></td><td>浅草<span class="chain">浅草駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 5.0"><span class="s" aria-hidden="true">★</span><b>5.0</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/interbank/">外貨両替のインターバンク</a><span class="chain"></span></td><td>新宿<span class="chain">新宿西口駅 D3出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.8"><span class="s" aria-hidden="true">★</span><b>4.8</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/ticket-hanbai-kaitori/">チケット販売・買取センター</a><span class="chain"></span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.7"><span class="s" aria-hidden="true">★</span><b>3.7</b></span></td><td class="num">2026/12/08</td></tr><tr><td><a href="/store/kawaii-money-exchange-yokocho/">かわいいマネーエクスチェンジ横丁</a><span class="chain"></span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 5.0"><span class="s" aria-hidden="true">★</span><b>5.0</b></span></td><td class="num">2026/11/29</td></tr><tr><td><a href="/store/marutoku-ticket-shinbashi/">マルトクチケット新橋本店</a><span class="chain">マルトクチケット</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.6"><span class="s" aria-hidden="true">★</span><b>3.6</b></span></td><td class="num">2026/12/08</td></tr><tr><td><a href="/store/ginza-exchange/">銀座エクスチェンジ</a><span class="chain">CREDO</span></td><td>銀座・有楽町<span class="chain">新橋駅 3出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="s" aria-hidden="true">★</span><b>4.7</b></span></td><td class="num">2026/11/29</td></tr><tr><td><a href="/store/the-exchange-ginza/">ザ・エクスチェンジ・東京銀座</a><span class="chain">ザ・エクスチェンジ</span></td><td>銀座・有楽町<span class="chain">銀座駅 B3出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="s" aria-hidden="true">★</span><b>4.7</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/the-exchange-harajuku/">ザ・エクスチェンジ・東京原宿</a><span class="chain">ザ・エクスチェンジ</span></td><td>原宿<span class="chain">原宿駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="s" aria-hidden="true">★</span><b>4.7</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/shibuya-exchange/">渋谷エクスチェンジ</a><span class="chain">CREDO</span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/yokohama-ticket-service-ueno/">ヨコハマチケットサービス上野店</a><span class="chain">ヨコハマチケットサービス</span></td><td>上野・御徒町<span class="chain">上野駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.6"><span class="s" aria-hidden="true">★</span><b>3.6</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/kounan-ticket-new-shinbashi-building/">甲南チケットニュー新橋ビル店</a><span class="chain">甲南チケット</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">2026/12/08</td></tr><tr><td><a href="/store/shimbashi-ticket/">新橋チケット</a><span class="chain"></span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 3.8"><span class="s" aria-hidden="true">★</span><b>3.8</b></span></td><td class="num">2026/12/11</td></tr><tr><td><a href="/store/super-good-exchange/">スーパーグッドエクスチェンジ</a><span class="chain"></span></td><td>新宿<span class="chain">新宿駅 南口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 5.0"><span class="s" aria-hidden="true">★</span><b>5.0</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/ticket-no-sakuraya/">チケットのさくらや</a><span class="chain"></span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 3.9"><span class="s" aria-hidden="true">★</span><b>3.9</b></span></td><td class="num">2026/12/01</td></tr><tr><td><a href="/store/ticket-cabin-new-shinbashi-building-3/">チケットキャビンニュー新橋ビル3号店</a><span class="chain">チケットキャビン</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 2.8"><span class="s" aria-hidden="true">★</span><b>2.8</b></span></td><td class="num">2026/12/01</td></tr><tr><td><a href="/store/sakura-currency-ueno-ameyoko/">サクラカレンシー上野アメ横</a><span class="chain">サクラカレンシー</span></td><td>上野・御徒町<span class="chain">上野駅</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 4.0"><span class="s" aria-hidden="true">★</span><b>4.0</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/travelex-asakusa/">トラベレックス 浅草店</a><span class="chain">トラベレックス</span></td><td>浅草<span class="chain">浅草駅</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 4.4"><span class="s" aria-hidden="true">★</span><b>4.4</b></span></td><td class="num">2026/12/03</td></tr><tr><td><a href="/store/global-bank/">グローバルバンク</a><span class="chain"></span></td><td>浅草<span class="chain">浅草駅 つくばエクスプレス出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 4.8"><span class="s" aria-hidden="true">★</span><b>4.8</b></span></td><td class="num">2026/12/03</td></tr><tr><td><a href="/store/kounan-ticket-shinjuku/">甲南チケット新宿店</a><span class="chain">甲南チケット</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">2026/11/29</td></tr><tr><td><a href="/store/ticket-cabin-new-shinbashi-building/">チケットキャビンニュー新橋ビル店</a><span class="chain">チケットキャビン</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 2.7"><span class="s" aria-hidden="true">★</span><b>2.7</b></span></td><td class="num">2026/12/01</td></tr><tr><td><a href="/store/wcs-marunouchi/">ワールドカレンシーショップ 丸の内店</a><span class="chain">ワールドカレンシーショップ</span></td><td>東京駅・日本橋<span class="chain">東京駅 丸の内北口出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.2"><span class="s" aria-hidden="true">★</span><b>4.2</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/wcs-matsuya-ginza/">ワールドカレンシーショップ 松屋銀座店</a><span class="chain">ワールドカレンシーショップ</span></td><td>銀座・有楽町<span class="chain">銀座駅 A12出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.5"><span class="s" aria-hidden="true">★</span><b>4.5</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/wcs-yurakucho/">ワールドカレンシーショップ 有楽町店</a><span class="chain">ワールドカレンシーショップ</span></td><td>銀座・有楽町<span class="chain">有楽町駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.0"><span class="s" aria-hidden="true">★</span><b>4.0</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/wcs-shibuya/">ワールドカレンシーショップ 渋谷店</a><span class="chain">ワールドカレンシーショップ</span></td><td>渋谷<span class="chain">渋谷駅 A5出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.4"><span class="s" aria-hidden="true">★</span><b>4.4</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/wcs-shinjuku-nishiguchi/">ワールドカレンシーショップ 新宿西口店</a><span class="chain">ワールドカレンシーショップ</span></td><td>新宿<span class="chain">新宿駅 西口出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.2"><span class="s" aria-hidden="true">★</span><b>4.2</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/wcs-ueno-marui/">ワールドカレンシーショップ 上野マルイ店</a><span class="chain">ワールドカレンシーショップ</span></td><td>上野・御徒町<span class="chain">上野駅 5a出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/12</td></tr><tr><td><a href="/store/global-exchange-ginza/">グローバルエクスチェンジ銀座支店</a><span class="chain">グローバルエクスチェンジ</span></td><td>銀座・有楽町<span class="chain">銀座駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.4"><span class="s" aria-hidden="true">★</span><b>4.4</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/global-exchange-ginza-corona/">グローバルエクスチェンジ銀座コロナ支店</a><span class="chain">グローバルエクスチェンジ</span></td><td>銀座・有楽町<span class="chain">銀座駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.3"><span class="s" aria-hidden="true">★</span><b>4.3</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/global-exchange-ueno/">グローバルエクスチェンジ上野店</a><span class="chain">グローバルエクスチェンジ</span></td><td>上野・御徒町<span class="chain">上野駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/travelex-yaechika/">トラベレックス ヤエチカ店</a><span class="chain">トラベレックス</span></td><td>東京駅・日本橋<span class="chain">東京駅 八重洲中央口出口 徒歩2分</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/11</td></tr><tr><td><a href="/store/travelex-shimbashi/">トラベレックス 新橋店</a><span class="chain">トラベレックス</span></td><td>銀座・有楽町<span class="chain">新橋駅 7出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/01</td></tr><tr><td><a href="/store/travelex-akihabara/">トラベレックス 秋葉原店</a><span class="chain">トラベレックス</span></td><td>秋葉原<span class="chain">秋葉原駅 A3出口 徒歩1分</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.5"><span class="s" aria-hidden="true">★</span><b>4.5</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/travelex-shibuya-mark-city/">トラベレックス 渋谷マークシティ店</a><span class="chain">トラベレックス</span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/travelex-keio-shinjuku/">トラベレックス 京王新宿店</a><span class="chain">トラベレックス</span></td><td>新宿<span class="chain">新宿駅 京王線西口改札出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/13</td></tr><tr><td><a href="/store/travelex-keisei-ueno/">トラベレックス 京成上野店</a><span class="chain">トラベレックス</span></td><td>上野・御徒町<span class="chain">京成上野駅</span></td><td><span class="badge" style="background:#E07A1F">3〜4.5%</span></td><td><span class="stars" aria-label="Google口コミ 4.5"><span class="s" aria-hidden="true">★</span><b>4.5</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/yokohama-ticket-service-shibuya/">ヨコハマチケットサービス渋谷店</a><span class="chain">ヨコハマチケットサービス</span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.9"><span class="s" aria-hidden="true">★</span><b>3.9</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/access-ticket-shibuya/">アクセスチケット渋谷店</a><span class="chain">アクセスチケット</span></td><td>渋谷<span class="chain">渋谷駅 地下A6出口</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/sun-ticket-shibuya/">サンチケット渋谷駅前店</a><span class="chain"></span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 2.4"><span class="s" aria-hidden="true">★</span><b>2.4</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/shibuya-exchange-taketoriya/">渋谷エクスチェンジ竹取屋</a><span class="chain"></span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.2"><span class="s" aria-hidden="true">★</span><b>4.2</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/sakura-currency-shibuya/">渋谷エクスチェンジ</a><span class="chain">サクラカレンシー</span></td><td>渋谷<span class="chain">渋谷駅 A3b出口</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td>—</td><td class="num">—</td></tr><tr><td><a href="/store/access-ticket-nippori/">アクセスチケット日暮里店</a><span class="chain">アクセスチケット</span></td><td>日暮里・西日暮里<span class="chain">日暮里駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/travelex-tokyo-station-jr-east/">トラベレックス 東京駅 JR EAST Travel Service Center店</a><span class="chain">トラベレックス</span></td><td>東京駅・日本橋<span class="chain">東京駅 丸の内北口出口 徒歩1分</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/travelex-ikebukuro-nishiguchi/">トラベレックス 池袋西口店</a><span class="chain">トラベレックス</span></td><td>池袋<span class="chain">池袋駅 西口出口</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.5"><span class="s" aria-hidden="true">★</span><b>4.5</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/viewcard-jr-ikebukuro/">ビューカード外貨両替センター JR池袋駅店</a><span class="chain">ビューカード外貨両替センター</span></td><td>池袋<span class="chain">池袋駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/viewcard-jr-shinjuku-new-south/">ビューカード外貨両替センター JR新宿駅新南店</a><span class="chain">ビューカード外貨両替センター</span></td><td>新宿<span class="chain">新宿駅 新南改札出口</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="s" aria-hidden="true">★</span><b>4.7</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/viewcard-jr-shinagawa/">ビューカード外貨両替センター JR品川店</a><span class="chain">ビューカード外貨両替センター</span></td><td>品川<span class="chain">品川駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/access-ticket-shinjuku/">アクセスチケット新宿店</a><span class="chain">アクセスチケット</span></td><td>新宿<span class="chain">新宿駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.5"><span class="s" aria-hidden="true">★</span><b>3.5</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/access-ticket-shinjuku-omoideyokocho/">アクセスチケット新宿思い出横丁店</a><span class="chain">アクセスチケット</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.6"><span class="s" aria-hidden="true">★</span><b>3.6</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/marutoku-ticket-ningyocho/">マルトクチケット人形町店</a><span class="chain">マルトクチケット</span></td><td>人形町・茅場町<span class="chain">人形町駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.0"><span class="s" aria-hidden="true">★</span><b>4.0</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/marutoku-ticket-shinjuku/">マルトクチケット新宿店</a><span class="chain">マルトクチケット</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/ticket-oz-shinjuku/">チケットOZ 新宿店</a><span class="chain">チケットオズ</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.5"><span class="s" aria-hidden="true">★</span><b>3.5</b></span></td><td class="num">—</td></tr></tbody>
+          <tbody id="all-rows"><tr><td><a href="/store/access-ticket-akihabara/">アクセスチケット秋葉原店</a><span class="chain">アクセスチケット</span></td><td>秋葉原<span class="chain">秋葉原駅 電気街口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.2"><span class="s" aria-hidden="true">★</span><b>3.2</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/ueno-ameyoko-exchange/">上野アメ横エクスチェンジ</a><span class="chain"></span></td><td>上野・御徒町<span class="chain">上野駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.9"><span class="s" aria-hidden="true">★</span><b>4.9</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/dollar-ranger-shinjuku-nishiguchi/">ドルレンジャー 新宿西口店</a><span class="chain">ドルレンジャー</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.8"><span class="s" aria-hidden="true">★</span><b>3.8</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/dollar-ranger-ginza3/">ドルレンジャー 銀座三丁目店</a><span class="chain">ドルレンジャー</span></td><td>銀座・有楽町<span class="chain">銀座駅 C8出口 徒歩1分</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.1"><span class="s" aria-hidden="true">★</span><b>3.1</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/dollar-ranger-yaesu/">ドルレンジャー トフロム八重洲店</a><span class="chain">ドルレンジャー</span></td><td>東京駅・日本橋<span class="chain">東京駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.0"><span class="s" aria-hidden="true">★</span><b>4.0</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/access-ticket-shinbashi/">アクセスチケット新橋店</a><span class="chain">アクセスチケット</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.6"><span class="s" aria-hidden="true">★</span><b>3.6</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/access-ticket-new-shinbashi/">アクセスチケットニュー新橋店</a><span class="chain">アクセスチケット</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 2.5"><span class="s" aria-hidden="true">★</span><b>2.5</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/ticket-oz-ueno-ameyoko/">チケットOZ 上野アメ横店</a><span class="chain">チケットオズ</span></td><td>上野・御徒町<span class="chain">御徒町駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/shinwa-exchange-ueno/">新和エクスチェンジ上野店</a><span class="chain">新和エクスチェンジ</span></td><td>上野・御徒町<span class="chain">御徒町駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/shinwa-exchange-asakusa/">新和エクスチェンジ浅草店</a><span class="chain">新和エクスチェンジ</span></td><td>浅草<span class="chain">浅草駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 5.0"><span class="s" aria-hidden="true">★</span><b>5.0</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/ticket-hanbai-kaitori/">チケット販売・買取センター</a><span class="chain"></span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.7"><span class="s" aria-hidden="true">★</span><b>3.7</b></span></td><td class="num">2026/12/08</td></tr><tr><td><a href="/store/ginza-exchange/">銀座エクスチェンジ</a><span class="chain">CREDO</span></td><td>銀座・有楽町<span class="chain">新橋駅 3出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="s" aria-hidden="true">★</span><b>4.7</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/shibuya-exchange/">渋谷エクスチェンジ</a><span class="chain">CREDO</span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/kawaii-money-exchange-yokocho/">かわいいマネーエクスチェンジ横丁</a><span class="chain"></span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 5.0"><span class="s" aria-hidden="true">★</span><b>5.0</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/interbank/">外貨両替のインターバンク</a><span class="chain"></span></td><td>新宿<span class="chain">新宿西口駅 D3出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.8"><span class="s" aria-hidden="true">★</span><b>4.8</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/the-exchange-ginza/">ザ・エクスチェンジ・東京銀座</a><span class="chain">ザ・エクスチェンジ</span></td><td>銀座・有楽町<span class="chain">銀座駅 B3出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="s" aria-hidden="true">★</span><b>4.7</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/the-exchange-harajuku/">ザ・エクスチェンジ・東京原宿</a><span class="chain">ザ・エクスチェンジ</span></td><td>原宿<span class="chain">原宿駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="s" aria-hidden="true">★</span><b>4.7</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/marutoku-ticket-shinbashi/">マルトクチケット新橋本店</a><span class="chain">マルトクチケット</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.6"><span class="s" aria-hidden="true">★</span><b>3.6</b></span></td><td class="num">2026/12/08</td></tr><tr><td><a href="/store/shimbashi-ticket/">新橋チケット</a><span class="chain"></span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.8"><span class="s" aria-hidden="true">★</span><b>3.8</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/yokohama-ticket-service-ueno/">ヨコハマチケットサービス上野店</a><span class="chain">ヨコハマチケットサービス</span></td><td>上野・御徒町<span class="chain">上野駅</span></td><td><span class="badge" style="background:#1B6FB5">0%未満</span></td><td><span class="stars" aria-label="Google口コミ 3.6"><span class="s" aria-hidden="true">★</span><b>3.6</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/kounan-ticket-new-shinbashi-building/">甲南チケットニュー新橋ビル店</a><span class="chain">甲南チケット</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">2026/12/08</td></tr><tr><td><a href="/store/super-good-exchange/">スーパーグッドエクスチェンジ</a><span class="chain"></span></td><td>新宿<span class="chain">新宿駅 南口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 5.0"><span class="s" aria-hidden="true">★</span><b>5.0</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/ticket-no-sakuraya/">チケットのさくらや</a><span class="chain"></span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 3.9"><span class="s" aria-hidden="true">★</span><b>3.9</b></span></td><td class="num">2026/12/01</td></tr><tr><td><a href="/store/ticket-cabin-new-shinbashi-building-3/">チケットキャビンニュー新橋ビル3号店</a><span class="chain">チケットキャビン</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 2.8"><span class="s" aria-hidden="true">★</span><b>2.8</b></span></td><td class="num">2026/12/01</td></tr><tr><td><a href="/store/sakura-currency-ueno-ameyoko/">サクラカレンシー上野アメ横</a><span class="chain">サクラカレンシー</span></td><td>上野・御徒町<span class="chain">上野駅</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 4.0"><span class="s" aria-hidden="true">★</span><b>4.0</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/travelex-asakusa/">トラベレックス 浅草店</a><span class="chain">トラベレックス</span></td><td>浅草<span class="chain">浅草駅</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 4.4"><span class="s" aria-hidden="true">★</span><b>4.4</b></span></td><td class="num">2026/12/03</td></tr><tr><td><a href="/store/global-bank/">グローバルバンク</a><span class="chain"></span></td><td>浅草<span class="chain">浅草駅 つくばエクスプレス出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 4.8"><span class="s" aria-hidden="true">★</span><b>4.8</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/kounan-ticket-shinjuku/">甲南チケット新宿店</a><span class="chain">甲南チケット</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">2026/11/29</td></tr><tr><td><a href="/store/ticket-cabin-new-shinbashi-building/">チケットキャビンニュー新橋ビル店</a><span class="chain">チケットキャビン</span></td><td>新橋<span class="chain">新橋駅 烏森口出口</span></td><td><span class="badge" style="background:#2E9A57">0〜1.5%</span></td><td><span class="stars" aria-label="Google口コミ 2.7"><span class="s" aria-hidden="true">★</span><b>2.7</b></span></td><td class="num">2026/12/01</td></tr><tr><td><a href="/store/wcs-marunouchi/">ワールドカレンシーショップ 丸の内店</a><span class="chain">ワールドカレンシーショップ</span></td><td>東京駅・日本橋<span class="chain">東京駅 丸の内北口出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.2"><span class="s" aria-hidden="true">★</span><b>4.2</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/wcs-matsuya-ginza/">ワールドカレンシーショップ 松屋銀座店</a><span class="chain">ワールドカレンシーショップ</span></td><td>銀座・有楽町<span class="chain">銀座駅 A12出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.5"><span class="s" aria-hidden="true">★</span><b>4.5</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/wcs-yurakucho/">ワールドカレンシーショップ 有楽町店</a><span class="chain">ワールドカレンシーショップ</span></td><td>銀座・有楽町<span class="chain">有楽町駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.0"><span class="s" aria-hidden="true">★</span><b>4.0</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/wcs-shibuya/">ワールドカレンシーショップ 渋谷店</a><span class="chain">ワールドカレンシーショップ</span></td><td>渋谷<span class="chain">渋谷駅 A5出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.4"><span class="s" aria-hidden="true">★</span><b>4.4</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/wcs-shinjuku-nishiguchi/">ワールドカレンシーショップ 新宿西口店</a><span class="chain">ワールドカレンシーショップ</span></td><td>新宿<span class="chain">新宿駅 西口出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.2"><span class="s" aria-hidden="true">★</span><b>4.2</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/wcs-ueno-marui/">ワールドカレンシーショップ 上野マルイ店</a><span class="chain">ワールドカレンシーショップ</span></td><td>上野・御徒町<span class="chain">上野駅 5a出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/20</td></tr><tr><td><a href="/store/global-exchange-ginza/">グローバルエクスチェンジ銀座支店</a><span class="chain">グローバルエクスチェンジ</span></td><td>銀座・有楽町<span class="chain">銀座駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.4"><span class="s" aria-hidden="true">★</span><b>4.4</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/global-exchange-ginza-corona/">グローバルエクスチェンジ銀座コロナ支店</a><span class="chain">グローバルエクスチェンジ</span></td><td>銀座・有楽町<span class="chain">銀座駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.3"><span class="s" aria-hidden="true">★</span><b>4.3</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/global-exchange-ueno/">グローバルエクスチェンジ上野店</a><span class="chain">グローバルエクスチェンジ</span></td><td>上野・御徒町<span class="chain">上野駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/18</td></tr><tr><td><a href="/store/travelex-yaechika/">トラベレックス ヤエチカ店</a><span class="chain">トラベレックス</span></td><td>東京駅・日本橋<span class="chain">東京駅 八重洲中央口出口 徒歩2分</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/11</td></tr><tr><td><a href="/store/travelex-shimbashi/">トラベレックス 新橋店</a><span class="chain">トラベレックス</span></td><td>銀座・有楽町<span class="chain">新橋駅 7出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/01</td></tr><tr><td><a href="/store/travelex-akihabara/">トラベレックス 秋葉原店</a><span class="chain">トラベレックス</span></td><td>秋葉原<span class="chain">秋葉原駅 A3出口 徒歩1分</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.5"><span class="s" aria-hidden="true">★</span><b>4.5</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/travelex-shibuya-mark-city/">トラベレックス 渋谷マークシティ店</a><span class="chain">トラベレックス</span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/travelex-keio-shinjuku/">トラベレックス 京王新宿店</a><span class="chain">トラベレックス</span></td><td>新宿<span class="chain">新宿駅 京王線西口改札出口</span></td><td><span class="badge" style="background:#C9971C">1.5〜3%</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">2026/12/13</td></tr><tr><td><a href="/store/travelex-keisei-ueno/">トラベレックス 京成上野店</a><span class="chain">トラベレックス</span></td><td>上野・御徒町<span class="chain">京成上野駅</span></td><td><span class="badge" style="background:#E07A1F">3〜4.5%</span></td><td><span class="stars" aria-label="Google口コミ 4.5"><span class="s" aria-hidden="true">★</span><b>4.5</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/yokohama-ticket-service-shibuya/">ヨコハマチケットサービス渋谷店</a><span class="chain">ヨコハマチケットサービス</span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.9"><span class="s" aria-hidden="true">★</span><b>3.9</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/access-ticket-shibuya/">アクセスチケット渋谷店</a><span class="chain">アクセスチケット</span></td><td>渋谷<span class="chain">渋谷駅 地下A6出口</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/sun-ticket-shibuya/">サンチケット渋谷駅前店</a><span class="chain"></span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 2.4"><span class="s" aria-hidden="true">★</span><b>2.4</b></span></td><td class="num">2026/12/14</td></tr><tr><td><a href="/store/shibuya-exchange-taketoriya/">渋谷エクスチェンジ竹取屋</a><span class="chain"></span></td><td>渋谷<span class="chain">渋谷駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.2"><span class="s" aria-hidden="true">★</span><b>4.2</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/sakura-currency-shibuya/">渋谷エクスチェンジ</a><span class="chain">サクラカレンシー</span></td><td>渋谷<span class="chain">渋谷駅 A3b出口</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td>—</td><td class="num">—</td></tr><tr><td><a href="/store/access-ticket-nippori/">アクセスチケット日暮里店</a><span class="chain">アクセスチケット</span></td><td>日暮里・西日暮里<span class="chain">日暮里駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/travelex-tokyo-station-jr-east/">トラベレックス 東京駅 JR EAST Travel Service Center店</a><span class="chain">トラベレックス</span></td><td>東京駅・日本橋<span class="chain">東京駅 丸の内北口出口 徒歩1分</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/travelex-ikebukuro-nishiguchi/">トラベレックス 池袋西口店</a><span class="chain">トラベレックス</span></td><td>池袋<span class="chain">池袋駅 西口出口</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.5"><span class="s" aria-hidden="true">★</span><b>4.5</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/viewcard-jr-ikebukuro/">ビューカード外貨両替センター JR池袋駅店</a><span class="chain">ビューカード外貨両替センター</span></td><td>池袋<span class="chain">池袋駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/viewcard-jr-shinjuku-new-south/">ビューカード外貨両替センター JR新宿駅新南店</a><span class="chain">ビューカード外貨両替センター</span></td><td>新宿<span class="chain">新宿駅 新南改札出口</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.7"><span class="s" aria-hidden="true">★</span><b>4.7</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/viewcard-jr-shinagawa/">ビューカード外貨両替センター JR品川店</a><span class="chain">ビューカード外貨両替センター</span></td><td>品川<span class="chain">品川駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.6"><span class="s" aria-hidden="true">★</span><b>4.6</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/access-ticket-shinjuku/">アクセスチケット新宿店</a><span class="chain">アクセスチケット</span></td><td>新宿<span class="chain">新宿駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.5"><span class="s" aria-hidden="true">★</span><b>3.5</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/access-ticket-shinjuku-omoideyokocho/">アクセスチケット新宿思い出横丁店</a><span class="chain">アクセスチケット</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.6"><span class="s" aria-hidden="true">★</span><b>3.6</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/marutoku-ticket-ningyocho/">マルトクチケット人形町店</a><span class="chain">マルトクチケット</span></td><td>人形町・茅場町<span class="chain">人形町駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 4.0"><span class="s" aria-hidden="true">★</span><b>4.0</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/marutoku-ticket-shinjuku/">マルトクチケット新宿店</a><span class="chain">マルトクチケット</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.4"><span class="s" aria-hidden="true">★</span><b>3.4</b></span></td><td class="num">—</td></tr><tr><td><a href="/store/ticket-oz-shinjuku/">チケットOZ 新宿店</a><span class="chain">チケットオズ</span></td><td>新宿<span class="chain">新宿西口駅</span></td><td><span class="badge" style="background:#6B7785">未確認</span></td><td><span class="stars" aria-label="Google口コミ 3.5"><span class="s" aria-hidden="true">★</span><b>3.5</b></span></td><td class="num">—</td></tr></tbody>
         </table>
       </div>
     </section>
@@ -735,13 +740,101 @@ h1,h2,h3{letter-spacing:.02em}
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
-// ===== 言語（<html lang="en"> のページは英語で表示。英語版 /en/index.html は excel_to_json.py が自動で作る） =====
+// ===== 言語（<html lang="en"> は英語、<html lang="zh-Hant"> は繁体字。/en/・/zh-hant/ の index.html は excel_to_json.py が自動で作る） =====
 const EN = document.documentElement.lang === "en";
-const t = (ja, en) => EN ? en : ja;                 // 日本語版と英語版の文言
-const BASE = EN ? "/en" : "";                        // 店舗ページ・エリアページへのリンク先
-const AREA_GUIDES = [];  // 解説記事のあるエリアID（英語版は build_pages.py が articles/en/area/ を見て自動で埋める）
-const nm = (o) => o ? (EN ? (o.en || o.ja || "") : (o.ja || "")) : "";  // 店名・エリア名（英語が空なら日本語）
-const txt = (o) => o ? (EN ? (o.en || "") : (o.ja || "")) : "";         // 住所・コメントなど（英語が空なら出さない）
+const ZH = document.documentElement.lang.startsWith("zh");
+const INTL = EN || ZH;                               // 訪日客向けの版（「外貨→円」が最初、外貨を売れない店は隠す など）
+// 繁体字の訳（キーは日本語）。辞書にない文言は、かなを含まなければ日本語のまま（地名など）、含めば英語を出す
+const ZH_T = {
+  "0%未満": "低於0%",
+  "取扱なし": "不提供",
+  "未確認": "尚未確認",
+  "成田空港": "成田機場",
+  "羽田空港": "羽田機場",
+  "京成スカイライナー（日暮里・京成上野）、または都営浅草線・京成線の直通（品川〜新橋〜東銀座〜日本橋〜人形町〜浅草）": "京成Skyliner（日暮里・京成上野），或都營淺草線・京成線直通（品川〜新橋〜東銀座〜日本橋〜人形町〜淺草）",
+  "京急線・都営浅草線の直通（浅草〜人形町〜日本橋〜東銀座〜新橋〜品川）": "京急線・都營淺草線直通（淺草〜人形町〜日本橋〜東銀座〜新橋〜品川）",
+  "休み・未確認": "公休・未確認",
+  "Google口コミ": "Google評分",
+  "営業中": "營業中",
+  "営業時間外": "非營業時間",
+  "営業時間未確認": "營業時間未確認",
+  "円→外貨": "日圓→外幣",
+  "外貨→円": "外幣→日圓",
+  "手数料率の目安": "手續費率參考",
+  "詳しく見る ↓": "查看詳情 ↓",
+  "現在地から": "距離您",
+  "詳しく見る": "查看詳情",
+  "店舗のページを開く": "開啟店家頁面（英文）",
+  "← 路線図・エリア一覧に戻る": "← 返回路線圖・區域列表",
+  "地図に表示中の両替所": "地圖上的換匯所",
+  "並び順": "排序",
+  "手数料が安い順": "手續費由低到高",
+  "「現在地の近くを探す」を押すと使えます": "按下「尋找附近店家」即可使用",
+  "近い順": "由近到遠",
+  "この範囲で、いま営業中の両替所はありません。「いま営業中のお店だけ」を外すか、地図を動かしてください。": "這個範圍內目前沒有營業中的換匯所。請取消勾選「只顯示營業中」，或移動地圖。",
+  "この範囲には両替所がありません。地図を動かすか、エリアを選び直してください。": "這個範圍內沒有換匯所。請移動地圖，或重新選擇區域。",
+  "クレジットカード可": "可刷信用卡",
+  "小額紙幣あり": "有小面額紙鈔",
+  "英語対応": "可用英語溝通",
+  "予約可": "可預約",
+  "　": "　",
+  "店舗の詳細": "店家詳情",
+  "← 一覧に戻る": "← 返回列表",
+  "営業": "營業",
+  "今日": "今天",
+  "口コミ": "評分",
+  "サービス": "服務",
+  "休業日": "公休日",
+  "通貨ごとの手数料率の目安": "各幣別手續費率參考",
+  "通貨": "幣別",
+  "手数料率はまだ確認できていません。": "尚未確認這家店的手續費率。",
+  "このお店はレートを公開していないので、電話で確認してください。": "這家店沒有公開匯率，請打電話確認。",
+  "曜日ごとの営業時間": "每日營業時間",
+  "手数料率の確認日：": "手續費率確認日：",
+  "確認日未入力": "未填寫確認日",
+  "Googleマップで道順を見る": "用Google地圖查看路線",
+  "地図で場所を見る": "在地圖上查看",
+  "店舗のページ": "店家頁面（英文）",
+  "公式サイト": "官方網站",
+  "比較記事": "比較文章（日文）",
+  "すべて": "全部",
+  "この端末では現在地を取得できません。": "這台裝置無法取得目前位置。",
+  "現在地が東京の中心部の外にあるため、地図は東京の範囲で表示します。距離は現在地からの直線距離です。": "您目前不在東京市中心，地圖會維持顯示東京範圍。距離為與您目前位置的直線距離。",
+  "現在地": "目前位置",
+  "現在地の利用が許可されていません。ブラウザの設定で位置情報を許可してください。": "未允許使用位置資訊。請在瀏覽器設定中開啟位置資訊權限。",
+  "現在地を取得できませんでした。電波の良い場所でもう一度お試しください。": "無法取得目前位置。請到收訊較好的地方再試一次。",
+  "店舗": " 家",
+  "色＝エリアで一番お得な店　数字＝店舗数": "顏色＝該區最划算的店　數字＝店家數",
+  "手数料率の目安（四角の色＝エリアで一番お得な店）": "手續費率參考（方塊顏色＝該區最划算的店）",
+  "山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。": "JR山手線與機場交通路線圖。點選區域，即可列出該區的換匯所。",
+  "京成スカイライナー": "京成Skyliner",
+  "都営浅草線・京成線": "都營淺草線・京成線",
+  "都営浅草線": "都營淺草線",
+  "いけふくろう": "池袋貓頭鷹像",
+  "谷中の猫": "谷中的貓",
+  "上野のパンダ": "上野的貓熊",
+  "隅田川花火": "隅田川煙火",
+  "浅草 雷門": "淺草 雷門",
+  "スカイツリー": "晴空塔",
+  "秋葉原電気街": "秋葉原電器街",
+  "東京駅": "東京車站",
+  "東京タワー": "東京鐵塔",
+  "銀座の時計塔": "銀座的鐘樓",
+  "新宿の高層ビル": "新宿摩天大樓",
+  "渋谷スクランブル交差点": "澀谷十字路口",
+  "レインボーブリッジ": "彩虹大橋"
+  };
+const t = (ja, en) => ZH ? (ZH_T[ja] ?? (/[ぁ-ゖァ-ヺ]/.test(ja) ? en : ja)) : EN ? en : ja;  // 日本語・英語・繁体字の文言
+const L3 = (ja, en, zh) => ZH ? zh : EN ? en : ja;  // 数字などを差し込む文言は、3言語を並べて書く
+const BASE = EN ? "/en" : ZH ? "/zh-hant" : "";      // トップページの場所
+const AREA_GUIDES = [];  // 解説記事のあるエリアID（英語版・繁体字版は build_pages.py が自動で埋める）
+const ZH_AREAS = [];     // 繁体字のエリアページがあるエリアID（build_pages.py が自動で埋める）
+// 店舗・エリア・チェーンのページ。繁体字版は、繁体字のページがなければ英語版のページへ
+const areaUrl = (id) => ZH ? (ZH_AREAS.includes(id) ? `/zh-hant/area/${encodeURIComponent(id)}/` : `/en/area/${encodeURIComponent(id)}/`) : `${BASE}/area/${encodeURIComponent(id)}/`;
+const chainUrl = (id) => `${ZH ? "/en" : BASE}/chain/${encodeURIComponent(id)}/`;
+const nm = (o) => o ? (EN ? (o.en || o.ja || "") : (o.ja || "")) : "";  // 店名・エリア名（英語が空なら日本語。繁体字版は日本語の漢字表記）
+// 住所・コメントなど（英語が空なら出さない）。繁体字版：住所などは日本語のまま、コメントは繁体字があるときだけ
+const txt = (o, kind) => o ? (ZH ? (o.zh || (kind === "comment" ? "" : o.ja || "")) : EN ? (o.en || "") : (o.ja || "")) : "";
 const SEP = t("／", " / ");
 const fmtDate = (iso) => !iso ? "" : EN
   ? new Date(iso.slice(0, 10) + "T12:00:00").toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })
@@ -749,13 +842,25 @@ const fmtDate = (iso) => !iso ? "" : EN
 const photoSrc = (f) => /^https?:/.test(f) ? f : "/" + String(f).replace(/^\//, "");
 
 // ===== 設定 =====
-const CURRENCIES = [  // 人民元は選択肢に出さない
-  { code: "USD", ja: "米ドル", en: "US dollar", flag: "us" }, { code: "EUR", ja: "ユーロ", en: "Euro", flag: "eu" },
-  { code: "GBP", ja: "英ポンド", en: "British pound", flag: "gb" }, { code: "KRW", ja: "韓国ウォン", en: "Korean won", flag: "kr" },
-  { code: "TWD", ja: "台湾ドル", en: "Taiwan dollar", flag: "tw" }, { code: "SGD", ja: "シンガポールドル", en: "Singapore dollar", flag: "sg" },
-  { code: "AUD", ja: "豪ドル", en: "Australian dollar", flag: "au" }, { code: "NZD", ja: "NZドル", en: "New Zealand dollar", flag: "nz" }
+const CURRENCIES = [
+  { code: "USD", ja: "米ドル", en: "US dollar", zh: "美元", flag: "us" }, { code: "EUR", ja: "ユーロ", en: "Euro", zh: "歐元", flag: "eu" },
+  { code: "GBP", ja: "英ポンド", en: "British pound", zh: "英鎊", flag: "gb" }, { code: "CHF", ja: "スイスフラン", en: "Swiss franc", zh: "瑞士法郎", flag: "ch" },
+  { code: "KRW", ja: "韓国ウォン", en: "Korean won", zh: "韓元", flag: "kr" }, { code: "CNY", ja: "人民元", en: "Chinese yuan", zh: "人民幣", flag: "cn" },
+  { code: "TWD", ja: "台湾ドル", en: "Taiwan dollar", zh: "新台幣", flag: "tw" },
+  { code: "HKD", ja: "香港ドル", en: "Hong Kong dollar", zh: "港幣", flag: "hk" }, { code: "SGD", ja: "シンガポールドル", en: "Singapore dollar", zh: "新加坡幣", flag: "sg" },
+  { code: "THB", ja: "タイバーツ", en: "Thai baht", zh: "泰銖", flag: "th" }, { code: "MYR", ja: "マレーシアリンギット", en: "Malaysian ringgit", zh: "馬來西亞令吉", flag: "my" },
+  { code: "VND", ja: "ベトナムドン", en: "Vietnamese dong", zh: "越南盾", flag: "vn" }, { code: "PHP", ja: "フィリピンペソ", en: "Philippine peso", zh: "菲律賓披索", flag: "ph" },
+  { code: "AUD", ja: "豪ドル", en: "Australian dollar", zh: "澳幣", flag: "au" }, { code: "NZD", ja: "NZドル", en: "New Zealand dollar", zh: "紐西蘭幣", flag: "nz" },
+  { code: "CAD", ja: "カナダドル", en: "Canadian dollar", zh: "加幣", flag: "ca" }
 ];
-const curName = (c) => EN ? c.en : c.ja;
+// 繁体字版は、台湾・香港の人が持っていそうな通貨を上に並べる
+if (ZH) {
+  const ORDER_ZH = ["TWD", "HKD", "USD", "CNY", "EUR", "GBP", "KRW", "SGD", "THB", "MYR", "VND", "PHP", "AUD", "NZD", "CAD", "CHF"];
+  CURRENCIES.sort((a, b) => (ORDER_ZH.indexOf(a.code) + 1 || 99) - (ORDER_ZH.indexOf(b.code) + 1 || 99));
+}
+// 手数料率が分かる店舗がこの数より少ない通貨は、選択肢に出さない（ほとんどのピンが「未確認」になるのを防ぐ）
+const MIN_CUR_STORES = 15;
+const curName = (c) => ZH ? c.zh : EN ? c.en : c.ja;
 const CUR = Object.fromEntries(CURRENCIES.map((c) => [c.code, c]));
 const flagImg = (c) => `<img class="flag" src="https://flagcdn.com/24x18/${c.flag}.png" srcset="https://flagcdn.com/48x36/${c.flag}.png 2x" width="24" height="18" alt="" loading="lazy">`;
 const BUCKETS = [
@@ -768,11 +873,16 @@ const BUCKETS = [
   { max: Infinity, label: t("10%以上", "10%+"),   short: t("10%〜", "10%+"),   color: "var(--f6)" }
 ];
 BUCKETS.forEach((b, i) => (b.idx = i));
-const NO_DATA = { label: t("未確認", "Not checked"), short: t("未確認", "N/A"), color: "var(--none)", idx: 9 };
+// 未確認＝まだ手数料率を調べていない（扱っているかどうかも分からない）
+const NO_DATA = { label: t("未確認", "Not checked"), short: L3("未確認", "Unchecked", "未確認"), color: "var(--none)", idx: 9 };
+// レートシートに「×」と書いた通貨・方向（その店では扱っていない）
+// 地図の値札は、英語版では「No HKD」のように選んでいる通貨を入れる（「None」だと手数料ゼロと読まれるため）
+const NOT_HANDLED = { label: t("取扱なし", "Not offered"), get short() { return ZH ? "不提供" : EN ? `No ${state.cur}` : "取扱なし"; }, color: "#9AA3AD", idx: 10 };
 const CARTO_KEY = "";  // 英語版の地図用（下の「地図」の説明を参照）
 const TOKYO_BOUNDS = L.latLngBounds([35.56, 139.60], [35.80, 139.90]);
 const TAG_ZOOM = 14;  // これより引いた表示では、値札の代わりに小さな点で表示する
 const DAY_JA = EN ? { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun", holiday: "Holidays" }
+  : ZH ? { mon: "週一", tue: "週二", wed: "週三", thu: "週四", fri: "週五", sat: "週六", sun: "週日", holiday: "國定假日" }
   : { mon: "月", tue: "火", wed: "水", thu: "木", fri: "金", sat: "土", sun: "日", holiday: "祝" };
 // 祝日（営業中の判定に使う。毎年追加する）
 const HOLIDAYS = new Set([
@@ -783,17 +893,20 @@ const HOLIDAYS = new Set([
 ]);
 const NARROW = window.matchMedia("(max-width: 960px)");
 // 英語版は、訪日客向けに「外貨→円」を最初に表示する
-const state = { dir: EN ? "sell" : "buy", cur: "USD", area: null, selected: null, openOnly: false, sort: "fee", me: null, view: "map", route: null };
+const state = { dir: INTL ? "sell" : "buy", cur: "USD", area: null, selected: null, openOnly: false, sort: "fee", me: null, view: "map", route: null };
 // 英語版の最初の通貨：URLの ?cur=GBP → 前回選んだ通貨 → ブラウザの地域設定（英国ならポンドなど）→ 米ドル
 const CUR_KEY = "ryogae-map-cur";
-if (EN) {
-  const REGION_CUR = { GB: "GBP", AU: "AUD", NZ: "NZD", SG: "SGD", KR: "KRW", TW: "TWD", US: "USD" };
+if (INTL) {
+  const REGION_CUR = { GB: "GBP", AU: "AUD", NZ: "NZD", SG: "SGD", KR: "KRW", TW: "TWD", US: "USD",
+    CN: "CNY", HK: "HKD", CA: "CAD", TH: "THB", MY: "MYR", VN: "VND", CH: "CHF", LI: "CHF", PH: "PHP" };
   const EURO = ["AT", "BE", "CY", "DE", "EE", "ES", "FI", "FR", "GR", "HR", "IE", "IT", "LT", "LU", "LV", "MT", "NL", "PT", "SI", "SK"];
   let saved = null;
   try { saved = localStorage.getItem(CUR_KEY); } catch (e) {}
   const q = (new URLSearchParams(location.search).get("cur") || "").toUpperCase();
-  const region = (navigator.languages || [navigator.language || ""]).map((l) => (String(l).split("-")[1] || "").toUpperCase()).find(Boolean) || "";
-  const pick = [q, saved, REGION_CUR[region] || (EURO.includes(region) ? "EUR" : "")].find((c) => c && CURRENCIES.some((x) => x.code === c));
+  // 言語タグの中の2文字の地域（zh-Hant-HK → HK）
+  const region = (navigator.languages || [navigator.language || ""]).map((l) => (String(l).split("-").slice(1).find((p) => p.length === 2) || "").toUpperCase()).find(Boolean) || "";
+  // 繁体字版で地域が分からないときは台湾ドル
+  const pick = [q, saved, REGION_CUR[region] || (EURO.includes(region) ? "EUR" : ""), ZH ? "TWD" : ""].find((c) => c && CURRENCIES.some((x) => x.code === c));
   if (pick) state.cur = pick;
 }
 // 空港へ向かうルート上のエリア
@@ -843,7 +956,7 @@ function distM(a, b) {
   return 2 * R * Math.asin(Math.sqrt(x));
 }
 const fmtDist = (m) => m < 1000
-  ? (EN ? `${Math.round(m / 10) * 10} m · about ${Math.max(1, Math.round(m / 80))} min walk` : `${Math.round(m / 10) * 10}m・徒歩約${Math.max(1, Math.round(m / 80))}分`)
+  ? L3(`${Math.round(m / 10) * 10}m・徒歩約${Math.max(1, Math.round(m / 80))}分`, `${Math.round(m / 10) * 10} m · about ${Math.max(1, Math.round(m / 80))} min walk`, `${Math.round(m / 10) * 10}m・步行約${Math.max(1, Math.round(m / 80))}分鐘`)
   : `${(m / 1000).toFixed(1)}km`;
 
 async function main() {
@@ -860,19 +973,32 @@ async function main() {
   }
   const latest = {};
   for (const r of rates) if (!latest[r.store_id] || (r.checked_at || "") > (latest[r.store_id].checked_at || "")) latest[r.store_id] = r;
+  // データの少ない通貨を選択肢から外す（米ドルは常に残す）。外した通貨を選んでいたら米ドルに戻す
+  for (let i = CURRENCIES.length - 1; i >= 0; i--) {
+    const code = CURRENCIES[i].code;
+    const n = Object.values(latest).filter((r) => r.fees?.[code] && (r.fees[code].buy != null || r.fees[code].sell != null)).length;
+    if (code !== "USD" && n < MIN_CUR_STORES) CURRENCIES.splice(i, 1);
+  }
+  if (!CURRENCIES.some((c) => c.code === state.cur)) state.cur = "USD";
   const open = stores.filter((s) => s.status === "open");
   const hasLoc = (s) => s.location?.lat != null && s.location?.lng != null;
   const feeOf = (s, cur = state.cur, dir = state.dir) => latest[s.id]?.fees?.[cur]?.[dir] ?? null;
+  const naOf = (s, cur = state.cur, dir = state.dir) => (latest[s.id]?.na?.[cur] || []).includes(dir);
+  const bkt = (s) => naOf(s) ? NOT_HANDLED : bucket(feeOf(s));
+  // 並び順：手数料率が低い順 → 未確認 → 取扱なし
+  const feeKey = (x) => x.na ? 2e9 : (x.fee ?? 1e9);
   const chainName = (s) => s.chain_id ? nm(chainById[s.chain_id]?.name) : "";
   const exitEn = (x) => /exit|gate|station/i.test(x) ? x : `Exit ${x}`;
   const stationText = (s) => (s.nearest || []).map((n) => EN
     ? `${n.station_en || n.station} Sta.${(n.exit_en || n.exit) ? " (" + exitEn(n.exit_en || n.exit) + ")" : ""}${n.walk_min ? ", " + n.walk_min + " min walk" : ""}`
+    : ZH ? `${n.station}站${n.exit ? " " + n.exit + "出口" : ""}${n.walk_min ? " 步行" + n.walk_min + "分鐘" : ""}`
     : `${n.station}駅${n.exit ? " " + n.exit + "出口" : ""}${n.walk_min ? " 徒歩" + n.walk_min + "分" : ""}`).join(SEP);
   const gmapUrl = (s) => s.google_maps_url || (hasLoc(s) ? `https://www.google.com/maps/search/?api=1&query=${s.location.lat},${s.location.lng}` : null);
-  const pageUrl = (s) => `${BASE}/store/${encodeURIComponent(s.id)}/`;
+  // 繁体字版は英語の店舗ページへ（外貨を円に替えられない店は英語のページがないので日本語のページへ）
+  const pageUrl = (s) => ZH ? `${s.services?.sell_foreign === false ? "" : "/en"}/store/${encodeURIComponent(s.id)}/` : `${BASE}/store/${encodeURIComponent(s.id)}/`;
   const dirJa = () => state.dir === "buy" ? t("円→外貨", "yen → foreign") : t("外貨→円", "foreign → yen");
   // 英語版で「外貨→円」を選んでいるときは、外貨を円に替えられないお店（外貨売却が×）を出さない
-  const canUse = (s) => !(EN && state.dir === "sell" && s.services?.sell_foreign === false);
+  const canUse = (s) => !(INTL && state.dir === "sell" && s.services?.sell_foreign === false);
   const visible = (s) => canUse(s) && (!state.area || s.area_id === state.area) && (!state.route || ROUTES[state.route].areas.includes(s.area_id)) && (!state.openOnly || openStatus(s) === "open");
   document.querySelectorAll("#dir button").forEach((x) => x.setAttribute("aria-pressed", x.dataset.v === state.dir));
   const meDist = (s) => state.me && hasLoc(s) ? distM(state.me, s.location) : null;
@@ -884,7 +1010,9 @@ async function main() {
   open.forEach((s) => (areaCount[s.area_id] = (areaCount[s.area_id] || 0) + 1));
   const topAreas = Object.entries(areaCount).sort((a, b) => b[1] - a[1]).slice(0, 3)
     .map(([id]) => nm(areaById[id]?.name).split(/・| \/ /)[0]).filter(Boolean);
-  document.getElementById("hero-sub").textContent = EN
+  document.getElementById("hero-sub").textContent = ZH
+    ? `比較${topAreas.join("・")}等東京${open.filter(canUse).length}家換匯所，用地圖找出最划算的換錢地點。`
+    : EN
     ? `Compare ${open.filter(canUse).length} currency exchange shops in ${topAreas.join(", ")} and across Tokyo on one map, and find the best place to change your money into yen.`
     : `${topAreas.join("・")}など、東京の両替所${open.length}店舗を地図で比較して、いちばんお得に行ける両替所を提案します。`;
   // データが古い形式のときだけ注意を出す（ふだんは何も表示しない）
@@ -913,14 +1041,14 @@ async function main() {
   legend.onAdd = () => {
     const d = L.DomUtil.create("div", "legend");
     d.innerHTML = `<details${NARROW.matches ? "" : " open"}><summary><b>${t("手数料率の目安", "Markup vs. mid-market rate")}</b></summary>` +
-      [...BUCKETS, NO_DATA].map((b) => `<i style="background:${b.color}"></i>${b.leg || b.label}`).join("<br>") + "</details>";
+      [...BUCKETS, NO_DATA, NOT_HANDLED].map((b) => `<i style="background:${b.color}"></i>${b.leg || b.label}`).join("<br>") + "</details>";
     L.DomEvent.disableClickPropagation(d);
     return d;
   };
   legend.addTo(map);
 
   function popupHtml(s) {
-    const b = bucket(feeOf(s)), d = meDist(s);
+    const b = bkt(s), d = meDist(s);
     // スマホでは地図からはみ出さないよう短くする（住所や口コミは下の「店舗の詳細」で見られる）
     if (NARROW.matches) return `<div class="mini"><b>${esc(nm(s.name))}</b>
       ${stationText(s) ? `<span class="st">${esc(stationText(s).split(SEP)[0])}</span>` : ""}
@@ -958,7 +1086,7 @@ async function main() {
   function renderMarkers() {
     layer.clearLayers(); leadLayer.clearLayers(); tagPos = {};
     const asTag = map.getZoom() >= TAG_ZOOM;
-    const items = open.filter((s) => hasLoc(s) && visible(s)).map((s) => ({ s, b: bucket(feeOf(s)), sel: state.selected === s.id }));
+    const items = open.filter((s) => hasLoc(s) && visible(s)).map((s) => ({ s, b: bkt(s), sel: state.selected === s.id }));
     if (!asTag) {
       // 引いた表示：小さなピン（選んだ店だけ値札）
       for (const { s, b, sel } of items) {
@@ -1041,22 +1169,22 @@ async function main() {
     const bounds = map.getBounds();
     const byMap = state.view === "map";
     let rows = open.filter((s) => visible(s) && (!byMap || !hasLoc(s) || bounds.contains([s.location.lat, s.location.lng])))
-      .map((s) => ({ s, fee: feeOf(s), d: meDist(s) }));
-    rows.sort(state.sort === "near" && state.me ? (a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) : (a, b) => (a.fee ?? Infinity) - (b.fee ?? Infinity));
-    const title = state.area ? (EN ? "Exchange shops in " + nm(areaById[state.area]?.name) : nm(areaById[state.area]?.name) + "の両替所")
-      : state.route ? (EN ? "Exchange shops on the way to " + ROUTES[state.route].name : ROUTES[state.route].name + "へ向かうルート上の両替所")
+      .map((s) => ({ s, fee: feeOf(s), na: naOf(s), d: meDist(s) }));
+    rows.sort(state.sort === "near" && state.me ? (a, b) => (a.d ?? Infinity) - (b.d ?? Infinity) : (a, b) => feeKey(a) - feeKey(b));
+    const title = state.area ? L3(nm(areaById[state.area]?.name) + "の両替所", "Exchange shops in " + nm(areaById[state.area]?.name), nm(areaById[state.area]?.name) + " 的換匯所")
+      : state.route ? L3(ROUTES[state.route].name + "へ向かうルート上の両替所", "Exchange shops on the way to " + ROUTES[state.route].name, "前往" + ROUTES[state.route].name + "途中的換匯所")
       : t("地図に表示中の両替所", "Exchange shops on the map");
     head.innerHTML = `<h2>${esc(title)}</h2>
-      <span class="sub num">${EN ? `${rows.length} shop${rows.length === 1 ? "" : "s"}${state.openOnly ? " (open now)" : ""} · ${esc(curName(CUR[state.cur]))} (${dirJa()})`
+      <span class="sub num">${ZH ? `${rows.length} 家${state.openOnly ? "（營業中）" : ""}・${esc(curName(CUR[state.cur]))}（${dirJa()}）` : EN ? `${rows.length} shop${rows.length === 1 ? "" : "s"}${state.openOnly ? " (open now)" : ""} · ${esc(curName(CUR[state.cur]))} (${dirJa()})`
         : `${rows.length}件${state.openOnly ? "（いま営業中）" : ""}・${esc(CUR[state.cur].ja)}（${dirJa()}）`}</span>
       ${state.route && !state.area ? `<span class="sub">${esc(ROUTES[state.route].note)}</span>` : ""}
-      ${state.area && AREA_GUIDES.includes(state.area) ? `<a class="area-guide" href="${BASE}/area/${esc(state.area)}/">${EN ? "Which shop to use in " + esc(nm(areaById[state.area]?.name)) + "? Read our guide →" : esc(nm(areaById[state.area]?.name)) + "の両替所ガイドを読む →"}</a>` : ""}
+      ${state.area && AREA_GUIDES.includes(state.area) ? `<a class="area-guide" href="${areaUrl(state.area)}">${ZH ? "閱讀" + esc(nm(areaById[state.area]?.name)) + "換匯所指南 →" : EN ? "Which shop to use in " + esc(nm(areaById[state.area]?.name)) + "? Read our guide →" : esc(nm(areaById[state.area]?.name)) + "の両替所ガイドを読む →"}</a>` : ""}
       <div class="sortbar" role="group" aria-label="${t("並び順", "Sort")}">
         <button type="button" data-sort="fee" aria-pressed="${state.sort === "fee"}">${t("手数料が安い順", "Lowest markup")}</button>
         <button type="button" data-sort="near" aria-pressed="${state.sort === "near"}" ${state.me ? "" : `disabled title='${t("「現在地の近くを探す」を押すと使えます", "Tap “Find shops near me” to use this")}'`}>${t("近い順", "Nearest")}</button>
       </div>`;
-    body.innerHTML = rows.length ? `<ul class="store-list">${rows.map(({ s, fee, d }) => {
-      const b = bucket(fee);
+    body.innerHTML = rows.length ? `<ul class="store-list">${rows.map(({ s, fee, na, d }) => {
+      const b = na ? NOT_HANDLED : bucket(fee);
       return `<li><button type="button" data-id="${esc(s.id)}">
         <span><span class="name">${esc(nm(s.name))}</span>
           <span class="line2">${statusHtml(openStatus(s))}${esc(stationText(s).split(SEP)[0] || chainName(s))}</span>
@@ -1087,18 +1215,18 @@ async function main() {
   });
 
   function renderDetail(s) {
-    const rec = latest[s.id], b = bucket(feeOf(s)), photos = s.photos || [], chain = s.chain_id ? chainById[s.chain_id] : null;
+    const rec = latest[s.id], b = bkt(s), photos = s.photos || [], chain = s.chain_id ? chainById[s.chain_id] : null;
     const d = meDist(s), sv = s.services || {}, svc = [];
     if (sv.credit_card === true) svc.push(t("クレジットカード可", "Credit cards accepted"));
     if (sv.small_bills === true) svc.push(t("小額紙幣あり", "Small bills available"));
     if (sv.english_staff === true) svc.push(t("英語対応", "English spoken"));
     if (sv.reservation === true) svc.push(t("予約可", "Reservations possible"));
-    const COLS = EN ? ["sell", "buy"] : ["buy", "sell"];  // 英語版は「外貨→円」を先に
+    const COLS = INTL ? ["sell", "buy"] : ["buy", "sell"];  // 英語版・繁体字版は「外貨→円」を先に
     const COL_LABEL = { buy: t("円→外貨", "Yen → foreign"), sell: t("外貨→円", "Foreign → yen") };
     const feeRows = CURRENCIES.map((c) => {
-      const f = rec?.fees?.[c.code]; if (!f) return "";
+      const f = rec?.fees?.[c.code], na = rec?.na?.[c.code] || []; if (!f && !na.length) return "";
       return `<tr class="${c.code === state.cur ? "is-current" : ""}"><td>${flagImg(c)}${esc(curName(c))}</td>` +
-        COLS.map((k) => { const x = bucket(f[k] ?? null); return `<td><span class="badge" style="background:${x.color}">${x.label}</span></td>`; }).join("") + "</tr>";
+        COLS.map((k) => { const x = na.includes(k) ? NOT_HANDLED : bucket(f?.[k] ?? null); return `<td><span class="badge" style="background:${x.color}">${x.label}</span></td>`; }).join("") + "</tr>";
     }).join("");
     const week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "holiday"].map((k) => `${DAY_JA[k]}${t("　", ": ")}${esc(fmtHours(s.hours?.[k]))}`).join("<br>");
     const g = gmapUrl(s);
@@ -1118,18 +1246,18 @@ async function main() {
         </div>
         <div class="fee-block">
           <span class="fee-chip" style="background:${b.color}">${b.label}</span>
-          <span class="what">${EN ? `Markup for ${esc(curName(CUR[state.cur]))} (${dirJa()})` : `${esc(CUR[state.cur].ja)}・${dirJa()}の手数料率の目安`}</span>
+          <span class="what">${ZH ? `${esc(curName(CUR[state.cur]))}・${dirJa()} 手續費率參考` : EN ? `Markup for ${esc(curName(CUR[state.cur]))} (${dirJa()})` : `${esc(CUR[state.cur].ja)}・${dirJa()}の手数料率の目安`}</span>
         </div>
         <dl class="dl">
           <dt>${t("営業", "Hours")}</dt><dd>${statusHtml(openStatus(s))}${t("今日", "Today")} ${esc(fmtHours(s.hours?.[tokyoNow().key]))}</dd>
-          ${s.google_rating ? `<dt>${t("口コミ", "Rating")}</dt><dd>${starsHtml(s.google_rating, true)}${s.verified_at ? `<br><small style="color:var(--sub)">${EN ? "As of " + esc(fmtDate(s.verified_at)) : esc(fmtDate(s.verified_at)) + "時点"}</small>` : ""}</dd>` : ""}
+          ${s.google_rating ? `<dt>${t("口コミ", "Rating")}</dt><dd>${starsHtml(s.google_rating, true)}${s.verified_at ? `<br><small style="color:var(--sub)">${L3(esc(fmtDate(s.verified_at)) + "時点", "As of " + esc(fmtDate(s.verified_at)), "截至 " + esc(fmtDate(s.verified_at)))}</small>` : ""}</dd>` : ""}
           ${svc.length ? `<dt>${t("サービス", "Services")}</dt><dd>${svc.join(t("、", ", "))}</dd>` : ""}
           ${txt(s.hours?.closed_note) ? `<dt>${t("休業日", "Closed")}</dt><dd>${esc(txt(s.hours.closed_note))}</dd>` : ""}
         </dl>
         ${feeRows ? `<table class="fee-table"><caption>${t("通貨ごとの手数料率の目安", "Markup by currency")}</caption>
           <thead><tr><th>${t("通貨", "Currency")}</th>${COLS.map((k) => `<th>${COL_LABEL[k]}</th>`).join("")}</tr></thead><tbody>${feeRows}</tbody></table>`
           : `<p class="note">${t("手数料率はまだ確認できていません。", "We haven't checked this shop's rates yet.")}${chain?.rate_disclosure === "phone" ? t("このお店はレートを公開していないので、電話で確認してください。", " This shop doesn't publish its rates, so please call to check.") : ""}</p>`}
-        ${txt(s.comment) ? `<p class="note">${esc(txt(s.comment))}</p>` : ""}
+        ${txt(s.comment, "comment") ? `<p class="note">${esc(txt(s.comment, "comment"))}</p>` : ""}
         <details class="note"><summary>${t("曜日ごとの営業時間", "Opening hours by day")}</summary>${week}</details>
         <p class="note">${t("手数料率の確認日：", "Last checked: ")}${!rec ? t("未確認", "not checked yet") : rec.checked_at ? esc(fmtDate(rec.checked_at)) : t("確認日未入力", "date not recorded")}</p>
         <div class="links">
@@ -1172,7 +1300,7 @@ async function main() {
   const closeList = (focusBtn = true) => { curList.hidden = true; curBtn.setAttribute("aria-expanded", "false"); if (focusBtn) curBtn.focus(); };
   const chooseCur = (code) => {
     state.cur = code; opts.forEach((o) => o.setAttribute("aria-selected", o.dataset.v === code));
-    if (EN) try { localStorage.setItem(CUR_KEY, code); } catch (e) {}
+    if (INTL) try { localStorage.setItem(CUR_KEY, code); } catch (e) {}
     drawCurBtn(); closeList(); refresh();
   };
   curBtn.addEventListener("click", () => curList.hidden ? openList() : closeList());
@@ -1188,7 +1316,7 @@ async function main() {
 
   // ===== エリア =====
   const counts = {};
-  open.filter((s) => !(EN && s.services?.sell_foreign === false)).forEach((s) => (counts[s.area_id] = (counts[s.area_id] || 0) + 1));
+  open.filter((s) => !(INTL && s.services?.sell_foreign === false)).forEach((s) => (counts[s.area_id] = (counts[s.area_id] || 0) + 1));
   const usedAreas = areas.filter((a) => counts[a.id]).sort((a, b) => counts[b.id] - counts[a.id]);  // 店舗数が多い順
   const areaBox = document.getElementById("area-buttons");
   const areaBounds = (a) => {
@@ -1258,12 +1386,14 @@ async function main() {
 
   // ===== ページ下の一覧・リンク集（店舗ページ・エリアページへ） =====
   function renderAllTable() {
-    document.getElementById("list-caption").textContent = EN
+    document.getElementById("list-caption").textContent = ZH
+      ? `依${curName(CUR[state.cur])}（${dirJa()}）的手續費率由低到高排列。點選店名可開啟店家頁面（英文）。`
+      : EN
       ? `Sorted by markup for ${curName(CUR[state.cur])} (${dirJa()}), lowest first. Tap a shop name to open its page.`
       : `${CUR[state.cur].ja}（${dirJa()}）の手数料率の目安が低い順です。店舗名から各店舗のページを開けます。`;
-    const rows = open.filter(visible).map((s) => ({ s, fee: feeOf(s) })).sort((a, b) => (a.fee ?? Infinity) - (b.fee ?? Infinity));
-    document.getElementById("all-rows").innerHTML = rows.map(({ s, fee }) => {
-      const b = bucket(fee), rec = latest[s.id];
+    const rows = open.filter(visible).map((s) => ({ s, fee: feeOf(s), na: naOf(s) })).sort((a, b) => feeKey(a) - feeKey(b));
+    document.getElementById("all-rows").innerHTML = rows.map(({ s, fee, na }) => {
+      const b = na ? NOT_HANDLED : bucket(fee), rec = latest[s.id];
       return `<tr><td><a href="${pageUrl(s)}">${esc(nm(s.name))}</a><span class="chain">${esc(chainName(s))}</span></td>
         <td>${esc(nm(areaById[s.area_id]?.name))}<span class="chain">${esc(stationText(s).split(SEP)[0])}</span></td>
         <td><span class="badge" style="background:${b.color}">${b.label}</span></td>
@@ -1272,11 +1402,11 @@ async function main() {
     }).join("");
   }
   document.getElementById("area-grid").innerHTML = usedAreas.map((a) =>
-    `<a href="${BASE}/area/${encodeURIComponent(a.id)}/"><strong>${EN ? esc(nm(a.name)) : esc(a.name.ja) + "の両替所"}</strong><span class="num">${counts[a.id]}${t("店舗", " shops")}</span></a>`).join("");
+    `<a href="${areaUrl(a.id)}"><strong>${L3(esc(a.name.ja) + "の両替所", esc(nm(a.name)), esc(a.name.ja) + " 換匯所")}</strong><span class="num">${counts[a.id]}${t("店舗", " shops")}</span></a>`).join("");
   const chainCounts = {};
-  open.filter((s) => !(EN && s.services?.sell_foreign === false)).forEach((s) => s.chain_id && (chainCounts[s.chain_id] = (chainCounts[s.chain_id] || 0) + 1));
+  open.filter((s) => !(INTL && s.services?.sell_foreign === false)).forEach((s) => s.chain_id && (chainCounts[s.chain_id] = (chainCounts[s.chain_id] || 0) + 1));
   document.getElementById("chain-grid").innerHTML = chains.filter((c) => chainCounts[c.id]).sort((a, b) => chainCounts[b.id] - chainCounts[a.id]).map((c) =>
-    `<a href="${BASE}/chain/${encodeURIComponent(c.id)}/"><strong>${esc(nm(c.name))}</strong><span class="num">${chainCounts[c.id]}${t("店舗", chainCounts[c.id] === 1 ? " shop" : " shops")}</span></a>`).join("");
+    `<a href="${chainUrl(c.id)}"><strong>${esc(nm(c.name))}</strong><span class="num">${chainCounts[c.id]}${t("店舗", chainCounts[c.id] === 1 ? " shop" : " shops")}</span></a>`).join("");
 
 
   // ===================== 路線図（山手線＋空港アクセス） =====================
@@ -1484,16 +1614,16 @@ async function main() {
       const sel = state.area === id, dim = route && !route.includes(id);
       const air = airportsOf(id).map((k) => k === "NRT" ? t("成田", "Narita") : t("羽田", "Haneda")).join(t("・", " / "));
       tags += `<g class="area${sel ? " is-sel" : ""}${dim ? " is-dim" : ""}" data-area="${esc(id)}" role="button" tabindex="0"
-          aria-label="${EN ? `${esc(nm(a.name))}: ${st.count} shops, best ${b.label}${air ? ", on the way to " + air + " Airport" : ""}`
+          aria-label="${ZH ? `${esc(a.name.ja)}：${st.count} 家，最划算 ${b.label}${air ? "，前往" + air + "機場途中" : ""}` : EN ? `${esc(nm(a.name))}: ${st.count} shops, best ${b.label}${air ? ", on the way to " + air + " Airport" : ""}`
             : `${esc(a.name.ja)} ${st.count}店舗、一番お得 ${b.label}${air ? "、" + air + "空港へのルート上" : ""}`}">
         <rect class="box" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" width="${w}" height="${z.h}" rx="4" fill="#fff" stroke="#173B56" stroke-width="${TIER[id] === "L" ? 3.5 : 2.5}"/>
         <text class="nm" x="${(lx + z.pad / 2).toFixed(1)}" y="${(y + z.fs * 0.36).toFixed(1)}" font-size="${z.fs}" font-weight="${TIER[id] ? 900 : 700}" fill="#173B56">${esc(name)}</text>
         <rect x="${(bx - z.r).toFixed(1)}" y="${(y - z.r).toFixed(1)}" width="${z.r * 2}" height="${z.r * 2}" rx="3" fill="${b.color}" stroke="#fff" stroke-width="2"/>
         <text x="${bx.toFixed(1)}" y="${(y + z.r * 0.38).toFixed(1)}" font-size="${Math.round(z.r * 1.05)}" font-weight="900" fill="#fff" text-anchor="middle">${st.count}</text>
-        <title>${EN ? `${esc(nm(a.name))}: ${st.count} shops (best ${b.label})` : `${esc(a.name.ja)}：${st.count}店舗（一番お得 ${b.label}）`}</title>
+        <title>${ZH ? `${esc(a.name.ja)}：${st.count} 家（最划算 ${b.label}）` : EN ? `${esc(nm(a.name))}: ${st.count} shops (best ${b.label})` : `${esc(a.name.ja)}：${st.count}店舗（一番お得 ${b.label}）`}</title>
       </g>`;
     }
-    const apt = (k, [x, y], label) => `<g class="airport${state.route === k ? " is-sel" : ""}" data-route="${k}" role="button" tabindex="0" aria-label="${EN ? "See exchange shops on the way to " + label : label + "へ向かうルート上の両替所を見る"}">
+    const apt = (k, [x, y], label) => `<g class="airport${state.route === k ? " is-sel" : ""}" data-route="${k}" role="button" tabindex="0" aria-label="${L3(label + "へ向かうルート上の両替所を見る", "See exchange shops on the way to " + label, "查看前往" + label + "途中的換匯所")}">
         <rect x="${x - 80}" y="${y - 24}" width="160" height="48" rx="4" fill="#173B56" stroke="#fff" stroke-width="3"/>
         <text x="${x}" y="${y + 7}" font-size="19" font-weight="700" fill="#fff" text-anchor="middle">✈ ${label}</text></g>`;
     const svgHtml = `<svg class="line-svg" viewBox="0 0 ${LINE_W} ${LINE_H}" role="img" aria-label="${t("山手線と空港アクセスの路線図。エリアを押すと、そのエリアの両替所が一覧に出ます。", "Route map of the JR Yamanote Line and airport access. Tap an area to list its exchange shops.")}">
@@ -1542,7 +1672,8 @@ async function main() {
   // 路線図表示で何も選んでいないとき：エリアごとの一番お得な手数料率
   function renderAreaOverview() {
     const rows = usedAreas.map((a) => ({ a, st: areaStat(a.id) })).sort((x, y) => (x.st.best ?? Infinity) - (y.st.best ?? Infinity));
-    head.innerHTML = EN ? `<h2>Choose an area</h2><span class="sub">Lowest markup in each area for ${esc(curName(CUR[state.cur]))} (${dirJa()})${state.openOnly ? " (open now)" : ""}</span>`
+    head.innerHTML = ZH ? `<h2>選擇區域</h2><span class="sub">${esc(curName(CUR[state.cur]))}（${dirJa()}）各區最划算店家的手續費率${state.openOnly ? "（營業中）" : ""}</span>`
+      : EN ? `<h2>Choose an area</h2><span class="sub">Lowest markup in each area for ${esc(curName(CUR[state.cur]))} (${dirJa()})${state.openOnly ? " (open now)" : ""}</span>`
       : `<h2>エリアから選ぶ</h2><span class="sub">${esc(CUR[state.cur].ja)}（${dirJa()}）で一番お得な店舗の手数料率${state.openOnly ? "（いま営業中）" : ""}</span>`;
     body.innerHTML = `<ul class="area-over">${rows.map(({ a, st }) => {
       const b = bucket(st.best);
@@ -1647,7 +1778,7 @@ async function main() {
       }, 30);
     }
     // 日本語版は地図、英語版は路線図が最初の表示。最初と違う方を選んだときだけ URL に #line / #map を付ける
-    if (push) history.replaceState(null, "", v === (EN ? "map" : "line") ? "#" + v : location.pathname + location.search);
+    if (push) history.replaceState(null, "", v === (INTL ? "map" : "line") ? "#" + v : location.pathname + location.search);
     // スマホ：最初は路線図を「上の枠の高さいっぱい」まで拡大し、真ん中（山手線の輪）が見える位置にする
     if (v === "line" && NARROW.matches) setTimeout(() => {
       if (!lineFitted) {
@@ -1695,7 +1826,7 @@ async function main() {
   fitAll();
   setTimeout(fitAll, 300);
   lastTag = map.getZoom() >= TAG_ZOOM;
-  if (location.hash === "#line" || (EN && location.hash !== "#map")) setView("line", false); else refresh();
+  if (location.hash === "#line" || (INTL && location.hash !== "#map")) setView("line", false); else refresh();
   // 店舗ページ・エリアページからのリンク（/?store=◯◯、/?area=◯◯）
   if (params.get("area") && areaById[params.get("area")]) setTimeout(() => setArea(params.get("area")), 350);
   if (params.get("store")) setTimeout(() => select(params.get("store"), { pan: true }), 400);
@@ -1703,7 +1834,7 @@ async function main() {
 
 main().catch((err) => {
   document.getElementById("panel-body").innerHTML =
-    `<p class="empty">${EN ? "Couldn't load the data. Please reload the page." : "データを読み込めませんでした。ファイルを直接開かず、簡易サーバー（py -m http.server 8000）を起動して http://localhost:8000 を開いてください。"}<br>${esc(err.message)}</p>`;
+    `<p class="empty">${ZH ? "無法載入資料，請重新整理頁面。" : EN ? "Couldn't load the data. Please reload the page." : "データを読み込めませんでした。ファイルを直接開かず、簡易サーバー（py -m http.server 8000）を起動して http://localhost:8000 を開いてください。"}<br>${esc(err.message)}</p>`;
 });
 </script>
 </body>
