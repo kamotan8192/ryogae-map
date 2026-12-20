@@ -164,7 +164,7 @@ button{font-family:inherit;color:inherit}
 /* 詳細 */
 .detail-back{border:0;background:none;color:var(--sub);font-size:14px;font-weight:500;padding:12px 18px 4px;cursor:pointer}
 .detail-back:hover{color:var(--ink);text-decoration:underline}
-.detail-photo{display:block;width:calc(100% - 36px);margin:6px 18px 0;aspect-ratio:16/9;object-fit:cover;background:var(--soft);border-radius:8px}
+.detail-photo{display:block;width:calc(100% - 36px);max-height:170px;margin:6px 18px 0;aspect-ratio:2/1;object-fit:cover;background:var(--soft);border-radius:8px}
 .thumbs{display:flex;gap:6px;padding:6px 18px 0}
 .thumbs button{border:2px solid transparent;border-radius:6px;overflow:hidden;padding:0;background:none;cursor:pointer}
 .thumbs button[aria-current="true"]{border-color:var(--ink)}
@@ -189,6 +189,18 @@ button{font-family:inherit;color:inherit}
 .fee-table td:first-child{display:flex;align-items:center;gap:8px}
 .badge{display:inline-block;min-width:5.8em;padding:2px 8px;border-radius:3px;color:#fff;font-size:14px;font-weight:700;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
 .links{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+/* 店舗の詳細：ボタンの列はパネルの下に固定（スクロールしてもいつでも押せる） */
+.detail-actions{position:sticky;bottom:0;z-index:5;display:flex;gap:8px;padding:10px 18px calc(10px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 12px rgba(0,0,0,.06)}
+.detail-actions .btn{flex:1 1 0;min-width:0;min-height:44px;padding:6px 6px;font-size:13.5px;text-align:center;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail-actions .btn-primary{flex:1.4 1 0}
+.detail h3 a{color:inherit;text-decoration:none}
+.detail h3 a:hover{text-decoration:underline}
+details.more-cur{margin-top:4px;font-size:14px}
+details.more-cur summary{cursor:pointer;color:var(--brand);font-weight:700;padding:8px 0}
+details.more-cur .fee-table{margin-top:0}
+.store-list li{position:relative}
+.store-list .li-link{position:absolute;right:20px;bottom:9px;font-size:12.5px;font-weight:700;color:var(--brand);text-decoration:none}
+.store-list .li-link:hover{text-decoration:underline}
 .note{font-size:13.5px;color:var(--sub);margin-top:12px;line-height:1.75}
 .stars{display:inline-flex;align-items:baseline;gap:3px;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
 .stars .s{font-size:13px}
@@ -445,7 +457,7 @@ body{color:var(--body)}
 .sortbar button{min-height:32px;padding:0 14px;font-size:13px}
 .sortbar button + button{border-left:1px solid var(--brand)}
 .sortbar button:disabled{color:#A9B1B9}
-.store-list button{grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:16px 20px}
+.store-list button{grid-template-columns:minmax(0,1fr) auto;gap:0 16px;padding:16px 20px 30px}
 .store-list .name{display:block;margin-bottom:4px;font-size:16px;font-weight:700;color:var(--ink)}
 .store-list .line2{font-size:13px;line-height:1.7}
 .store-list .fee{min-width:6.4em;padding:5px 8px;border-radius:3px;color:#fff;font-size:14px;font-weight:700;text-align:center}
@@ -756,6 +768,7 @@ const ZH_T = {
   "0%未満": "低於0%",
   "取扱なし": "不提供",
   "未確認": "尚未確認",
+  "詳細ページ →": "店家頁面 →",
   "成田空港": "成田機場",
   "羽田空港": "羽田機場",
   "京成スカイライナー（日暮里・京成上野）、または都営浅草線・京成線の直通（品川〜新橋〜東銀座〜日本橋〜人形町〜浅草）": "京成Skyliner（日暮里・京成上野），或都營淺草線・京成線直通（品川〜新橋〜東銀座〜日本橋〜人形町〜淺草）",
@@ -1060,7 +1073,7 @@ async function main() {
     if (NARROW.matches) return `<div class="mini"><b>${esc(nm(s.name))}</b>
       ${stationText(s) ? `<span class="st">${esc(stationText(s).split(SEP)[0])}</span>` : ""}
       <span class="row"><span class="badge" style="background:${b.color}">${b.label}</span>${statusHtml(openStatus(s))}</span>
-      <a href="#panel">${t("詳しく見る ↓", "Details ↓")}</a></div>`;
+      <span class="row"><a href="#panel">${t("詳しく見る ↓", "Details ↓")}</a><a href="${pageUrl(s)}" data-track="store_page" data-from="popup" data-sid="${esc(s.id)}">${t("店舗のページ", "Shop page")}</a></span></div>`;
     return `<div class="mini"><b>${esc(nm(s.name))}</b>
       ${txt(s.address) ? `<span class="addr">${esc(txt(s.address))}</span>` : ""}
       ${stationText(s) ? `<span class="st">${esc(stationText(s))}</span>` : ""}
@@ -1197,7 +1210,7 @@ async function main() {
           <span class="line2">${statusHtml(openStatus(s))}${esc(stationText(s).split(SEP)[0] || chainName(s))}</span>
           ${s.google_rating ? `<span class="line2">${starsHtml(s.google_rating)}</span>` : ""}</span>
         <span class="fee num" style="background:${b.color}">${b.label}${d != null ? `<span class="dist">${fmtDist(d).split("・")[0]}</span>` : ""}</span>
-      </button></li>`;
+      </button><a class="li-link" href="${pageUrl(s)}" data-track="store_page" data-from="list" data-sid="${esc(s.id)}">${t("詳細ページ →", "Shop page →")}</a></li>`;
     }).join("")}</ul>` : `<p class="empty">${state.openOnly
       ? t("この範囲で、いま営業中の両替所はありません。「いま営業中のお店だけ」を外すか、地図を動かしてください。", "No shops in this area are open right now. Turn off “Open now only” or move the map.")
       : t("この範囲には両替所がありません。地図を動かすか、エリアを選び直してください。", "There are no exchange shops in this area. Move the map or choose another area.")}</p>`;
@@ -1230,11 +1243,17 @@ async function main() {
     if (sv.reservation === true) svc.push(t("予約可", "Reservations possible"));
     const COLS = INTL ? ["sell", "buy"] : ["buy", "sell"];  // 英語版・繁体字版は「外貨→円」を先に
     const COL_LABEL = { buy: t("円→外貨", "Yen → foreign"), sell: t("外貨→円", "Foreign → yen") };
-    const feeRows = CURRENCIES.map((c) => {
+    // 通貨の表：選んでいる通貨と主要な通貨（並び順の上位）を最初に見せ、残りは「すべての通貨を見る」に折りたたむ
+    const hasCur = (c) => rec?.fees?.[c.code] || (rec?.na?.[c.code] || []).length;
+    const topCodes = [state.cur, ...CURRENCIES.map((c) => c.code)].filter((code, i, a) => a.indexOf(code) === i && hasCur(CUR[code] || { code })).slice(0, 4);
+    const curRow = (c) => {
       const f = rec?.fees?.[c.code], na = rec?.na?.[c.code] || []; if (!f && !na.length) return "";
       return `<tr class="${c.code === state.cur ? "is-current" : ""}"><td>${flagImg(c)}${esc(curName(c))}</td>` +
         COLS.map((k) => { const x = na.includes(k) ? NOT_HANDLED : bucket(f?.[k] ?? null); return `<td><span class="badge" style="background:${x.color}">${x.label}</span></td>`; }).join("") + "</tr>";
-    }).join("");
+    };
+    const feeRows = CURRENCIES.filter((c) => topCodes.includes(c.code)).sort((a, b) => topCodes.indexOf(a.code) - topCodes.indexOf(b.code)).map(curRow).join("");
+    const restCur = CURRENCIES.filter((c) => !topCodes.includes(c.code) && hasCur(c));
+    const restRows = restCur.map(curRow).join("");
     const week = ["mon", "tue", "wed", "thu", "fri", "sat", "sun", "holiday"].map((k) => `${DAY_JA[k]}${t("　", ": ")}${esc(fmtHours(s.hours?.[k]))}`).join("<br>");
     const g = gmapUrl(s);
     const alt = (p) => EN ? (p.alt_en || "") : (p.alt || "");
@@ -1244,7 +1263,7 @@ async function main() {
       ${photos.length ? `<img class="detail-photo" src="${esc(photoSrc(photos[0].file))}" alt="${esc(alt(photos[0]))}">
         ${photos.length > 1 ? `<div class="thumbs">${photos.map((p, i) => `<button type="button" data-src="${esc(photoSrc(p.file))}" data-alt="${esc(alt(p))}" aria-current="${i === 0}"><img src="${esc(photoSrc(p.file))}" alt=""></button>`).join("")}</div>` : ""}` : ""}
       <div class="detail-main">
-        <h3>${esc(nm(s.name))}</h3>
+        <h3><a href="${pageUrl(s)}" data-track="store_page" data-from="name" data-sid="${esc(s.id)}">${esc(nm(s.name))}</a></h3>
         ${chain ? `<div class="chain">${esc(nm(chain.name))}</div>` : ""}
         <div class="where">
           ${txt(s.address) ? `<div class="addr">${esc(txt(s.address))}</div>` : ""}
@@ -1263,17 +1282,20 @@ async function main() {
         </dl>
         ${feeRows ? `<table class="fee-table"><caption>${t("通貨ごとの手数料率の目安", "Markup by currency")}</caption>
           <thead><tr><th>${t("通貨", "Currency")}</th>${COLS.map((k) => `<th>${COL_LABEL[k]}</th>`).join("")}</tr></thead><tbody>${feeRows}</tbody></table>`
+          + (restRows ? `<details class="more-cur"><summary>${L3(`すべての通貨を見る（ほか${restCur.length}通貨）`, `Show all currencies (${restCur.length} more)`, `查看全部幣別（另外${restCur.length}種）`)}</summary><table class="fee-table"><tbody>${restRows}</tbody></table></details>` : "")
           : `<p class="note">${t("手数料率はまだ確認できていません。", "We haven't checked this shop's rates yet.")}${chain?.rate_disclosure === "phone" ? t("このお店はレートを公開していないので、電話で確認してください。", " This shop doesn't publish its rates, so please call to check.") : ""}</p>`}
         ${txt(s.comment, "comment") ? `<p class="note">${esc(txt(s.comment, "comment"))}</p>` : ""}
         <details class="note"><summary>${t("曜日ごとの営業時間", "Opening hours by day")}</summary>${week}</details>
         <p class="note">${t("手数料率の確認日：", "Last checked: ")}${!rec ? t("未確認", "not checked yet") : rec.checked_at ? esc(fmtDate(rec.checked_at)) : t("確認日未入力", "date not recorded")}</p>
-        <div class="links">
-          ${g ? `<a class="btn btn-primary" href="${esc(g)}" target="_blank" rel="noopener">${t("Googleマップで道順を見る", "Directions on Google Maps")}</a>` : ""}
+        ${(state.view === "line" && hasLoc(s)) || s.blog_url ? `<div class="links">
           ${state.view === "line" && hasLoc(s) ? `<button type="button" class="btn" data-showmap="${esc(s.id)}">${t("地図で場所を見る", "Show on map")}</button>` : ""}
-          <a class="btn" href="${pageUrl(s)}">${t("店舗のページ", "Shop page")}</a>
-          ${s.official_url ? `<a class="btn" href="${esc(s.official_url)}" target="_blank" rel="noopener">${t("公式サイト", "Official website")}</a>` : ""}
-          ${s.blog_url ? `<a class="btn" href="${esc(s.blog_url)}" target="_blank" rel="noopener">${t("比較記事", "Blog article (Japanese)")}</a>` : ""}
-        </div>
+          ${s.blog_url ? `<a class="btn" href="${esc(s.blog_url)}" target="_blank" rel="noopener" data-track="blog" data-from="detail" data-sid="${esc(s.id)}">${t("比較記事", "Blog article (Japanese)")}</a>` : ""}
+        </div>` : ""}
+      </div>
+      <div class="detail-actions">
+        <a class="btn btn-primary" href="${pageUrl(s)}" data-track="store_page" data-from="detail" data-sid="${esc(s.id)}">${L3("店舗の詳細ページ", "Shop page", "店家頁面")}</a>
+        ${g ? `<a class="btn" href="${esc(g)}" target="_blank" rel="noopener" data-track="directions" data-from="detail" data-sid="${esc(s.id)}">${L3("Googleマップ", "Google Maps", "Google地圖")}</a>` : ""}
+        ${s.official_url ? `<a class="btn" href="${esc(s.official_url)}" target="_blank" rel="noopener" data-track="official_site" data-from="detail" data-sid="${esc(s.id)}">${t("公式サイト", "Official site")}</a>` : ""}
       </div></div>`;
     body.scrollTop = 0;
   }
@@ -1839,6 +1861,14 @@ async function main() {
   if (params.get("store")) setTimeout(() => select(params.get("store"), { pan: true }), 400);
 }
 
+// GA4：店舗ページ・道順・公式サイトなどのクリックを計測（data-track の付いたリンク）
+// GA4 の「イベント」で store_page / directions / official_site / blog を見る。from＝押した場所（detail・name・list・popup）
+document.addEventListener("click", (e) => {
+  const a = e.target.closest("a[data-track]");
+  if (!a || typeof gtag !== "function") return;
+  gtag("event", a.dataset.track === "store_page" ? "store_page_click" : a.dataset.track + "_click",
+    { store_id: a.dataset.sid || "", click_from: a.dataset.from || "", page_lang: document.documentElement.lang });
+});
 main().catch((err) => {
   document.getElementById("panel-body").innerHTML =
     `<p class="empty">${ZH ? "無法載入資料，請重新整理頁面。" : EN ? "Couldn't load the data. Please reload the page." : "データを読み込めませんでした。ファイルを直接開かず、簡易サーバー（py -m http.server 8000）を起動して http://localhost:8000 を開いてください。"}<br>${esc(err.message)}</p>`;
