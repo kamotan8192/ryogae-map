@@ -2100,46 +2100,76 @@
   },
   {
     "store_id": "marutoku-ticket-shinbashi",
-    "checked_at": "2026-12-08T15:30:00+09:00",
+    "checked_at": "2026-12-22T16:30:00+09:00",
     "source": "store",
     "note": "",
     "fees": {
       "USD": {
-        "buy": -0.11,
-        "sell": 1.67
+        "buy": 0.15,
+        "sell": 1.52
       },
       "EUR": {
-        "buy": 0.81,
-        "sell": 0.97
+        "buy": 0.22,
+        "sell": 1.2
       },
       "CNY": {
-        "buy": 0.66,
-        "sell": 3.49
+        "buy": 0.96,
+        "sell": 4.03
       },
       "GBP": {
-        "buy": 0.78,
-        "sell": 0.99
+        "buy": 1.0,
+        "sell": 0.69
       },
       "TWD": {
-        "buy": 3.9,
-        "sell": -0.82
+        "buy": 4.31,
+        "sell": -1.23
       },
       "KRW": {
-        "buy": 0.41,
-        "sell": 2.78
+        "buy": 1.32,
+        "sell": 2.81
       },
       "SGD": {
-        "buy": 0.33,
-        "sell": 1.63
+        "buy": 0.31,
+        "sell": 1.48
       },
       "AUD": {
-        "buy": 0.26,
-        "sell": 2.11
+        "buy": 0.09,
+        "sell": 2.3
       },
       "NZD": {
-        "buy": 1.6,
-        "sell": 2.32
+        "buy": 1.55,
+        "sell": 2.36
+      },
+      "HKD": {
+        "buy": null,
+        "sell": 2.43
+      },
+      "CAD": {
+        "buy": -0.17,
+        "sell": 1.95
+      },
+      "THB": {
+        "buy": 3.16,
+        "sell": 0.63
+      },
+      "MYR": {
+        "buy": 3.67,
+        "sell": 1.03
+      },
+      "VND": {
+        "buy": 6.69,
+        "sell": -0.23
+      },
+      "PHP": {
+        "buy": 5.58,
+        "sell": -1.99
       }
+    },
+    "na": {
+      "CHF": [
+        "buy",
+        "sell"
+      ]
     }
   },
   {
@@ -4285,6 +4315,50 @@
       "AUD": {
         "buy": 2.27,
         "sell": 3.96
+      }
+    }
+  },
+  {
+    "store_id": "marutoku-ticket-shinbashi",
+    "checked_at": "2026-12-08T15:30:00+09:00",
+    "source": "store",
+    "note": "",
+    "fees": {
+      "USD": {
+        "buy": -0.11,
+        "sell": 1.67
+      },
+      "EUR": {
+        "buy": 0.81,
+        "sell": 0.97
+      },
+      "CNY": {
+        "buy": 0.66,
+        "sell": 3.49
+      },
+      "GBP": {
+        "buy": 0.78,
+        "sell": 0.99
+      },
+      "TWD": {
+        "buy": 3.9,
+        "sell": -0.82
+      },
+      "KRW": {
+        "buy": 0.41,
+        "sell": 2.78
+      },
+      "SGD": {
+        "buy": 0.33,
+        "sell": 1.63
+      },
+      "AUD": {
+        "buy": 0.26,
+        "sell": 2.11
+      },
+      "NZD": {
+        "buy": 1.6,
+        "sell": 2.32
       }
     }
   }
