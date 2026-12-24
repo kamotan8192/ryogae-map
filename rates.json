@@ -645,11 +645,60 @@
   },
   {
     "store_id": "access-ticket-nippori",
-    "checked_at": null,
-    "source": null,
+    "checked_at": "2026-12-24T17:00:00+09:00",
+    "source": "store",
     "note": "",
-    "fees": {},
+    "fees": {
+      "USD": {
+        "buy": -0.3,
+        "sell": null
+      },
+      "EUR": {
+        "buy": 0.39,
+        "sell": null
+      },
+      "CNY": {
+        "buy": -2.44,
+        "sell": null
+      },
+      "KRW": {
+        "buy": 7.2,
+        "sell": null
+      }
+    },
     "na": {
+      "USD": [
+        "sell"
+      ],
+      "EUR": [
+        "sell"
+      ],
+      "CNY": [
+        "sell"
+      ],
+      "GBP": [
+        "buy",
+        "sell"
+      ],
+      "TWD": [
+        "buy",
+        "sell"
+      ],
+      "KRW": [
+        "sell"
+      ],
+      "SGD": [
+        "buy",
+        "sell"
+      ],
+      "AUD": [
+        "buy",
+        "sell"
+      ],
+      "NZD": [
+        "buy",
+        "sell"
+      ],
       "HKD": [
         "buy",
         "sell"
